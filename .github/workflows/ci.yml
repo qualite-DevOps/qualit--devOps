@@ -26,6 +26,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Diagnose npm lockfile
+        run: |
+          pwd
+          git rev-parse --show-toplevel
+          git ls-tree --name-only HEAD package-lock.json
+          test -s package-lock.json
+          npm config get package-lock
       - run: npm ci
       - run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
 
@@ -38,6 +45,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Diagnose npm lockfile
+        run: |
+          pwd
+          git rev-parse --show-toplevel
+          git ls-tree --name-only HEAD package-lock.json
+          test -s package-lock.json
+          npm config get package-lock
       - run: npm ci
       - name: Charger app.js sans démarrer le serveur
         run: node --input-type=module -e "await import('./app.js')"
