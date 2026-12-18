@@ -12,6 +12,7 @@ import sprintRoutes from "./routes/sprint.js";
 import taskRouter from "./routes/task.js";
 import dashboardRoutes from "./routes/dashboard.js";
 import validationRoutes from "./routes/validations.js";
+import { healthCheck } from "./controllers/healthController.js";
 
 const app = express();
 app.use(express.json());
@@ -19,6 +20,7 @@ swaggerDocs(app);
 app.get("/", (req, res) => {
   res.json({ message: "YES!" });
 });
+app.get("/health", healthCheck);
 
 app.use("/api/auth", authRoutes);
 app.use("/meetings", meetingsRoutes);
