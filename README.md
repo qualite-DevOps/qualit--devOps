@@ -4,41 +4,114 @@ This is the Node.js backend for our PFE management app. The goal is to build a R
 
 ### Core Tech
 
-- **Runtime:** Node.js & Express.js
-- **Database:** MongoDB & Mongoose
+- **Runtime:** Node.js 22 LTS (minimum 22.12.0) & Express.js 5
+- **Database:** MongoDB & Mongoose 8
 - **Auth:** JSON Web Tokens (JWT)
-- **Testing:** Postman
+- **Testing:** Jest 30 + Supertest (unit and integration tests)
 
 ---
+
+## Prerequisites
+
+- **Node.js 22 LTS** (tested with `v22.19.0`). The minimum is **22.12.0** because the dev dependency `@commitlint/cli` 21.3.0 requires Node `>=22.12.0`. The runtime dependencies (Express 5, Mongoose 8, `swagger-jsdoc`) require Node `>=20.0.0`.
+- **npm** (provided with Node.js; tested with `11.12.1`).
+- **Git**.
+- **MongoDB** (local `mongod`, a Docker container, or a MongoDB Atlas cluster) to start the application and check `/health`.
+  MongoDB is **not required** to run the automated tests: the current tests do not connect to a database.
+- **Docker and Docker Compose** (optional, see the Docker section below).
 
 ## How to Run This Project
 
 1.  **Clone the repo:**
 
     ```bash
-    git clone https://github.com/inesCherif/pfe-backend-2026.git
-    cd pfe-backend-2026
+    git clone https://github.com/qualite-DevOps/qualit--devOps.git
+    cd qualit--devOps
     ```
 
-2.  **Install packages:**
+2.  **Install packages (reproducible install from `package-lock.json`):**
 
     ```bash
-    npm install
+    npm ci
     ```
 
 3.  **Set up your `.env` file:**
-    Create a `.env` file in the root folder and add your own MongoDB connection string and a JWT secret.
+
+    Copy `.env.example` to `.env` and fill in the values. Do not commit `.env`.
+
+    ```bash
+    cp .env.example .env
+    ```
 
     ```env
-    DATABASE_URL="YOUR_MONGODB_CONNECTION_STRING"
+    NODE_ENV=production
+    PORT=5000
+    APP_PORT=5000
+    MONGO_USER=
+    MONGO_PASSWORD=
+    MONGO_DB=pfe_tracker
+    DATABASE_URL="mongodb://127.0.0.1:27017/pfe_tracker"
     JWT_SECRET="ANY_RANDOM_SECRET_KEY"
     ```
 
-4.  **Start the server:**
+    - `DATABASE_URL` is the MongoDB connection string used by `server.js`. The value above is an example for a local MongoDB without authentication; `.env.example` leaves it empty.
+    - `JWT_SECRET` is the secret used to sign and verify JWT tokens (`controllers/auth.js` and `middlewares/auth.js`).
+    - `PORT` is the port used by the server (`5000` by default).
+    - `MONGO_USER`, `MONGO_PASSWORD`, `MONGO_DB` and `APP_PORT` are used by `compose.yaml`.
+
+4.  **Start MongoDB** (local `mongod`, Docker container, or Atlas) and make sure `DATABASE_URL` points to it.
+
+5.  **Start the server:**
+
+    ```bash
+    npm start
+    ```
+
+    For development with automatic restart:
+
     ```bash
     npm run dev
     ```
-    The server will be running on `http://localhost:5000`.
+
+    The server listens on `http://localhost:5000` (or the value of `PORT`) after the MongoDB connection succeeds.
+
+6.  **Check the health endpoint:**
+
+    ```bash
+    curl -i http://localhost:5000/health
+    ```
+
+    - `200` with `{"status":"ok"}` when MongoDB is connected.
+    - `503` with `{"status":"unavailable"}` when MongoDB is not connected.
+
+    Note: `server.js` only starts listening after `mongoose.connect` succeeds. If MongoDB is unreachable at startup, the server does not listen and `/health` cannot be reached.
+
+---
+
+## Tests
+
+Run all unit and integration tests:
+
+```bash
+npm test
+```
+
+Run the tests with a coverage report:
+
+```bash
+npm test -- --coverage --coverageReporters=text-summary
+```
+
+The coverage report is written to `coverage/` (ignored by Git). The default reporters are `text` and `lcov` (`coverage/lcov.info`).
+
+Notes:
+
+- Always use `npm test` (it runs Jest with `--experimental-vm-modules`). Do not run `npx jest` directly.
+- The tests do not need MongoDB and do not need a `.env` file: they use mocks and set their own test secrets.
+- `tests/integration/imports-casse.test.js` reads `git ls-files`. A new file that is imported but not yet tracked by Git makes this test fail. Run `git add` on new files before `npm test`.
+- The list of tests is in `docs/tests/liste-tests.txt`.
+
+For the full step-by-step reconstruction procedure, see `docs/reconstruction-environnement.md`.
 
 ---
 
@@ -166,3 +239,5 @@ docker compose down
 # Redémarrer et vérifier l'API
 docker compose up -d
 curl http://localhost:5000/
+curl http://localhost:5000/health
+```
