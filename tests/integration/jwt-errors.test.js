@@ -20,6 +20,10 @@ describe("Integration - JWT errors (P02)", () => {
     expect(res.status).toBe(401);
     expect(res.body).toHaveProperty("status", "error");
     expect(typeof res.body.message).toBe("string");
+    expect(res.body).not.toHaveProperty("stack");
+    expect(JSON.stringify(res.body)).not.toMatch(
+      /stack|internal|jsonwebtoken|secret-de-test-p02/i
+    );
   });
 
   test("jeton malforme -> 401", async () => {
@@ -30,6 +34,10 @@ describe("Integration - JWT errors (P02)", () => {
     expect(res.status).toBe(401);
     expect(res.body).toHaveProperty("status", "error");
     expect(typeof res.body.message).toBe("string");
+    expect(res.body).not.toHaveProperty("stack");
+    expect(JSON.stringify(res.body)).not.toMatch(
+      /stack|internal|jsonwebtoken|secret-de-test-p02/i
+    );
   });
 
   test("jeton expire -> 401", async () => {
@@ -49,6 +57,10 @@ describe("Integration - JWT errors (P02)", () => {
     expect(res.status).toBe(401);
     expect(res.body).toHaveProperty("status", "error");
     expect(typeof res.body.message).toBe("string");
+    expect(res.body).not.toHaveProperty("stack");
+    expect(JSON.stringify(res.body)).not.toMatch(
+      /stack|internal|jsonwebtoken|secret-de-test-p02/i
+    );
   });
 
   test("signature invalide -> 401", async () => {
@@ -65,5 +77,9 @@ describe("Integration - JWT errors (P02)", () => {
     expect(res.status).toBe(401);
     expect(res.body).toHaveProperty("status", "error");
     expect(typeof res.body.message).toBe("string");
+    expect(res.body).not.toHaveProperty("stack");
+    expect(JSON.stringify(res.body)).not.toMatch(
+      /stack|internal|jsonwebtoken|secret-de-test-p02/i
+    );
   });
 });
