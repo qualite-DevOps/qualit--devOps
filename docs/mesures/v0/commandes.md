@@ -5,11 +5,18 @@ Toutes les mesures doivent être exécutées sur le tag `v0-baseline`, sans modi
 ## npm audit
 npm audit --omit=dev --json > docs/mesures/v0/securite/npm-audit-v0.json
 
-## Gitleaks — commit de référence
-gitleaks git . --log-opts="df92883" --report-format json --report-path docs/mesures/v0/securite/gitleaks-baseline-v0.json --redact
+## Gitleaks — commit de référence (V0)
+gitleaks git . --log-opts="df92883" --redact --exit-code 1
 
-## Gitleaks — historique étendu
+## Gitleaks — historique étendu (V0)
 gitleaks git . --report-format json --report-path docs/mesures/v0/securite/gitleaks-v0.json --redact
+
+## Gitleaks — vérifications P08 (branche ci/p08-gitleaks)
+gitleaks version
+gitleaks dir . --redact --exit-code 1
+gitleaks git . --redact --baseline-path docs/mesures/v0/securite/gitleaks-baseline-v0.json --exit-code 1
+
+La baseline `docs/mesures/v0/securite/gitleaks-baseline-v0.json` contient les 8 détections historiques acceptées et expurgées ; ne pas l'écraser avec le scan du commit de référence. `.gitleaksignore` est chargé automatiquement depuis la racine du dépôt.
 
 ## Semgrep
 semgrep scan --config p/security-audit --metrics=off --json --output docs/mesures/v0/securite/semgrep-v0.json .

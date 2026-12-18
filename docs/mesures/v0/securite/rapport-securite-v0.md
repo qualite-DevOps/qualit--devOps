@@ -13,11 +13,27 @@
 - Preuve : `securite/npm-audit-v0.json`.
 
 ## 2. Gitleaks
+
+### 2.1 Mesure V0
 - Version : 8.30.1.
-- Scan du commit de référence : 0 détection.
-- Scan étendu de l'historique : 82 détections.
-- Attention : 76 détections du scan étendu sont des faux positifs liés aux artefacts de mesure ajoutés ultérieurement. Ce résultat ne doit pas être confondu avec le scan du commit de référence.
-- Preuves : `securite/gitleaks-baseline-v0.json` et `securite/gitleaks-v0.json`.
+- Scan du commit de référence (`df92883`) : 0 détection.
+- Scan étendu de l'historique (rapport `securite/gitleaks-v0.json`) : 82 détections, réparties en 79 `generic-api-key` et 3 `curl-auth-user`.
+- Classification P08 : les 79 `generic-api-key` sont des faux positifs — ils portent sur le champ `key` (identifiants techniques de 76 issues et 3 hotspots SonarQube) dans `docs/mesures/v0/sonar-issues.json` et `docs/mesures/v0/sonar-hotspots.json`, supprimés du dépôt depuis. Les 3 `curl-auth-user` correspondent à des identifiants par défaut d'une instance SonarQube locale dans d'anciennes commandes de documentation, retirées des fichiers courants.
+- Attention : ces détections historiques ne concernent pas le code applicatif ni le commit de référence `df92883` ; elles ne doivent pas être confondues avec le scan du commit de référence.
+- Preuve initiale : `securite/gitleaks-v0.json` (rapport expurgé).
+
+### 2.2 Remédiation P08 (branche `ci/p08-gitleaks`)
+- **Rapport Newman** : 5 JWT historiques détectés dans `docs/mesures/branche-travail/fiabilite/newman/rapport-execution-newman.json` (2 variables d'environnement et 3 en-têtes `Authorization`). Le rapport a été assaini avec `scripts/analyse/newman_assainir.py` ; il reste un JSON valide et conserve statistiques, timings, assertions et corps de réponse, sans JWT résiduel.
+- **Faux positifs Sonar** : `.gitleaksignore` à la racine exclut uniquement les deux empreintes exactes des fichiers `sonar-issues.json` et `sonar-hotspots.json` au commit `cc80a20` (règle `generic-api-key`, ligne 1). La règle `generic-api-key` n'est pas désactivée globalement.
+- **Baseline** : `securite/gitleaks-baseline-v0.json` contient les 8 détections historiques acceptées et expurgées (`--redact`) : 5 `jwt` (commit `81585f7`, rapport Newman historique) et 3 `curl-auth-user` (commits `cc80a20` et `e37a79f`, documentation historique). Aucune nouvelle détection n'y est ajoutée.
+- **Vérifications locales (Gitleaks 8.30.1)** :
+  - `gitleaks dir . --redact --exit-code 1` : 0 détection.
+  - `gitleaks git . --redact --baseline-path docs/mesures/v0/securite/gitleaks-baseline-v0.json --exit-code 1` : 0 nouvelle détection, exit 0.
+  - `gitleaks git . --log-opts="df92883" --redact` : 0 détection.
+  - Sans baseline, l'historique avec `.gitleaksignore` seul remonte les 8 détections couvertes (exit 1), ce qui confirme que le job échoue sur toute détection non couverte.
+- **CI** : job indépendant `secrets` dans `.github/workflows/ci.yml`, Gitleaks 8.30.1 épinglé avec contrôle SHA-256 de l'archive, `actions/checkout@v4` avec `fetch-depth: 0`, scan du répertoire puis scan de l'historique avec la baseline, `--redact` et `--exit-code 1`.
+- **Limites / restant à confirmer** : l'exécution réelle du job sur GitHub Actions reste à confirmer (non exécutée localement) ; l'historique Git contient toujours les valeurs d'origine (non réécrit), la baseline et le rapport `gitleaks-v0.json` étant expurgés ; les identifiants par défaut historiques restent dans l'historique Git.
+- **Preuves** : `.gitleaksignore`, `securite/gitleaks-baseline-v0.json`, `securite/gitleaks-v0.json`, `.github/workflows/ci.yml`, `docs/mesures/branche-travail/fiabilite/newman/rapport-execution-newman.json`.
 
 ## 3. Semgrep
 - Version : 1.188.0.

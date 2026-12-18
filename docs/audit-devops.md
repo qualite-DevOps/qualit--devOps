@@ -90,7 +90,7 @@ Les preuves brutes sont dans `docs/mesures/v0/maintenabilite/` ou archivées par
 |---|---|
 | Existant | `.env` ignoré, ni suivi ni présent dans l'historique ; secrets lus via `process.env` ; scan Gitleaks de `df92883` par Emna : 0 détection |
 | Lacunes | Pas de `.env.example` ; pas de `.gitleaksignore`, de pre-commit ni d'étape CI Gitleaks ; aucune consigne sur la robustesse de `JWT_SECRET` |
-| Précision | Un scan de l'historique complet du dépôt d'équipe a produit des détections, toutes dans `docs/mesures/v0/` (clés d'issues SonarQube, probables faux positifs, et `admin:admin` dans des commandes de documentation). Décision d'Emna ; aucune ne concerne le code ni `df92883`. Un premier scan sur le worktree était invalide (0 commit analysé) et n'est pas retenu |
+| Précision | Un scan de l'historique complet du dépôt d'équipe a produit des détections, toutes dans `docs/mesures/v0/` (clés d'issues SonarQube, probables faux positifs, et identifiants par défaut d'une instance SonarQube locale (masqués) dans des commandes de documentation). Décision d'Emna ; aucune ne concerne le code ni `df92883`. Un premier scan sur le worktree était invalide (0 commit analysé) et n'est pas retenu |
 | Impact | Risque de fuite non surveillé dans la durée |
 
 ### 3.9 Dépendances et reproductibilité

@@ -51,7 +51,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer invalid.token.value"
+              "value": "Bearer [MASQUE]"
             }
           ],
           "method": "GET"
@@ -213,12 +213,12 @@
       },
       {
         "type": "any",
-        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjE0MDQzNTI5ZjE3MmU5OWEyY2RlZGEiLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc5NjQ3MzkzNywiZXhwIjoxNzk2NDc3NTM3fQ.OChQErZzvSJw6tvAIpJPmVhiPPoK8jtonCDTzPXcqfU",
+        "value": "[MASQUE]",
         "key": "studentToken"
       },
       {
         "type": "any",
-        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjE0MDQzNzI5ZjE3MmU5OWEyY2RlZGMiLCJyb2xlIjoiY29tcGFueV9zdXBlcnZpc29yIiwiaWF0IjoxNzk2NDczOTQwLCJleHAiOjE3OTY0Nzc1NDB9.nVg_P66jMV24f9KVxro5ao85-y_oC_K2P78vDAi0-9Y",
+        "value": "[MASQUE]",
         "key": "companyToken"
       }
     ]
@@ -587,7 +587,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer invalid.token.value"
+              "value": "Bearer [MASQUE]"
             },
             {
               "key": "User-Agent",
@@ -786,7 +786,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjE0MDQzNTI5ZjE3MmU5OWEyY2RlZGEiLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc5NjQ3MzkzNywiZXhwIjoxNzk2NDc3NTM3fQ.OChQErZzvSJw6tvAIpJPmVhiPPoK8jtonCDTzPXcqfU"
+              "value": "Bearer [MASQUE]"
             },
             {
               "key": "User-Agent",
@@ -945,7 +945,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjE0MDQzNzI5ZjE3MmU5OWEyY2RlZGMiLCJyb2xlIjoiY29tcGFueV9zdXBlcnZpc29yIiwiaWF0IjoxNzk2NDczOTQwLCJleHAiOjE3OTY0Nzc1NDB9.nVg_P66jMV24f9KVxro5ao85-y_oC_K2P78vDAi0-9Y"
+              "value": "Bearer [MASQUE]"
             },
             {
               "key": "User-Agent",
@@ -1228,7 +1228,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjE0MDQzNzI5ZjE3MmU5OWEyY2RlZGMiLCJyb2xlIjoiY29tcGFueV9zdXBlcnZpc29yIiwiaWF0IjoxNzk2NDczOTQwLCJleHAiOjE3OTY0Nzc1NDB9.nVg_P66jMV24f9KVxro5ao85-y_oC_K2P78vDAi0-9Y"
+              "value": "Bearer [MASQUE]"
             },
             {
               "key": "User-Agent",
