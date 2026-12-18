@@ -45,13 +45,12 @@ const sprintSchema = new mongoose.Schema(
 sprintSchema.index({ project: 1, title: 1 }, { unique: true });
 
 // checking if endDate is chosen correctly after startDate
-sprintSchema.pre("save", function (next) {
+sprintSchema.pre("save", async function () {
     if (this.endDate <= this.startDate) {
-        next(new Error("End date must be after start date!"));
+        const error = new Error("End date must be after start date!");
         error.name = "ValidationError";
-        return next(error);
+        throw error;
     }
-    next();
 });
 
 const Sprint = mongoose.models.Sprint || mongoose.model('Sprint', sprintSchema);
