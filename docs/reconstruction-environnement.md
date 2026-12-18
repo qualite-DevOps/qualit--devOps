@@ -21,20 +21,52 @@ Il distingue :
 
 Le dépôt ne fixe pas la version de Node (`engines` absent de `package.json`, pas de `.nvmrc`). La CI et le Dockerfile utilisent Node 22. Il faut donc installer Node 22 LTS manuellement.
 
-## 3. État de vérification (relevé le 18 décembre 2026)
+## 3. État de vérification (relevé du 18 décembre 2026)
 
-| # | Étape | Statut | Détail |
+### 3.1 Reconstruction personnelle — Oumayma (18/12/2026)
+
+Cette reconstruction a été réalisée par l'auteure du document. Elle ne constitue
+pas une reconstruction indépendante par un tiers.
+
+| # | Étape | Statut | Résultat observé |
 |---|---|---|---|
-| 1 | Cloner le dépôt dans un nouvel emplacement | À valider | Non exécuté lors de l'audit |
-| 2 | Installer les dépendances avec `npm ci` | À valider | `node_modules` déjà présent sur le poste d'audit ; `npm ci` non relancé |
-| 3 | Configurer `.env` depuis `.env.example` | Vérifié (partiel) | Fichier `.env` présent et ignoré par Git ; la création depuis `.env.example` n'a pas été refaite |
-| 4 | Démarrer MongoDB | À valider | Aucun `mongod` local, démon Docker arrêté |
-| 5 | Démarrer le backend | À valider | Non exécuté (dépend de l'étape 4) |
-| 6 | Vérifier `/health` sur un serveur réel | À valider | Non exécuté (dépend de l'étape 5). Vérifié par les tests Supertest (200 et 503) |
-| 7 | Exécuter `npm test` | Vérifié | 27 suites et 267 tests réussis |
-| 8 | Générer la couverture | Vérifié | `npm test -- --coverage --coverageReporters=text-summary` |
+| 1 | Cloner `develop` dans un nouvel emplacement | Vérifié | Clone propre |
+| 2 | Installer les dépendances avec `npm ci` | Vérifié | Réussi (Node v22.19.0, npm 11.12.1) |
+| 3 | Configurer `.env` depuis `.env.example` | Vérifié | `.env` ignoré par Git |
+| 4 | Démarrer MongoDB | Vérifié | MongoDB 7 sous Docker |
+| 5 | Démarrer le backend | Vérifié | Serveur démarré |
+| 6 | Vérifier `/health` | Vérifié | HTTP 200 |
+| 7 | Exécuter `npm test` | Vérifié | 27 suites, 267 tests réussis |
+| 8 | Générer la couverture | Vérifié | Campagne P03 sur `develop` (`ad8489b`) : 72,01 % lignes, 85,25 % branches, 76,92 % fonctions |
 
-Poste de l'audit : Windows, Git Bash, Node `v22.19.0`, npm `11.12.1`, Docker 29.0.1 et Compose v2.40.3 installés (démon non démarré).
+Les chiffres de couverture de la campagne P03 du 18/12 sont issus de la campagne
+sur `develop`, commit `ad8489b`, et non du clone `p12-validation/`.
+
+Pour `p12-validation/coverage/lcov.info` (clone au commit `2290e13`), la mesure
+est distincte :
+
+- Lines : 72,07 %
+- Branches : 85,61 %
+- Functions : 76,92 %
+
+Preuves associées : `coverage/lcov.info` de la campagne P03, clone
+`p12-validation/` (commit `2290e13`) avec son propre `coverage/lcov.info`, et
+`docs/test-reconstruction.md`.
+
+Limites : aucun temps ni incident n'a été consigné pendant cette reconstruction.
+Le test poste vierge avec `docker compose up --build` et persistance n'a pas été
+documenté sous P12.
+
+### 3.2 Reconstruction indépendante — à faire
+
+| Élément | Statut |
+|---|---|
+| Reconstruction par Mahran ou Emna, sans aide de l'auteure | À faire |
+| Journal des étapes, incidents et temps | À faire |
+| Captures | À faire |
+| Checklist | `docs/test-reconstruction.md` |
+
+Poste de l'audit initial : Windows, Git Bash, Node `v22.19.0`, npm `11.12.1`, Docker 29.0.1 et Compose v2.40.3 installés (démon non démarré lors de l'audit).
 
 ## 4. Procédure de reconstruction
 
@@ -190,6 +222,9 @@ Résultat attendu : le résumé s'affiche dans la console et le dossier `coverag
 - **Démarrage conditionné à MongoDB** : `server.js` n'appelle `server.listen` qu'après la connexion réussie à MongoDB. Sans base joignable, le serveur ne répond pas et `/health` n'est pas accessible.
 - **MongoDB sur un port non standard** : vérifier `DATABASE_URL` dans `.env` (le port 27017 est la valeur par défaut).
 - **`docs/tests/liste-tests.txt`** : liste régénérée en UTF-8 à partir des fichiers de tests actuels.
+- **Séparation développement / staging** : non documentée dans ce dépôt. La configuration staging et le déploiement relèvent de Mahran (P11).
+- **Gel des versions** : `package.json` n'a pas de champ `engines` et il n'y a pas de `.nvmrc`. Ajout à demander à Mahran.
+- **Reconstruction indépendante** : voir la checklist `docs/test-reconstruction.md`.
 - **Hors périmètre P12 (à transmettre à Mahran)** : `Dockerfile` (HEALTHCHECK encore sur `/`), `.github/workflows/ci.yml` (job `tests-integration` avec un service Mongo que les tests n'utilisent pas ; étapes de diagnostic « Diagnose npm lockfile »), absence de `.nvmrc` et de `engines` dans `package.json`.
 
 ## 6. Preuves à conserver pour le rapport DMAIC
@@ -200,4 +235,5 @@ Résultat attendu : le résumé s'affiche dans la console et le dossier `coverag
 - Sortie de `npm test -- --coverage --coverageReporters=text-summary`.
 - Sortie de `curl -i http://localhost:5000/health` sur un serveur réellement démarré.
 - Sortie de `git status` avant et après `npm ci`.
-- Sortie de `git diff --check` sur la branche `docs/oumayma-p12-reproducibility`.
+- Sortie de `git diff --check` sur la branche de travail P12/P03/P06 (`docs/oumayma-p03-p06-p12-finalisation`).
+- Journal de reconstruction personnelle et checklist : `docs/test-reconstruction.md`.
