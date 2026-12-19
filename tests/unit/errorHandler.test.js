@@ -1,4 +1,5 @@
 import { describe, test, expect, jest, beforeEach, afterEach } from "@jest/globals";
+import { MulterError } from "multer";
 import AppError from "../../utils/appError.js";
 import globalErrorHandler from "../../middlewares/errorHandler.js";
 
@@ -86,6 +87,41 @@ describe("globalErrorHandler (P01/P02)", () => {
     expect(res.json).toHaveBeenCalledWith({
       status: "error",
       message: "boom",
+    });
+  });
+
+  test("maps LIMIT_FILE_SIZE to 413", () => {
+    const res = makeRes();
+
+    globalErrorHandler(
+      new MulterError("LIMIT_FILE_SIZE", "file"),
+      {},
+      res,
+      () => {}
+    );
+
+    expect(res.status).toHaveBeenCalledWith(413);
+    expect(res.json).toHaveBeenCalledWith({
+      status: "error",
+      message: expect.stringMatching(/taille maximale/i),
+    });
+  });
+
+  test.each([
+    "LIMIT_FIELD_COUNT",
+    "LIMIT_FIELD_VALUE",
+    "LIMIT_PART_COUNT",
+    "LIMIT_UNEXPECTED_FILE",
+    "LIMIT_FILE_COUNT",
+  ])("maps %s to 400", (code) => {
+    const res = makeRes();
+
+    globalErrorHandler(new MulterError(code), {}, res, () => {});
+
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith({
+      status: "error",
+      message: "Requête de téléversement invalide.",
     });
   });
 });

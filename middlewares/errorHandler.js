@@ -1,5 +1,6 @@
 import AppError from "../utils/appError.js";
 import { ZodError } from "zod";
+import { MulterError } from "multer";
 
 const globalErrorHandler = (err, req, res, next) => {
   let error = { ...err };
@@ -21,6 +22,18 @@ const globalErrorHandler = (err, req, res, next) => {
     });
     const message = `Validation failed: ${errors.join(". ")}`;
     error = new AppError(message, 400);
+  }
+
+  // Handle Multer upload errors
+  if (err instanceof MulterError) {
+    if (err.code === "LIMIT_FILE_SIZE") {
+      error = new AppError(
+        "Le fichier dépasse la taille maximale autorisée de 10 Mo.",
+        413
+      );
+    } else {
+      error = new AppError("Requête de téléversement invalide.", 400);
+    }
   }
 
   if (err.name === "ValidationError") {
