@@ -1,6 +1,7 @@
 import AppError from "../utils/appError.js";
 import { ZodError } from "zod";
 import { MulterError } from "multer";
+import { logRequestEvent } from "../utils/securityLogger.js";
 
 const globalErrorHandler = (err, req, res, next) => {
   let error = { ...err };
@@ -84,6 +85,16 @@ const globalErrorHandler = (err, req, res, next) => {
   // An AppError produced above already carries its status code
   error.statusCode = error.statusCode || 500;
   error.message = error.message || "Something went wrong!";
+
+  // Journalise uniquement les erreurs serveur (5xx), sans message ni pile (P18).
+  if (error.statusCode >= 500) {
+    logRequestEvent(req, {
+      event: "security.request.error",
+      level: "error",
+      statusCode: error.statusCode,
+      errorName: err.name,
+    });
+  }
 
   // Send final response
   res.status(error.statusCode).json({
