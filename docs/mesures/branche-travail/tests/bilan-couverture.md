@@ -1,4 +1,69 @@
 ﻿
+> **Note de lecture :** la campagne de référence actuelle est celle du 18/12/2026
+> sur `develop`. La campagne du 05/12/2026 est conservée plus bas comme
+> historique de la branche `feature/oumayma-measure`.
+
+# Campagne actuelle — 18/12/2026 (develop, commit ad8489b)
+
+## 1. Environnement
+
+- Node.js : 22.19.0
+- npm : 11.12.1
+- Jest : 30.5.2 (coverageProvider v8)
+- Supertest : 7.3.2
+- MongoDB : non utilisé par les tests
+
+## 2. Commande
+
+```bash
+npm test -- --coverage --coverageReporters=text-summary
+```
+
+## 3. Périmètre
+
+Fichiers de `controllers/`, `middlewares/`, `utils/` et `validations/`
+(`collectCoverageFrom` dans `jest.config.js`).
+
+## 4. Résultats
+
+- Suites : 27 (21 unitaires, 6 intégration)
+- Tests : 267 réussis, 0 échec
+- Statements : 72,01 % (2122/2947)
+- Branches : 85,25 % (237/278)
+- Functions : 76,92 % (40/52)
+- Lines : 72,01 % (2122/2947)
+
+Ces valeurs sont issues de `coverage/lcov.info` et correspondent à
+`docs/reconstruction-environnement.md`.
+
+## 5. Seuils du contrat qualité
+
+- TST-1 (lignes ≥ 60 %) : atteint (72,01 %).
+- TST-2 (branches ≥ 50 %) : atteint (85,25 %).
+
+## 6. Isolation de la base
+
+Les tests n'ouvrent aucune connexion MongoDB : ils utilisent des mocks et
+Supertest. `tests/helpers/db.js` n'est importé par aucun test. Le job CI
+`tests-integration` démarre un service Mongo qui n'est pas utilisé par la suite
+(à signaler à Mahran, hors périmètre Oumayma).
+
+## 7. Limites
+
+- La couverture ne porte pas sur tout le backend.
+- Elle ne prouve pas l'absence de défauts.
+- Le contrat qualité cite `c8` ; la mesure actuelle utilise Jest v8. Les chiffres
+  sont cohérents, mais l'outil doit être aligné avec Mahran.
+
+## 8. Preuve CI
+
+Artefact `couverture` du run `50329706856` (develop, ad8489b), disponible au
+moment de l'audit.
+
+---
+
+# Campagne historique — 05/12/2026 (feature/oumayma-measure)
+
 # Bilan de couverture des tests — Branche de travail
 
 ## 1. Objectif

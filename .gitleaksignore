@@ -1,0 +1,6 @@
+# P08 - Faux positifs historiques Gitleaks 8.30.1 (SEC-C4)
+# Les 79 detections generic-api-key portent sur le champ "key" des exports SonarQube
+# (identifiants techniques d'issues/hotspots, pas des secrets).
+# Fichiers historiques uniquement presents au commit cc80a20488b3a7952b352e658464db5fefe957c8.
+cc80a20488b3a7952b352e658464db5fefe957c8:docs/mesures/v0/sonar-issues.json:generic-api-key:1
+cc80a20488b3a7952b352e658464db5fefe957c8:docs/mesures/v0/sonar-hotspots.json:generic-api-key:1
