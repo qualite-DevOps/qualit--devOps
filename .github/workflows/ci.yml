@@ -41,7 +41,6 @@ jobs:
           echo "SONAR_TOKEN=$TOKEN" >> "$GITHUB_ENV"
       - run: bash scripts/configure-quality-gate.sh
       - name: Analyse et verdict (LECTURE SEULE en Improve)
-        continue-on-error: true   # Control : supprimer cette seule ligne
         run: |
           docker run --rm --network host -v "$PWD:/usr/src" \
             -e SONAR_HOST_URL -e SONAR_TOKEN sonarsource/sonar-scanner-cli:5 \
