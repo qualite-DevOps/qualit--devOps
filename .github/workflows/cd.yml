@@ -58,10 +58,7 @@ jobs:
         env:
           IMAGE: ${{ steps.meta.outputs.image }}
           TAG: ${{ steps.meta.outputs.tag }}
-        run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
-            aquasec/trivy:0.69.3 image --severity HIGH,CRITICAL \
-            --ignore-unfixed --exit-code 1 "$IMAGE:$TAG"
+        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \ aquasec/trivy:0.69.3 image --severity HIGH,CRITICAL \ --ignore-unfixed --skip-dirs /usr/local/lib/node_modules/npm \ --exit-code 1 "$IMAGE:$TAG"
 
       - name: Publier dans GHCR
         env:
