@@ -21,3 +21,5 @@ __pycache__/
 # en conservant le marqueur de dossier.
 storage/uploads/*
 !storage/uploads/.gitkeep
+
+.deployed-tag
