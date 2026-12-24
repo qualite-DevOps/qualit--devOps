@@ -1,0 +1,128 @@
+name: CD
+
+on:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+    inputs:
+      casser_smoke_test:
+        description: "Demonstration : forcer l'echec du smoke test"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-staging
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  livraison:
+    name: build, scan, publication
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.meta.outputs.image }}
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Nom et tags de l'image (GHCR exige des minuscules)
+        id: meta
+        run: |
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+          echo "tag=1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+          echo "sha=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Construire l'image
+        env:
+          IMAGE: ${{ steps.meta.outputs.image }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          SHA_TAG: ${{ steps.meta.outputs.sha }}
+        run: |
+          docker build \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.version=$TAG" \
+            -t "$IMAGE:$TAG" -t "$IMAGE:$SHA_TAG" .
+
+      # Trivy 0.69.3 : version non touchee par la compromission de mars 2026
+      - name: Scanner l'image (bloque la publication)
+        env:
+          IMAGE: ${{ steps.meta.outputs.image }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.69.3 image --severity HIGH,CRITICAL \
+            --ignore-unfixed --exit-code 1 "$IMAGE:$TAG"
+
+      - name: Publier dans GHCR
+        env:
+          IMAGE: ${{ steps.meta.outputs.image }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push --all-tags "$IMAGE"
+
+  staging:
+    name: deploiement staging et smoke test
+    needs: livraison
+    runs-on: ubuntu-latest
+    environment: staging
+    permissions:
+      contents: read
+      packages: read
+    env:
+      IMAGE: ${{ needs.livraison.outputs.image }}
+      TAG: ${{ needs.livraison.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generer .env (secrets ephemeres, jamais versionnes)
+        run: |
+          MONGO_PASSWORD="$(openssl rand -hex 24)"
+          JWT_SECRET="$(openssl rand -hex 32)"
+          echo "::add-mask::$MONGO_PASSWORD"
+          echo "::add-mask::$JWT_SECRET"
+          cat > .env <<EOT
+          NODE_ENV=production
+          PORT=5000
+          APP_PORT=5000
+          MONGO_USER=staging
+          MONGO_PASSWORD=$MONGO_PASSWORD
+          DATABASE_URL=mongodb://staging:$MONGO_PASSWORD@mongo:27017/pfe?authSource=admin
+          JWT_SECRET=$JWT_SECRET
+          EOT
+
+      - name: Connexion a GHCR
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Deployer
+        run: bash scripts/deploy.sh "$TAG"
+
+      - name: Smoke test
+        env:
+          HEALTH_PATH: ${{ inputs.casser_smoke_test && '/health-inexistant' || '/health' }}
+        run: bash scripts/smoke-test.sh
+
+      - name: Collecter les logs et la version
+        if: always()
+        run: |
+          echo "Version : $IMAGE:$TAG (commit $GITHUB_SHA)" | tee -a "$GITHUB_STEP_SUMMARY" > staging.log
+          docker compose -f compose.yaml -f infra/compose.staging.yaml logs --no-color >> staging.log 2>&1 || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-staging-${{ env.TAG }}
+          path: staging.log
+          retention-days: 90
