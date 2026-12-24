@@ -5,6 +5,12 @@ import { UserStory } from "../models/userStory.js";
 import AppError from "../utils/appError.js";
 import catchAsync from "../utils/catchAsync.js";
 
+const assertAssignee = (task, userId, action) => {
+  if (task.assignedTo?.toString() !== userId) {
+    throw new AppError(`You are not authorized to ${action}`, 403);
+  }
+};
+
 // CREATE TASK
 export const createTask = catchAsync(async (req, res, next) => {
   const { id_userstory } = req.params;
@@ -134,11 +140,7 @@ export const updateTask = catchAsync(async (req, res, next) => {
     return next(new AppError("Task not found", 404));
   }
 
-  if (task.assignedTo.toString() !== req.auth.userId) {
-    return next(
-      new AppError("You are not authorized to update this task", 403)
-    );
-  }
+  assertAssignee(task, req.auth.userId, "update this task");
 
   if (req.body.status && req.body.status !== task.status) {
     task.history.push({
@@ -170,11 +172,7 @@ export const deleteTask = catchAsync(async (req, res, next) => {
     });
   }
 
-  if (task.assignedTo.toString() !== req.auth.userId) {
-    return next(
-      new AppError("You are not authorized to delete this task", 403)
-    );
-  }
+  assertAssignee(task, req.auth.userId, "delete this task");
 
   await Task.findByIdAndDelete(req.params.id_task);
 
@@ -213,11 +211,8 @@ export const changeTaskStatus = catchAsync(async (req, res, next) => {
     return next(new AppError("Task not found", 404));
   }
 
-  if (task.assignedTo.toString() !== studentId) {
-    return next(
-      new AppError("You are not authorized to change this task status", 403)
-    );
-  }
+  assertAssignee(task, studentId, "change this task status");
+  
   if (req.body.status && req.body.status !== task.status) {
     task.history.push({
       status: req.body.status,
