@@ -111,7 +111,13 @@ jobs:
           sudo install -m 0755 "$RUNNER_TEMP/gitleaks" /usr/local/bin/gitleaks
           gitleaks version
       - name: Scanner le repertoire courant
-        run: gitleaks dir . --redact --exit-code 1
+        run: gitleaks dir . --redact --report-format json --report-path gitleaks-report.json --exit-code 1
+      - name: Publier le rapport Gitleaks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gitleaks-report
+          path: gitleaks-report.json
       - name: Scanner l'historique Git
         run: gitleaks git . --redact --baseline-path docs/mesures/v0/securite/gitleaks-baseline-v0.json --exit-code 1
 
