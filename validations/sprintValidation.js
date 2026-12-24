@@ -1,11 +1,7 @@
 import { z } from "zod";
+import { objectId } from "./common.js";
 
-// Custom validator for MongoDB ObjectId
-const objectIdSchema = z
-  .string()
-  .refine((val) => /^[0-9a-fA-F]{24}$/.test(val), {
-    message: "Invalid ObjectId format",
-  });
+const objectIdSchema = objectId("Invalid ObjectId format");
 
 //  create Sprint Schema validation
 export const createSprintSchema = z

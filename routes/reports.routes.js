@@ -18,6 +18,7 @@ import {
 
 import {
   loggedMiddleware,
+  isProjectMember,
   isStudent,
   isStudentOrSupervisor,
 } from "../middlewares/auth.js";
@@ -326,20 +327,7 @@ router.get("/download/:id", loggedMiddleware, downloadReport);
 router.post(
   "/html/sprint/:sprintId",
   loggedMiddleware,
-  (req, res, next) => {
-    // Comme isStudent et isSupervisor sont séparés, on combine manuellement pour permettre étudiant + superviseurs
-    if (
-      req.auth.role === "student" ||
-      req.auth.role === "university_supervisor" ||
-      req.auth.role === "company_supervisor"
-    ) {
-      next();
-    } else {
-      next(
-        new AppError("Access forbidden: Students and supervisors only!", 403)
-      );
-    }
-  },
+  isProjectMember,
   validateReport(generateSprintReportSchema),
   generateSprintHTML
 );
@@ -431,20 +419,7 @@ router.post(
 router.post(
   "/html/global/:projectId",
   loggedMiddleware,
-  (req, res, next) => {
-    // Même combinaison pour étudiant + superviseurs
-    if (
-      req.auth.role === "student" ||
-      req.auth.role === "university_supervisor" ||
-      req.auth.role === "company_supervisor"
-    ) {
-      next();
-    } else {
-      next(
-        new AppError("Access forbidden: Students and supervisors only!", 403)
-      );
-    }
-  },
+  isProjectMember,
   validateReport(generateGlobalReportSchema),
   generateGlobalHTML
 );

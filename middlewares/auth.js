@@ -128,3 +128,9 @@ export const isUniversitySupervisor = (req, res, next) => {
         new AppError("Access forbidden: University supervisors only!", 403)
     );
 };
+
+export const isProjectMember = (req, res, next) => {
+  const roles = ["student", "university_supervisor", "company_supervisor"];
+  if (roles.includes(req.auth?.role)) return next();
+  return next(new AppError("Access forbidden: Students and supervisors only!", 403));
+};
