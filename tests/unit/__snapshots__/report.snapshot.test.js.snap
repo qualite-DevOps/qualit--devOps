@@ -345,7 +345,7 @@ exports[`rapports HTML - instantanés rapport global 1`] = `
       </div>
       
       <div style="text-align: center; color: #718096; margin-top: 60px; padding-top: 30px; border-top: 2px solid #e2e8f0;">
-        <p style="font-size: 1.1rem;">Rapport généré le 01/02/2026 11:00:00</p>
+        <p style="font-size: 1.1rem;">Rapport généré le 01/02/2026 10:00:00</p>
       </div>
     </div>
   </div>
@@ -595,7 +595,7 @@ exports[`rapports HTML - instantanés rapport sprint 1`] = `
       </div>
       
       <div style="text-align: center; color: #718096; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
-        Rapport généré le 01/02/2026 11:00:00
+        Rapport généré le 01/02/2026 10:00:00
       </div>
     </div>
   </div>
