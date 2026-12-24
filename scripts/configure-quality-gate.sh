@@ -12,8 +12,9 @@ api() {
   local args=()
   for p in "$@"; do args+=(--data-urlencode "$p"); done
   [ "$method" = GET ] && args=(-G "${args[@]}")
-  curl -fsS -u "$SONAR_TOKEN:" -X "$method" "$SONAR_HOST_URL/api/$path" "${args[@]}"
+  printf 'user = "%s:"\n' "$SONAR_TOKEN" | curl -fsS --config - -X "$method" "$SONAR_HOST_URL/api/$path" "${args[@]}"
 }
+
 
 api GET qualitygates/show "name=$GATE" >/dev/null 2>&1 ||
   api POST qualitygates/create "name=$GATE" >/dev/null

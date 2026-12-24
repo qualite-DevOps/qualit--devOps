@@ -33,10 +33,10 @@ jobs:
           timeout 300 bash -c 'until curl -s $SONAR_HOST_URL/api/system/status | grep -q "\"UP\""; do sleep 5; done'
           PASS="Aa1!$(openssl rand -hex 16)"
           echo "::add-mask::$PASS"
-          curl -fsS -u admin:admin -X POST "$SONAR_HOST_URL/api/users/change_password" \
+          printf 'user = "admin:admin"\n' | curl -fsS --config - -X POST "$SONAR_HOST_URL/api/users/change_password" \
             --data-urlencode login=admin --data-urlencode previousPassword=admin \
             --data-urlencode "password=$PASS"
-          TOKEN="$(curl -fsS -u "admin:$PASS" -X POST "$SONAR_HOST_URL/api/user_tokens/generate" -d name=ci | jq -r .token)"
+          TOKEN="$(printf 'user = "admin:%s"\n' "$PASS" | curl -fsS --config - -X POST "$SONAR_HOST_URL/api/user_tokens/generate" -d name=ci | jq -r .token)"
           echo "::add-mask::$TOKEN"
           echo "SONAR_TOKEN=$TOKEN" >> "$GITHUB_ENV"
       - run: bash scripts/configure-quality-gate.sh
@@ -111,13 +111,7 @@ jobs:
           sudo install -m 0755 "$RUNNER_TEMP/gitleaks" /usr/local/bin/gitleaks
           gitleaks version
       - name: Scanner le repertoire courant
-        run: gitleaks dir . --redact --report-format json --report-path gitleaks-report.json --exit-code 1
-      - name: Publier le rapport Gitleaks
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: gitleaks-report
-          path: gitleaks-report.json
+        run: gitleaks dir . --redact --exit-code 1
       - name: Scanner l'historique Git
         run: gitleaks git . --redact --baseline-path docs/mesures/v0/securite/gitleaks-baseline-v0.json --exit-code 1
 
