@@ -335,3 +335,47 @@ exception doit être justifiée par écrit (fichier, ligne, règle, raison).
 - Contribution CONTROL : `docs/rapport/control-emna.md`
 - Contribution IMPROVE : `docs/rapport/improve-emna.md`
 - Section CONTROL – Sécurité prête pour le rapport collectif : `docs/rapport/control-securite-emna.md`
+
+---
+
+## Fiabilité — supervision et procédure de régression (O1, O2, O3, O7)
+
+Cette section décrit la supervision de l'application et la procédure de régression.
+Elle s'appuie sur le contrat qualité (`docs/contrat-qualite.md` §4.2, §7, §8).
+
+### Supervision
+
+- **Santé** : `GET /health` (`app.js`, `controllers/healthController.js`) renvoie `200` avec `{"status":"ok"}` quand MongoDB est connecté, et `503` avec `{"status":"unavailable"}` sinon. `server.js` n'écoute qu'après la connexion MongoDB : si la base est absente au démarrage, `/health` n'est pas joignable.
+- **Déploiement staging** : `.github/workflows/cd.yml` se déclenche sur `push` vers `main` ou `develop`, et manuellement. Il exécute la CI, construit et scanne l'image avec Trivy (HIGH/CRITICAL, `--ignore-unfixed`), publie l'image dans GHCR, puis lance `scripts/deploy.sh` et `scripts/smoke-test.sh`.
+- **Script de déploiement** : `scripts/deploy.sh` démarre la pile Compose avec le tag publié, attend `/health`, puis écrit le tag dans `.deployed-tag`. Si `/health` échoue, il affiche les journaux `app` et revient au tag précédent quand `.deployed-tag` existe. Ce retour arrière ne fonctionne que sur un hôte persistant (`docs/staging.md`).
+- **Smoke test** : `scripts/smoke-test.sh` vérifie `/health` (HTTP `200` et `"status":"ok"`) puis `POST /api/auth/signin` avec un compte inexistant (`401` attendu). Codes de sortie : `0` succès, `1` échec, `2` erreur d'usage. Variables : `BASE_URL`, `HEALTH_PATH`, `ATTEMPTS`, `DELAY_SECONDS`, `CURL_TIMEOUT`.
+- **Journaux et version** : le job `staging` collecte toujours les journaux Compose et la version dans `staging.log`, puis publie l'artefact `logs-staging-<tag>` pendant 90 jours.
+- **Suivi manuel** : `docs/tableau-de-bord.md` regroupe les indicateurs et leurs preuves.
+- **À faire** : supervision continue avec alertes, journalisation centralisée, tableau de bord automatique, registre des déploiements, sauvegarde/restauration MongoDB.
+
+### Procédure de régression
+
+Étapes : détection, ticket, correction, test, revue, déploiement, re-mesure.
+
+1. **Détection** : CI (`ci.yml` : tests, couverture c8, Quality Gate, Gitleaks), smoke test après déploiement, campagnes `scripts/mesures/`.
+2. **Ticket** : tracer l'anomalie dans une issue GitHub et la citer avec `Closes #n` dans la PR (`CONTRIBUTING.md`, `.github/pull_request_template.md`).
+3. **Correction** : branche `fix/…`, commit `test:` (rouge) puis commit `fix:` (vert).
+4. **Test** : `npm test` ; les suites d'intégration demandent `MONGO_URI_TEST` ; la CI exécute aussi `tests-integration` et `couverture-c8`.
+5. **Revue** : PR vers `develop`, une approbation avec un commentaire précis ; Oumayma est relue par Mahran.
+6. **Déploiement** : après fusion, le CD reconstruit, scanne, publie l'image, déploie en staging et lance le smoke test.
+7. **Re-mesure** : rejouer avec les mêmes outils et paramètres, archiver les sorties brutes et mettre à jour `docs/tableau-de-bord.md` (contrat §8.2).
+
+**Exemple réel : SC-04.**
+Le scénario SC-04 est détecté comme anomalie lors du rejeu V0 (`docs/mesures/v0/fiabilite/scenarios-v0-resume.md`).
+Le test `tests/integration/sc-04-tableau-de-bord.test.js` est ajouté par le commit `715653a` (O3) et expose `stats.totalTasks = 0`.
+La correction `f99a280` (`fix(dashboard): compter les taches des stories liees aux sprints (SC-04)`) modifie `controllers/userStory.js` et `controllers/dashboard.js`, puis est fusionnée par la PR #57 (`c54de6c`).
+Après correction, le test passe en local avec MongoDB.
+Restent à faire : le lien vers une issue, la sortie brute du test après correction, la nouvelle mesure c8, le relecteur consigné et le déploiement staging enregistré.
+
+### Documentation
+
+- Contribution CONTROL : `docs/rapport/control-oumayma.md` (§9.6 Supervision, §9.7 Procédure de régression)
+- Contrat qualité : `docs/contrat-qualite.md`
+- Rapports O2 et O3 : `docs/mesures/control/o2/rapport-o2.md`, `docs/mesures/control/o3/rapport-o3.md`
+- Configuration staging : `docs/staging.md`
+- Rapport DORA : `docs/mesures/v1/dora/rapport-dora-v1.md`

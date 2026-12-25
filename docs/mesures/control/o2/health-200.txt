@@ -1,0 +1,19 @@
+# Verification /health — base connectee
+date: 2026-12-25T16:58:49+01:00
+commande: curl -i http://127.0.0.1:5002/health
+application: /home/oumay/mesures-o2/app (copie de feature/oumayma-control-o1-o3, commit 8236633)
+commit: 8236633
+base: mongodb://127.0.0.1:27018/pfe_tracker_o2_health
+mongod: db version v7.0.48
+node: v22.19.0
+--- sortie brute ---
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+ETag: W/"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg"
+Date: Fri, 25 Dec 2026 15:58:49 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok"}

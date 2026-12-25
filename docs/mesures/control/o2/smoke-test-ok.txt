@@ -1,0 +1,10 @@
+# Smoke test — cas succes
+date: 2026-12-25T16:58:49+01:00
+commande: bash scripts/smoke-test.sh http://127.0.0.1:5002/health 3 1
+--- sortie ---
+Smoke test /health : http://127.0.0.1:5002/health
+Tentatives : 3, delai : 1s, timeout : 5s
+Date : 2026-12-25T16:58:49+01:00
+Tentative 1/3 : HTTP 200 — corps : {"status":"ok"}
+RESULTAT : SUCCES — /health repond 200 avec status ok.
+code_sortie: 0

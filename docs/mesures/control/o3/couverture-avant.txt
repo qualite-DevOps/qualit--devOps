@@ -1,0 +1,157 @@
+
+> pfe-backend@1.0.0 test
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand
+
+(node:44952) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS tests/integration/health.test.js (6.939 s)
+  ● Console
+
+    console.log
+      ◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      📚 Swagger docs available at http://localhost:5000/api-docs
+
+      at swaggerDocs (swagger.js:108:11)
+
+PASS tests/integration/project-flow.test.js
+  ● Console
+
+    console.log
+      ◇ injected env (2) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      📚 Swagger docs available at http://localhost:5000/api-docs
+
+      at swaggerDocs (swagger.js:108:11)
+
+PASS tests/integration/jwt-errors.test.js
+  ● Console
+
+    console.log
+      ◇ injected env (2) from .env // tip: ⌘ suppress logs { quiet: true }
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      📚 Swagger docs available at http://localhost:5000/api-docs
+
+      at swaggerDocs (swagger.js:108:11)
+
+PASS tests/integration/app.test.js
+  ● Console
+
+    console.log
+      ◇ injected env (2) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      📚 Swagger docs available at http://localhost:5000/api-docs
+
+      at swaggerDocs (swagger.js:108:11)
+
+PASS tests/integration/auth-flow.test.js
+  ● Console
+
+    console.log
+      ◇ injected env (2) from .env // tip: ⌘ enable debugging { debug: true }
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      📚 Swagger docs available at http://localhost:5000/api-docs
+
+      at swaggerDocs (swagger.js:108:11)
+
+PASS tests/unit/userEmailRegex.test.js
+PASS tests/unit/reportsAccess.test.js
+PASS tests/unit/accessControl.test.js
+PASS tests/unit/reportStats.test.js
+PASS tests/unit/reportCalculs.test.js
+PASS tests/unit/meetingController.test.js
+PASS tests/unit/meetingModel.test.js
+PASS tests/unit/validationController.test.js
+PASS tests/unit/healthController.test.js
+PASS tests/unit/signupRole.test.js
+PASS tests/unit/userValidation.test.js
+PASS tests/unit/reportsValidation.test.js
+PASS tests/unit/sprintValidation.test.js
+PASS tests/unit/userStoryValidation.test.js
+PASS tests/unit/taskValidation.test.js
+PASS tests/unit/projectValidation.test.js
+PASS tests/unit/errorHandler.test.js
+PASS tests/unit/authMiddleware.test.js
+PASS tests/integration/imports-casse.test.js
+PASS tests/unit/reportGeneration.test.js
+PASS tests/unit/catchAsync.test.js
+PASS tests/unit/appError.test.js
+
+Test Suites: 27 passed, 27 total
+Tests:       267 passed, 267 total
+Snapshots:   0 total
+Time:        43.953 s
+Ran all test suites.
+----------------------------|---------|----------|---------|---------|------------------------------
+File                        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s            
+----------------------------|---------|----------|---------|---------|------------------------------
+All files                   |   83.78 |    86.04 |   75.92 |   83.78 |                              
+ qualit--devOps             |   85.38 |       80 |      50 |   85.38 |                              
+  app.js                    |     100 |      100 |     100 |     100 |                              
+  server.js                 |       0 |        0 |       0 |       0 | 1-23                         
+  swagger.js                |   98.19 |      100 |     100 |   98.19 | 104-105                      
+ qualit--devOps/controllers |   44.18 |     82.4 |     100 |   44.18 |                              
+  ValidationController.js   |   77.98 |     62.5 |     100 |   77.98 | ...7,178-179,184-185,195-198 
+  auth.js                   |      54 |      100 |     100 |      54 | 27-49                        
+  dashboard.js              |   16.66 |      100 |     100 |   16.66 | 10-53,58-83                  
+  healthController.js       |     100 |      100 |     100 |     100 |                              
+  meetingController.js      |   98.75 |     91.3 |     100 |   98.75 | 44-45                        
+  project.js                |    15.1 |      100 |     100 |    15.1 | ...4-68,72-87,91-117,121-138 
+  reports.controller.js     |   40.55 |      100 |     100 |   40.55 | ...6,163-176,183-195,202-216 
+  sprint.js                 |   25.26 |      100 |     100 |   25.26 | 8-32,37-45,50-58,63-78,83-94 
+  task.js                   |   15.61 |      100 |     100 |   15.61 | ...8,164-184,189-201,206-236 
+  userStory.js              |   28.04 |      100 |     100 |   28.04 | 7-24,29-36,41-52,57-63,68-81 
+ qualit--devOps/middlewares |   70.46 |    89.13 |      40 |   70.46 |                              
+  auth.js                   |   80.37 |       92 |      25 |   80.37 | 39-40,66-70,74-81,101-106    
+  errorHandler.js           |   74.39 |       80 |     100 |   74.39 | 27-30,52-68                  
+  multer.js                 |   66.66 |      100 |       0 |   66.66 | 9,12-14,22-35                
+  validate.js               |     100 |      100 |     100 |     100 |                              
+  validateReport.js         |   17.85 |      100 |     100 |   17.85 | 5-27                         
+ qualit--devOps/models      |   98.75 |      100 |     100 |   98.75 |                              
+  Meeting.js                |     100 |      100 |     100 |     100 |                              
+  Project.js                |     100 |      100 |     100 |     100 |                              
+  Sprint.js                 |   91.37 |      100 |     100 |   91.37 | 49-53                        
+  Task.js                   |     100 |      100 |     100 |     100 |                              
+  TaskValidation.js         |     100 |      100 |     100 |     100 |                              
+  User.js                   |     100 |      100 |     100 |     100 |                              
+  reportHTML.model.js       |     100 |      100 |     100 |     100 |                              
+  reportVersion.model.js    |     100 |      100 |     100 |     100 |                              
+  userStory.js              |     100 |      100 |     100 |     100 |                              
+ qualit--devOps/routes      |   98.13 |      100 |     100 |   98.13 |                              
+  auth.js                   |     100 |      100 |     100 |     100 |                              
+  dashboard.js              |   69.04 |      100 |     100 |   69.04 | 27-39                        
+  meetingRoutes.js          |     100 |      100 |     100 |     100 |                              
+  project.js                |     100 |      100 |     100 |     100 |                              
+  reports.routes.js         |   95.45 |      100 |     100 |   95.45 | 330-341,435-446              
+  sprint.js                 |     100 |      100 |     100 |     100 |                              
+  task.js                   |     100 |      100 |     100 |     100 |                              
+  userStory.js              |     100 |      100 |     100 |     100 |                              
+  validations.js            |     100 |      100 |     100 |     100 |                              
+ qualit--devOps/utils       |   98.16 |    84.68 |   95.83 |   98.16 |                              
+  accessControl.js          |     100 |     87.5 |     100 |     100 | 31,44,73,84,88,95,129        
+  appError.js               |     100 |      100 |     100 |     100 |                              
+  catchAsync.js             |     100 |      100 |     100 |     100 |                              
+  report.js                 |   97.86 |       80 |    90.9 |   97.86 | ...9,746-747,816-829,878-879 
+ qualit--devOps/validations |    99.3 |      100 |   44.44 |    99.3 |                              
+  projectValidation.js      |     100 |      100 |     100 |     100 |                              
+  reports.validation.js     |     100 |      100 |     100 |     100 |                              
+  sprintValidation.js       |     100 |      100 |   42.85 |     100 |                              
+  taskValidation.js         |     100 |      100 |     100 |     100 |                              
+  userStoryValidation.js    |     100 |      100 |     100 |     100 |                              
+  userValidation.js         |   93.33 |      100 |       0 |   93.33 | 16-17                        
+----------------------------|---------|----------|---------|---------|------------------------------

@@ -1,0 +1,221 @@
+
+> pfe-backend@1.0.0 test
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand
+
+(node:26316) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL tests/integration/sc-04-tableau-de-bord.test.js (7.1 s)
+  ● Console
+
+    console.log
+      ◇ injected env (2) from .env // tip: ⌘ suppress logs { quiet: true }
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      📚 Swagger docs available at http://localhost:5000/api-docs
+
+      at swaggerDocs (swagger.js:108:11)
+
+  ● SC-04 - tableau de bord etudiant › totalTasks compte la tache Done creee
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 1
+    Received:    0
+
+    [0m [90m 142 |[39m
+     [90m 143 |[39m     [90m// Echec attendu et conserve visible : totalTasks vaut 0 sur le code actuel.[39m
+    [31m[1m>[22m[39m[90m 144 |[39m     expect([33mNumber[39m(dashboard[33m.[39mbody[33m?[39m[33m.[39mdata[33m?[39m[33m.[39mstats[33m?[39m[33m.[39mtotalTasks))[33m.[39mtoBeGreaterThanOrEqual([35m1[39m)[33m;[39m
+     [90m     |[39m                                                             [31m[1m^[22m[39m
+     [90m 145 |[39m   })[33m;[39m
+     [90m 146 |[39m })[33m;[39m
+     [90m 147 |[39m[0m
+
+      at Object.<anonymous> (tests/integration/sc-04-tableau-de-bord.test.js:144:61)
+
+PASS tests/integration/rel-mat-01.test.js (12.72 s)
+PASS tests/integration/jwt-errors.test.js
+  ● Console
+
+    console.log
+      ◇ injected env (2) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      📚 Swagger docs available at http://localhost:5000/api-docs
+
+      at swaggerDocs (swagger.js:108:11)
+
+PASS tests/integration/health.test.js
+  ● Console
+
+    console.log
+      ◇ injected env (2) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      📚 Swagger docs available at http://localhost:5000/api-docs
+
+      at swaggerDocs (swagger.js:108:11)
+
+PASS tests/integration/app.test.js
+  ● Console
+
+    console.log
+      ◇ injected env (2) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      📚 Swagger docs available at http://localhost:5000/api-docs
+
+      at swaggerDocs (swagger.js:108:11)
+
+PASS tests/integration/auth-flow.test.js
+  ● Console
+
+    console.log
+      ◇ injected env (2) from .env // tip: ⌘ suppress logs { quiet: true }
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      📚 Swagger docs available at http://localhost:5000/api-docs
+
+      at swaggerDocs (swagger.js:108:11)
+
+PASS tests/integration/project-flow.test.js
+  ● Console
+
+    console.log
+      ◇ injected env (2) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      📚 Swagger docs available at http://localhost:5000/api-docs
+
+      at swaggerDocs (swagger.js:108:11)
+
+PASS tests/integration/rel-tf-01.test.js
+  ● Console
+
+    console.log
+      ◇ injected env (2) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      📚 Swagger docs available at http://localhost:5000/api-docs
+
+      at swaggerDocs (swagger.js:108:11)
+
+PASS tests/unit/reportsAccess.test.js
+PASS tests/unit/userEmailRegex.test.js
+PASS tests/unit/reportCalculs.test.js
+PASS tests/unit/accessControl.test.js
+PASS tests/unit/meetingController.test.js
+PASS tests/unit/reportStats.test.js
+PASS tests/unit/meetingModel.test.js
+PASS tests/unit/validationController.test.js
+PASS tests/unit/healthController.test.js
+PASS tests/unit/signupRole.test.js
+PASS tests/unit/taskValidation.test.js
+PASS tests/unit/sprintValidation.test.js
+PASS tests/unit/userValidation.test.js
+PASS tests/unit/errorHandler.test.js
+PASS tests/unit/projectValidation.test.js
+PASS tests/unit/userStoryValidation.test.js
+PASS tests/unit/reportsValidation.test.js
+PASS tests/unit/authMiddleware.test.js
+PASS tests/integration/imports-casse.test.js
+PASS tests/unit/reportGeneration.test.js
+PASS tests/unit/appError.test.js
+PASS tests/unit/catchAsync.test.js
+
+Summary of all failing tests
+FAIL tests/integration/sc-04-tableau-de-bord.test.js (7.1 s)
+  ● SC-04 - tableau de bord etudiant › totalTasks compte la tache Done creee
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 1
+    Received:    0
+
+    [0m [90m 142 |[39m
+     [90m 143 |[39m     [90m// Echec attendu et conserve visible : totalTasks vaut 0 sur le code actuel.[39m
+    [31m[1m>[22m[39m[90m 144 |[39m     expect([33mNumber[39m(dashboard[33m.[39mbody[33m?[39m[33m.[39mdata[33m?[39m[33m.[39mstats[33m?[39m[33m.[39mtotalTasks))[33m.[39mtoBeGreaterThanOrEqual([35m1[39m)[33m;[39m
+     [90m     |[39m                                                             [31m[1m^[22m[39m
+     [90m 145 |[39m   })[33m;[39m
+     [90m 146 |[39m })[33m;[39m
+     [90m 147 |[39m[0m
+
+      at Object.<anonymous> (tests/integration/sc-04-tableau-de-bord.test.js:144:61)
+
+
+Test Suites: 1 failed, 29 passed, 30 total
+Tests:       1 failed, 278 passed, 279 total
+Snapshots:   0 total
+Time:        62.139 s, estimated 207 s
+Ran all test suites.
+----------------------------|---------|----------|---------|---------|------------------------------
+File                        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s            
+----------------------------|---------|----------|---------|---------|------------------------------
+All files                   |   87.78 |    82.54 |   79.62 |   87.78 |                              
+ qualit--devOps             |   85.38 |       80 |      50 |   85.38 |                              
+  app.js                    |     100 |      100 |     100 |     100 |                              
+  server.js                 |       0 |        0 |       0 |       0 | 1-23                         
+  swagger.js                |   98.19 |      100 |     100 |   98.19 | 104-105                      
+ qualit--devOps/controllers |   59.61 |    75.93 |     100 |   59.61 |                              
+  ValidationController.js   |   77.98 |     62.5 |     100 |   77.98 | ...7,178-179,184-185,195-198 
+  auth.js                   |      92 |       60 |     100 |      92 | 31-32,36-37                  
+  dashboard.js              |   66.66 |       50 |     100 |   66.66 | 48-49,58-83                  
+  healthController.js       |     100 |      100 |     100 |     100 |                              
+  meetingController.js      |   98.75 |    91.66 |     100 |   98.75 | 44-45                        
+  project.js                |   33.09 |       50 |     100 |   33.09 | ...8-68,72-87,91-117,121-138 
+  reports.controller.js     |   40.55 |      100 |     100 |   40.55 | ...6,163-176,183-195,202-216 
+  sprint.js                 |   46.31 |       50 |     100 |   46.31 | ...2,37-45,50-58,63-78,83-94 
+  task.js                   |   47.25 |    55.55 |     100 |   47.25 | ...4,189-201,213-214,217-220 
+  userStory.js              |      50 |      100 |     100 |      50 | 29-36,41-52,57-63,68-81      
+ qualit--devOps/middlewares |   75.08 |    88.67 |      60 |   75.08 |                              
+  auth.js                   |   88.78 |    86.66 |      75 |   88.78 | 39-40,69-70,80-81,101-106    
+  errorHandler.js           |   79.26 |     87.5 |     100 |   79.26 | 52-68                        
+  multer.js                 |   66.66 |      100 |       0 |   66.66 | 9,12-14,22-35                
+  validate.js               |     100 |      100 |     100 |     100 |                              
+  validateReport.js         |   17.85 |      100 |     100 |   17.85 | 5-27                         
+ qualit--devOps/models      |      99 |     90.9 |     100 |      99 |                              
+  Meeting.js                |     100 |      100 |     100 |     100 |                              
+  Project.js                |     100 |      100 |     100 |     100 |                              
+  Sprint.js                 |    93.1 |    66.66 |     100 |    93.1 | 50-53                        
+  Task.js                   |     100 |      100 |     100 |     100 |                              
+  TaskValidation.js         |     100 |      100 |     100 |     100 |                              
+  User.js                   |     100 |      100 |     100 |     100 |                              
+  reportHTML.model.js       |     100 |      100 |     100 |     100 |                              
+  reportVersion.model.js    |     100 |      100 |     100 |     100 |                              
+  userStory.js              |     100 |      100 |     100 |     100 |                              
+ qualit--devOps/routes      |   98.48 |    83.33 |     100 |   98.48 |                              
+  auth.js                   |     100 |      100 |     100 |     100 |                              
+  dashboard.js              |   85.71 |       50 |     100 |   85.71 | 33-36,38-39                  
+  meetingRoutes.js          |     100 |      100 |     100 |     100 |                              
+  project.js                |     100 |      100 |     100 |     100 |                              
+  reports.routes.js         |   95.45 |      100 |     100 |   95.45 | 330-341,435-446              
+  sprint.js                 |     100 |      100 |     100 |     100 |                              
+  task.js                   |     100 |      100 |     100 |     100 |                              
+  userStory.js              |     100 |      100 |     100 |     100 |                              
+  validations.js            |     100 |      100 |     100 |     100 |                              
+ qualit--devOps/utils       |   98.16 |    84.68 |   95.83 |   98.16 |                              
+  accessControl.js          |     100 |     87.5 |     100 |     100 | 31,44,73,84,88,95,129        
+  appError.js               |     100 |      100 |     100 |     100 |                              
+  catchAsync.js             |     100 |      100 |     100 |     100 |                              
+  report.js                 |   97.86 |       80 |    90.9 |   97.86 | ...9,746-747,816-829,878-879 
+ qualit--devOps/validations |    99.3 |      100 |   44.44 |    99.3 |                              
+  projectValidation.js      |     100 |      100 |     100 |     100 |                              
+  reports.validation.js     |     100 |      100 |     100 |     100 |                              
+  sprintValidation.js       |     100 |      100 |   42.85 |     100 |                              
+  taskValidation.js         |     100 |      100 |     100 |     100 |                              
+  userStoryValidation.js    |     100 |      100 |     100 |     100 |                              
+  userValidation.js         |   93.33 |      100 |       0 |   93.33 | 16-17                        
+----------------------------|---------|----------|---------|---------|------------------------------

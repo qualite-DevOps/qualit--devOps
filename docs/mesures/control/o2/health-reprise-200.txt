@@ -1,0 +1,14 @@
+# Verification /health — base reconnectee (conteneur MongoDB redemarre)
+date: 2026-12-25T17:01:25+01:00
+commande: curl -i http://127.0.0.1:5002/health
+--- sortie brute ---
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+ETag: W/"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg"
+Date: Fri, 25 Dec 2026 16:01:25 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok"}

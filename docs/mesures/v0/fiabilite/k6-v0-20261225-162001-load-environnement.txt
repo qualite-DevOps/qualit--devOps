@@ -1,0 +1,7 @@
+date: 2026-12-25T16:20:01+01:00
+commande: k6 run -e BASE_URL=http://127.0.0.1:5001 -e PROFILE=load --summary-export k6-v0-20261225-162001-load.json infra/measure/k6/perf.js
+k6: k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)
+systeme: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+node: v22.19.0
+commit_mesure: df92883b4dcda14fa0e98e04ef31ef2eedebcd87
+commit_scripts: 81d47c5176f65ba7d44e057098ec8517d7671a59
