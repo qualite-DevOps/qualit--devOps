@@ -28,9 +28,9 @@ jobs:
     env:
       SONAR_HOST_URL: http://localhost:9000
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { fetch-depth: 0 }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with: { name: couverture, path: coverage }
       - name: Attendre Sonar et creer un jeton ephemere
         run: |
@@ -60,7 +60,7 @@ jobs:
             "$SONAR_HOST_URL/api/measures/component?component=pfe-tracker-backend&metricKeys=sqale_index,sqale_debt_ratio,sqale_rating,code_smells,cognitive_complexity,duplicated_lines_density,duplicated_blocks,bugs,vulnerabilities,security_hotspots_reviewed,coverage,blocker_violations,critical_violations"
           printf 'user = "%s:"\n' "$SONAR_TOKEN" | curl -fsS --config - -o sonar-cognitive.json \
             "$SONAR_HOST_URL/api/issues/search?componentKeys=pfe-tracker-backend&rules=javascript:S3776&resolved=false"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: mesures-sonar
@@ -72,10 +72,10 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -93,8 +93,8 @@ jobs:
     # Stage 1 : installation + chargement de l'app
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -115,7 +115,7 @@ jobs:
     # Stage 1b : detection de secrets (P08 / SEC-C4)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       - name: Installer Gitleaks 8.30.1
@@ -136,8 +136,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -145,7 +145,7 @@ jobs:
       - name: Générer un secret JWT éphémère
         run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - run: npm test -- --coverage --testPathIgnorePatterns /node_modules/ tests/integration
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: couverture
           path: coverage/
@@ -165,8 +165,8 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -191,8 +191,8 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -214,7 +214,7 @@ jobs:
             npm test -- --runInBand
       - name: Publier le rapport lcov
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: couverture-c8-lcov
           path: |
@@ -230,12 +230,12 @@ jobs:
       run:
         shell: bash # active pipefail : sans lui, "| tee" masque l'echec
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - run: npm ci
@@ -248,22 +248,41 @@ jobs:
       - name: jscpd (duplication)
         if: always()
         run: npx --yes jscpd@5.4.3 controllers middlewares models routes utils validations --threshold 3 --reporters console,json --output rapports/jscpd
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: rapports-statiques
           path: rapports/
           retention-days: 14
 
+  audit-dependances:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - run: npm audit --omit=dev --audit-level=high
+
+  analyse-securite-statique:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: '3.12' }
+      - run: pip install semgrep==1.188.0
+      - run: semgrep scan --config p/security-audit --config p/nodejs --config p/owasp-top-ten --severity WARNING --severity ERROR --error --metrics=off
+
   artefact:
     # Stage 4 : publication
     needs: [tests-integration, analyse-statique, quality-gate]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Archive de build
         run: git archive --format=tar.gz -o build.tar.gz HEAD
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: build
           path: build.tar.gz

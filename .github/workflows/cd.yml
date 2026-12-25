@@ -32,7 +32,7 @@ jobs:
       image: ${{ steps.meta.outputs.image }}
       tag: ${{ steps.meta.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Nom et tags de l'image (GHCR exige des minuscules)
         id: meta
@@ -84,7 +84,7 @@ jobs:
       IMAGE: ${{ needs.livraison.outputs.image }}
       TAG: ${{ needs.livraison.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Generer .env (secrets ephemeres, jamais versionnes)
         run: |
@@ -121,7 +121,7 @@ jobs:
           echo "Version : $IMAGE:$TAG (commit $GITHUB_SHA)" | tee -a "$GITHUB_STEP_SUMMARY" > staging.log
           docker compose -f compose.yaml -f infra/compose.staging.yaml logs --no-color >> staging.log 2>&1 || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: logs-staging-${{ env.TAG }}
