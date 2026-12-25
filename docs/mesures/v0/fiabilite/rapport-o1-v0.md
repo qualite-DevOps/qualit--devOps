@@ -78,10 +78,12 @@ APP_DIR=/home/oumay/mesures-o1/pfe-v0-patche PORT=5001 DATABASE_URL=mongodb://12
 | Taux | **100 %** |
 | Scénario | RÉUSSI |
 | Persistance après redémarrage (id + titre identiques) | **OUI** |
-| Redémarrage du serveur | 4 945 ms (arrêt puis relance) |
+| Redémarrage du serveur | 666 ms (arrêt puis relance) |
 | Projet visible par l'encadrant après redémarrage | OUI |
 
 Preuves : `rel-mat-01-v0-resultats.json`, `rel-mat-01-v0-resume.md`. Les jetons sont masqués (`[JETON MASQUE]`).
+
+Note : un premier passage a mesuré 4 945 ms, à cause d'un défaut du script (`stopServer` attendait `exitCode` alors qu'un processus tué par signal garde `exitCode` nul). Le défaut est corrigé dans `scripts/mesures/api-scenarios.mjs` et la mesure a été rejouée : la valeur de référence est 666 ms.
 
 ## 5. REL-TF-01 — Erreurs fonctionnelles
 
@@ -145,7 +147,11 @@ Méthode : pour chaque commit de fusion `--merges --first-parent main`, le déla
 
 Le détail par fusion est dans `lead-time-origine-resultats.json`. Le volume de fusions est faible (23) : la médiane est donnée pour information, sans généralisation. Il n'y a pas de PR #3 dans l'historique cloné (19 fusions de PR et non 20 comme dans l'ancien fichier texte).
 
-## 8. Limites
+## 8. Référence unique et comparaison
+
+La comparaison avec la campagne de `feature/oumayma-measure-v0` est dans `comparaison-measure-v0.md`. Décision : ce rapport et les fichiers O1 de `docs/mesures/v0/fiabilite/` sont **la seule référence V0** pour REL-MAT-01, REL-MAT-02, REL-TF-01 et PERF-1.
+
+## 9. Limites
 
 - Mesures locales WSL2, un seul serveur, aucun trafic concurrent, base MongoDB dédiée locale.
 - Les mesures dynamiques V0 nécessitent le patch d'import (une ligne) appliqué hors `v0-baseline`.
