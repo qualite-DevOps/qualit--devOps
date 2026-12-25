@@ -251,6 +251,40 @@ Les contrôles visent à empêcher l'ajout de secrets dans le dépôt.
 Des détections historiques existent ; elles sont expurgées dans les rapports.
 Voir `docs/securite/preuves-jobs-securite.md` et `docs/mesures/v0/securite/rapport-securite-v0.md` §2.2.
 
+**État au 25/12/2026 :** aucune V1 finale n'est mesurée ; le tag `v1-final`
+n'existe pas. Le run CI `50329706856` du 18/12/2026 (`ad8489b`, 267/267 tests)
+est un run intermédiaire : il ne contient ni job `secrets` ni scan Trivy et ce
+n'est pas une preuve V1. Le suivi des tâches CONTROL E1 à E8 est dans
+`docs/rapport/control-emna.md` et `docs/rapport/control-securite-emna.md`.
+
+### Contrôles de sécurité
+
+| Contrôle | Commande ou outil | Où il s'exécute | Preuve / état |
+|---|---|---|---|
+| Vulnérabilités des dépendances de production | `npm audit --omit=dev --audit-level=high` | Non configuré en CI | V0 : `docs/mesures/v0/securite/npm-audit-v0.json` ; V1 à produire |
+| Détection de secrets | Gitleaks 8.30.1 (répertoire et historique) | CI, job `secrets` (`.github/workflows/ci.yml`) | Configuration présente ; run CI à archiver |
+| Analyse statique | Semgrep 1.188.0, union `p/security-audit` + `p/nodejs` + `p/owasp-top-ten` | Non configuré en CI | V0 partiel avec `p/security-audit` seul : `docs/mesures/v0/securite/semgrep-v0.json` |
+| Analyse dynamique | OWASP ZAP baseline et API authentifié | Hors CI | V0 baseline : `docs/mesures/v0/securite/zap-baseline-v0.json` ; V1 à produire |
+| Hotspots et qualité | SonarQube 9.9.8.100196 | CI, job `quality-gate` | V0 : `docs/mesures/v0/securite/sonar-summary-v0.json` (3 hotspots, 0 % examinés) |
+| Tests d'autorisation | `npm test` (Jest 30 + Supertest) | CI, jobs `tests-unitaires` et `tests-integration` | Tests présents ; taux par route SEC-A1, SEC-C1 et SEC-I1 à produire |
+| Image conteneur | Trivy 0.69.3 (`--severity HIGH,CRITICAL --ignore-unfixed --exit-code 1`) | CD, job `livraison` (`.github/workflows/cd.yml`) | Configuration présente ; run CD à archiver |
+| En-têtes HTTP et journalisation | Helmet, CSP, `Permissions-Policy`, `utils/securityLogger.js` | Code et tests | `tests/integration/securityHeaders.test.js`, `tests/unit/securityLogger.test.js`, `tests/integration/securityLogging.test.js` |
+
+### Gestion des exceptions
+
+- `.gitleaksignore` exclut deux empreintes exactes de fichiers SonarQube
+  historiques supprimés depuis du dépôt (`docs/mesures/v0/sonar-issues.json` et
+  `docs/mesures/v0/sonar-hotspots.json` au commit `cc80a20`, règle
+  `generic-api-key`) ; la règle n'est pas désactivée globalement.
+- La baseline `docs/mesures/v0/securite/gitleaks-baseline-v0.json` contient 8
+  détections historiques acceptées et expurgées (5 `jwt`, 3 `curl-auth-user`).
+- La justification écrite des faux positifs est dans
+  `docs/mesures/v0/securite/rapport-securite-v0.md` §2.2 et
+  `docs/securite/preuves-jobs-securite.md` §3.
+- Les 82 détections historiques (79 `generic-api-key`, 3 `curl-auth-user`) et les
+  valeurs d'origine restent dans l'historique Git ; les rapports versionnés sont
+  expurgés. Ne jamais committer de secret, même par défaut.
+
 ### En-têtes HTTP et journalisation
 
 - **P17** : Helmet et une politique `Permissions-Policy` sont configurés dans `app.js`.
@@ -276,8 +310,12 @@ gitleaks dir . --redact --exit-code 1
 gitleaks git . --redact --baseline-path docs/mesures/v0/securite/gitleaks-baseline-v0.json --exit-code 1
 ```
 
-Les exceptions sont dans `.gitleaksignore`. La justification écrite des faux positifs
-est dans `docs/securite/preuves-jobs-securite.md` et `docs/mesures/v0/securite/rapport-securite-v0.md` §2.2.
+Les exceptions sont dans `.gitleaksignore`. La baseline des détections
+historiques acceptées est `docs/mesures/v0/securite/gitleaks-baseline-v0.json`.
+La justification écrite des faux positifs est dans
+`docs/securite/preuves-jobs-securite.md` §3 et
+`docs/mesures/v0/securite/rapport-securite-v0.md` §2.2. Toute nouvelle
+exception doit être justifiée par écrit (fichier, ligne, règle, raison).
 
 ### Analyse statique et dynamique
 
@@ -296,3 +334,4 @@ est dans `docs/securite/preuves-jobs-securite.md` et `docs/mesures/v0/securite/r
 - Fiche UTI-4 : `docs/mesures/v1/securite/fiche-uti-4.md`
 - Contribution CONTROL : `docs/rapport/control-emna.md`
 - Contribution IMPROVE : `docs/rapport/improve-emna.md`
+- Section CONTROL – Sécurité prête pour le rapport collectif : `docs/rapport/control-securite-emna.md`
