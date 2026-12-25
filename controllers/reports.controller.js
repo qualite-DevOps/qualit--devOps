@@ -121,7 +121,9 @@ export const downloadReport = catchAsync(async (req, res, next) => {
   // Vérif accès
   await checkProjectAccess(report.project, req.auth);
 
-  const absolutePath = path.resolve(report.fichier);
+  const storageRoot = process.env.REPORTS_STORAGE_DIR || path.resolve("storage");
+  const absolutePath = resolveSafeReportPath(storageRoot, report.fichier);
+
   if (!fs.existsSync(absolutePath)) {
     return next(new AppError("Fichier introuvable sur le serveur", 404));
   }
@@ -208,10 +210,27 @@ export const getHTMLReportContent = catchAsync(async (req, res, next) => {
   // Vérif accès
   await checkProjectAccess(report.project, req.auth);
 
-  const absolutePath = path.resolve(report.chemin);
+  const htmlRoot = process.env.REPORTS_HTML_DIR || path.resolve("storage");
+  const absolutePath = resolveSafeReportPath(htmlRoot, report.chemin);
+
   if (!fs.existsSync(absolutePath)) {
     return next(new AppError("Fichier HTML introuvable sur le serveur", 404));
   }
 
   res.sendFile(absolutePath);
 });
+
+const resolveSafeReportPath = (baseDir, targetPath) => {
+  const baseRoot = path.resolve(baseDir);
+  const resolved = path.resolve(baseRoot, targetPath);
+  const relative = path.relative(baseRoot, resolved);
+
+  if (
+    relative === "" ||
+    relative.startsWith("..") ||
+    path.isAbsolute(relative)
+  ) {
+    throw new AppError("Chemin de fichier invalide", 400);
+  }
+  return resolved;
+};
