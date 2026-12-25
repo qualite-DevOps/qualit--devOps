@@ -30,7 +30,7 @@ La **référence V0 unique** est la campagne O1 de ce dossier (`rapport-o1-v0.md
 | Scénario métier | Inscription ×3 → connexion ×3 → création projet → lecture → redémarrage → lecture | Même scénario | Aucun écart de scénario |
 | Persistance vérifiée | Oui (id + titre identiques) | Oui (id + titre identiques) | Aucun |
 | Redémarrage serveur | **666 ms** | **421 ms** | Écart de mesure : O1 mesure arrêt + relance avec attente par pas de 50 ms et Node v22.19.0 ; ancienne campagne Node v22.23.5 et autre helper. Un premier passage O1 avait donné 4 945 ms à cause d'un défaut de script (`exitCode` nul pour un processus tué par signal), corrigé avant la valeur 666 ms |
-| Scénarios SC-01 à SC-07 | Non rejoués en O1 | 6/7 réussis, 135/136 étapes, anomalie SC-04 (`totalTasks = 0` sur le tableau de bord) | **Écart de périmètre** : ces scénarios relèvent de REL-MAT-01/UTI et n'ont pas été rejoués. Ils restent des mesures historiques hors référence O1 ; à rejouer si le rapport les cite comme référence V0 |
+| Scénarios SC-01 à SC-07 | Rejoués le 2026-12-25 : 6/7 réussis, 135/136 étapes, anomalie SC-04 (`totalTasks = 0` sur le tableau de bord) | 6/7 réussis, 135/136 étapes, même anomalie SC-04 | Aucun écart de résultat. SC-04 entre dans le périmètre REL-MAT-01 : **7/8 scénarios valides réussis (87,5 %), 149/150 étapes (99,3 %)**, seuil 100 % non atteint. Aucune correction du code |
 
 ### REL-TF-01 — erreurs fonctionnelles
 
@@ -46,11 +46,11 @@ La **référence V0 unique** est la campagne O1 de ce dossier (`rapport-o1-v0.md
 
 | Élément | O1 (référence) | feature/oumayma-measure-v0 | Écart / cause |
 |---|---|---|---|
-| Profils exécutés | `load` uniquement | `load` **et** `sequential` | O1 ne couvre pas le profil `sequential` |
+| Profils exécutés | `load` uniquement | `load` **et** `sequential` | Le contrat n'exige aucun profil (`p95 sur 5 endpoints`). Le profil `sequential` n'est donc pas rejoué en O1 |
 | Nombre de runs | 1 | 1 run de référence + 3 runs par profil + 3 runs en réseau de conteneurs | O1 est une seule campagne |
 | Requêtes par endpoint (`load`) | 10 937 | 14 930 | Débit plus faible dans O1 (serveur plus lent ou chemin différent) |
 | p95 `load` (ms) | `/` 3,31 ; `/meetings` 8,44 ; `/tasks` 9,37 ; `/api/dashboard` 13,49 ; `/api/project/supervisor/all` 9,18 | `/` 2,77 ; `/meetings` 6,02 ; `/tasks` 6,22 ; `/api/dashboard` 8,57 ; `/api/project/supervisor/all` 6,17 | Valeurs proches, mais environnements différents : O1 sous WSL2 (Node v22.19.0, k6 v2.4.0 linux/amd64, serveur WSL), ancienne campagne avec Node v22.23.5 et k6 v2.4.0 windows/amd64 via Docker Desktop |
-| p95 `sequential` (ms) | Non mesuré | 2,10 à 6,34 | Profil absent de O1 |
+| p95 `sequential` (ms) | Non mesuré | 2,10 à 6,34 | Profil non exigé par le contrat ; valeur historique seulement |
 | Runs réseau conteneur → conteneur | Non mesuré | p95 médiane 31,58 à 37,43 | Autre chemin réseau, campagne distincte |
 | Erreurs | 0 sur 54 685 requêtes mesurées | 0 | Aucun |
 
@@ -85,4 +85,5 @@ Cas 10 : le corps vide ne contient pas `title` (ni `agenda`, ni `datePlanned`). 
 
 - Référence V0 unique = campagne O1, documentée dans `rapport-o1-v0.md`.
 - `feature/oumayma-measure-v0` reste non fusionnée ; ses fichiers V0 ne doivent pas être fusionnés dans `develop`.
-- Deux points restent à décider avec Oumayma si le rapport exige leur valeur V0 : rejouer SC-01 à SC-07 (dont l'anomalie SC-04) et le profil k6 `sequential`.
+- SC-01 à SC-07 sont rejoués en O1 : 6/7, 135/136 étapes, anomalie SC-04 conservée. SC-04 entre dans REL-MAT-01 : 7/8 scénarios valides (87,5 %), seuil 100 % non atteint.
+- Le profil k6 `sequential` n'est pas exigé par le contrat : non rejoué, valeurs de l'ancienne campagne classées historiques.

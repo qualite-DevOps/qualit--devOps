@@ -30,6 +30,7 @@ Conteneur MongoDB : `docker run -d --name pfe-mesures-mongo -p 27018:27017 -v pf
 | `scripts/mesures/demarrages.sh` | REL-MAT-02 : N démarrages (10 par défaut), connexion MongoDB vérifiée (`GET /health` = 200 ou journal `Successfully connected to Database!`), copie temporaire, patch optionnel, preuves par tentative |
 | `scripts/mesures/api-scenarios.mjs` | REL-MAT-01 (`persistance`, avec redémarrage) et REL-TF-01 (`erreurs`, 10 cas fonctionnels) ; jetons masqués dans les preuves |
 | `scripts/mesures/k6-campagne.sh` | PERF-1 : k6 sur les 5 endpoints du contrat, export JSON + log + fiche environnement, jetons retirés après le run |
+| `scripts/mesures/scenarios-v0.sh`, `scripts/mesures/scenarios/` | SC-01 à SC-07 : rejeu des scénarios valides sur `v0-baseline` avec patch dans une copie temporaire |
 | `infra/measure/k6/perf.js` | Script k6 versionné (repris de `feature/oumayma-measure-v0`, nommé `perf.js`) |
 | `scripts/mesures/lead-time.py` | DORA-LT : délai premier commit d'une branche fusionnée → fusion dans `main` |
 | `docs/mesures/v0/patch-demarrage-casse-sprint.patch` | Correctif d'import `../models/sprint.js` → `../models/Sprint.js` (repris de `feature/oumayma-measure-v0`) |
@@ -85,6 +86,41 @@ Preuves : `rel-mat-01-v0-resultats.json`, `rel-mat-01-v0-resume.md`. Les jetons 
 
 Note : un premier passage a mesuré 4 945 ms, à cause d'un défaut du script (`stopServer` attendait `exitCode` alors qu'un processus tué par signal garde `exitCode` nul). Le défaut est corrigé dans `scripts/mesures/api-scenarios.mjs` et la mesure a été rejouée : la valeur de référence est 666 ms.
 
+### 4.1 Scénarios SC-01 à SC-07 (rejoués le 2026-12-25 sur `v0-baseline` + patch)
+
+Commande exécutée dans WSL (copie temporaire `/tmp/pfe-v0-scenarios-o1`, `v0-baseline` non modifié) :
+
+```bash
+DATABASE_URL=mongodb://127.0.0.1:27018/pfe_tracker_v0_measure PORT=5001 \
+  MEASURE_COMMIT=df92883b4dcda14fa0e98e04ef31ef2eedebcd87 \
+  bash scripts/mesures/scenarios-v0.sh /home/oumay/mesures-o1/pfe-v0 <docs/mesures/v0/fiabilite>
+```
+
+| Scénario | Statut | Étapes | Requêtes |
+|---|---|---|---:|
+| SC-01 Connexion et projet | REUSSI | 11 | 10 |
+| SC-02 Sprints et user stories | REUSSI | 19 | 15 |
+| SC-03 Tâches et historique | REUSSI | 25 | 18 |
+| SC-04 Tableau de bord | **ANOMALIE** | 21 (1 anomalie) | 15 |
+| SC-05 Projets de l'encadrant | REUSSI | 17 | 14 |
+| SC-06 Rapports | REUSSI | 23 | 18 |
+| SC-07 Validations | REUSSI | 20 | 17 |
+| **Total** | **6/7 réussis** | **135/136 conformes** | **107** |
+
+- Résultat : 6/7 scénarios réussis, 135/136 étapes conformes, 0 perte de données, 0 accès non autorisé observé (UTI-4).
+- **Anomalie SC-04** : tableau de bord étudiant, `totalTasks = 0` alors qu'une tâche `Done` a été créée et relue. Aucune correction du code n'a été faite.
+- Preuves : `scenarios-v0-resultats.json`, `scenarios-v0-resume.md`, `scenarios-v0-execution.txt` ; code de sortie `node --test` : 1 (échec SC-04).
+
+### 4.2 REL-MAT-01 consolidé (scénario de persistance + SC-01 à SC-07)
+
+Le contrat (§4.2) définit REL-MAT-01 comme le « taux de réussite des scénarios API valides (inclut persistance : créer puis relire) ». SC-04 est un scénario API valide qui échoue : il entre donc dans le périmètre de REL-MAT-01.
+
+| Scénarios valides exécutés | Réussis | Taux | Étapes conformes | Taux étapes |
+|---|---:|---:|---:|---:|
+| Scénario de persistance (14 étapes) + SC-01 à SC-07 (7 scénarios, 136 étapes) | **7/8** | **87,5 %** | **149/150** | **99,3 %** |
+
+Seuil contractuel REL-MAT-01 = 100 % : **non atteint à cause de SC-04**. L'écart est documenté, sans correction du code.
+
 ## 5. REL-TF-01 — Erreurs fonctionnelles
 
 | Résultat | Valeur |
@@ -120,6 +156,8 @@ BASE_URL=http://127.0.0.1:5001 OUT_DIR=<docs/mesures/v0/fiabilite> LABEL=v0 \
 
 Preuves : `k6-v0-20261225-162001-load.json`, `.txt`, `-environnement.txt`. Jetons retirés (`setup_data` remplacé par `[JETON MASQUE]`).
 
+Profil `sequential` : **non exécuté**. Le contrat (§4.2) exige seulement la latence p95 sur 5 endpoints (k6 ou autocannon), et `docs/fiabilite/plan-tests.md` (M7) demande le même script k6 sur les cinq endpoints, sans imposer de profil.
+
 ## 7. DORA-LT — Lead Time du dépôt d'origine
 
 Dépôt cloné : `https://github.com/inesCherif/pfe-backend-2026` → `/home/oumay/mesures-o1/pfe-origine`, `main` = `66865985a10b53a3d93501607ac27fc134a3f4de`.
@@ -149,7 +187,7 @@ Le détail par fusion est dans `lead-time-origine-resultats.json`. Le volume de 
 
 ## 8. Référence unique et comparaison
 
-La comparaison avec la campagne de `feature/oumayma-measure-v0` est dans `comparaison-measure-v0.md`. Décision : ce rapport et les fichiers O1 de `docs/mesures/v0/fiabilite/` sont **la seule référence V0** pour REL-MAT-01, REL-MAT-02, REL-TF-01 et PERF-1.
+La comparaison avec la campagne de `feature/oumayma-measure-v0` est dans `comparaison-measure-v0.md`. Décision : ce rapport et les fichiers O1 de `docs/mesures/v0/fiabilite/` sont **la seule référence V0** pour REL-MAT-01, REL-MAT-02, REL-TF-01 et PERF-1. SC-01 à SC-07 sont rejoués dans cette campagne O1 ; le profil k6 `sequential` n'est pas exigé par le contrat et n'est donc pas rejoué.
 
 ## 9. Limites
 
