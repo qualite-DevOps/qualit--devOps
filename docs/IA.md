@@ -25,3 +25,10 @@
 - **Ce qui a été adapté au contexte réel** : critère de démarrage avec connexion MongoDB vérifiée, correction du délai de redémarrage (attente de `signalCode` en plus de `exitCode`), profil k6 `load` seulement, comparaison des écarts avec la campagne non fusionnée du 2026-12-06.
 - **Ce qui a été rejeté** : modifier `v0-baseline`, archiver des jetons ou mots de passe, mélanger les valeurs O1 avec celles de `feature/oumayma-measure-v0`, pousser ou fusionner sans accord.
 - **Vérification** : campagnes exécutées sous WSL2 (0/10 puis 10/10 démarrages, 14/14 REL-MAT-01, 10/10 REL-TF-01, k6 `load`), recherche de motifs de secrets dans le commit `7e8f9ce` (aucun résultat), documentation de la comparaison et des 10 cas REL-TF-01. Complément : rejeu de SC-01 à SC-07 sur `v0-baseline` + patch (6/7, 135/136 étapes, anomalie SC-04 comptée dans REL-MAT-01) ; profil k6 `sequential` non rejoué car non exigé par le contrat.
+
+### Action O2 — Santé et smoke test (`feature/oumayma-control-o1-o3`)
+- **Outils utilisés** : assistant IA (rédaction du script de smoke test et du rapport O2) + WSL2 Ubuntu 24.04, Node 22.19.0, Docker Desktop, conteneur `mongo:7`.
+- **Ce qui a été conservé** : script `scripts/smoke-test.sh` (URL de `/health` en paramètre, plusieurs tentatives, codes de sortie 0/1/2, `curl` uniquement) et preuves brutes `docs/mesures/v1/fiabilite/health-*.txt` et `smoke-test-*.txt`.
+- **Ce qui a été adapté au contexte réel** : vérification de `/health` sur une vraie base avec arrêt puis redémarrage du conteneur MongoDB, test du script en succès, en 503, en URL injoignable et sans URL, ligne d'appel fournie pour `deploy.sh` sans modifier le CD.
+- **Ce qui a été rejeté** : créer `deploy.sh`, modifier le workflow CD, archiver un jeton ou un secret, pousser sans accord.
+- **Vérification** : sorties brutes archivées (200 `{"status":"ok"}`, 503 `{"status":"unavailable"}`, code de sortie 0 puis 1 puis 1 puis 2), rapport `docs/mesures/v1/fiabilite/rapport-o2.md`.

@@ -1,0 +1,11 @@
+# Smoke test — cas echec (URL injoignable)
+date: 2026-12-25T16:59:43+01:00
+commande: bash scripts/smoke-test.sh http://127.0.0.1:5999/health 2 1
+--- sortie ---
+Smoke test /health : http://127.0.0.1:5999/health
+Tentatives : 2, delai : 1s, timeout : 5s
+Date : 2026-12-25T16:59:43+01:00
+Tentative 1/2 : HTTP 000 — corps : <vide>
+Tentative 2/2 : HTTP 000 — corps : <vide>
+RESULTAT : ECHEC — /health n'a pas repondu 200 avec status ok apres 2 tentative(s).
+code_sortie: 1
