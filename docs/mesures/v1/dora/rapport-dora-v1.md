@@ -35,7 +35,7 @@ Références : `docs/contrat-qualite.md` §7, `docs/analyse/plan-action.csv` (P1
 | `.github/workflows/cd.yml` | CD sur push `main`/`develop` et `workflow_dispatch` ; jobs `ci`, `livraison`, `staging` ; tag d'image `1.0.<run_number>` et `sha-<commit>` ; Trivy, smoke test, artefact `logs-staging-<tag>` (90 jours) | numéro de run, date, commit, URL, résultat du smoke test |
 | `scripts/deploy.sh` | Déploiement staging sur runner éphémère, écriture locale de `.deployed-tag`, retour arrière si `/health` échoue | `.deployed-tag` n'est pas archivé dans le dépôt ; aucun journal de run |
 | `docs/staging.md` | Staging éphémère sur runner GitHub Actions ; secrets éphémères ; versions `1.0.<run_number>` et `sha-<commit>` | aucun registre de déploiements |
-| `.github/workflows/ci.yml` | Job `artefact` ; artefact `couverture` du run `50329706856` (18/12/2026) | ce run est une CI de tests, pas un déploiement |
+| `.github/workflows/ci.yml` | Job `artefact` ; artefact `couverture` du run [`50329706856`](https://github.com/qualite-DevOps/qualit--devOps/actions/runs/50329706856) (18/12/2026, intermédiaire, pas une preuve V1) | ce run est une CI de tests, pas un déploiement |
 
 Aucune URL de run de déploiement, aucun numéro de run de CD et aucun journal
 d'incident lié à un déploiement ne sont archivés dans le dépôt.
@@ -54,6 +54,12 @@ Données manquantes pour chaque déploiement :
 6. correctif ou incident associé s'il y a lieu ;
 7. URL du run GitHub Actions et référence de l'artefact `logs-staging-<tag>` ;
 8. commentaire éventuel (rollback, cause d'échec).
+
+Où récupérer les preuves : GitHub Actions → workflow `CD` → runs déclenchés par `push`
+sur `main` ou `develop` (ou `workflow_dispatch`). Dans chaque run, relever le commit
+(`GITHUB_SHA`), l'image (`1.0.<run_number>` et `sha-<commit>`), le résultat du job `staging`
+et l'artefact `logs-staging-1.0.<run_number>` (conservé 90 jours). Le fichier
+`.deployed-tag` reste sur le runner éphémère et n'est pas archivé dans le dépôt.
 
 ## 5. Calcul DF et CFR
 

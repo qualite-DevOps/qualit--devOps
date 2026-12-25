@@ -17,6 +17,9 @@
 Les vérifications locales Gitleaks de P08 sont décrites dans
 `docs/mesures/v0/securite/rapport-securite-v0.md` §2.2.
 
+Le job `analyse-statique` de `.github/workflows/ci.yml` exécute Lizard, Madge et jscpd.
+Il n'exécute ni Semgrep ni `npm audit`.
+
 ## 2. Résultats historiques (V0)
 
 Ces chiffres sont des constats archivés. Ils ne remplacent pas les preuves CI.
@@ -53,7 +56,16 @@ mais elles ne constituent pas une exécution du job CI `secrets` ni du scan Triv
 | Gitleaks local, historique avec baseline : `gitleaks git . --redact --baseline-path docs/mesures/v0/securite/gitleaks-baseline-v0.json --exit-code 1` | date non documentée | 0 nouvelle détection, code de sortie 0 | même source |
 | Gitleaks local, commit de référence : `gitleaks git . --log-opts="df92883" --redact` | date non documentée | 0 détection | même source |
 | Gitleaks local, historique avec `.gitleaksignore` seul, sans baseline | date non documentée | 8 détections couvertes, code de sortie 1 | même source |
-| Campagne de tests et couverture (pas un job de sécurité) | 18/12/2026 | 27 suites, 267/267 tests, artefact `couverture` du run `50329706856` sur `develop` (`ad8489b`) | `docs/mesures/branche-travail/tests/bilan-couverture.md` §8 |
+| Campagne de tests et couverture (pas un job de sécurité) | 18/12/2026 | 27 suites, 267/267 tests, artefact `couverture` du run [`50329706856`](https://github.com/qualite-DevOps/qualit--devOps/actions/runs/50329706856) sur `develop` (`ad8489b`) | `docs/mesures/branche-travail/tests/bilan-couverture.md` §8 |
+
+Le lien du run `50329706856` est reconstruit à partir de l'URL distante du dépôt
+(`git remote -v` : `https://github.com/qualite-DevOps/qualit--devOps.git`) et de
+l'identifiant du run. Vérification du 25/12/2026 : workflow `CI`, run n° 24,
+commit `ad8489b`, date 18/12/2026, conclusion `success`. Les jobs de ce run sont
+`build`, `verif-commits` (ignoré), `analyse-statique`, `tests-unitaires`,
+`tests-integration` et `artefact`. Ce run ne contient aucun job `secrets` ni
+scan Trivy. C'est un run **intermédiaire** du 18/12/2026 : ce n'est ni une
+preuve V1 ni une preuve de sécurité.
 
 ## 5. Preuves CI manquantes
 
@@ -68,3 +80,13 @@ mais elles ne constituent pas une exécution du job CI `secrets` ni du scan Triv
 | Run Semgrep en CI | **job absent** des workflows |
 
 Aucune URL de run n'est inventée. Aucune preuve CI de sécurité n'est déclarée acquise.
+
+## 6. Où récupérer les preuves manquantes
+
+| Preuve | Emplacement exact dans le dépôt |
+|---|---|
+| Run CI du job `secrets` | GitHub Actions → workflow `CI` → run du commit V1 → job `secrets` (étapes « Scanner le repertoire courant » et « Scanner l'historique Git ») ; copier l'URL, le numéro, la date et le journal dans `docs/mesures/v1/securite/`. |
+| Run CD et scan Trivy | GitHub Actions → workflow `CD` → run du commit V1 → job `livraison` → étape « Scanner l'image (bloque la publication) » ; copier l'URL, le numéro, la date et le journal. |
+| Smoke test et journal staging | Même run `CD` → job `staging` → artefact `logs-staging-<tag>` (conservé 90 jours) et résumé du run. |
+| `npm audit` et Semgrep | Exécuter les commandes du contrat (§6) sur un checkout propre du tag V1 ; archiver les sorties brutes dans `docs/mesures/v1/securite/`. |
+| Secrets et faux positifs | `.gitleaksignore` et `docs/mesures/v0/securite/gitleaks-baseline-v0.json`. |
