@@ -39,3 +39,9 @@
 - **Ce qui a été adapté au contexte réel** : encadrants provisionnés en base dans les tests (l'API refuse l'auto-attribution, SEC-A2), base MongoDB dédiée par suite, `--runInBand` pour une capture c8 stable.
 - **Ce qui a été rejeté** : baisser les seuils, exclure des fichiers pour atteindre la cible, sauter le test SC-04, corriger le code du tableau de bord sur cette branche, pousser sans accord.
 - **Vérification** : couverture avant 83,78 % lignes / 86,04 % branches, après 87,78 % lignes / 82,54 % branches ; REL-MAT-01 et REL-TF-01 réussis ; SC-04 échoue sur `totalTasks = 0` ; rapport `docs/mesures/control/o3/rapport-o3.md`.
+
+### Action O7 — Supervision et procédure de régression (`docs/oumayma-control-o7`)
+- **Outils utilisés** : assistant IA (rédaction des sections 9.6 et 9.7 et de la section README) + lecture de `.github/workflows/cd.yml`, `.github/workflows/ci.yml`, `scripts/deploy.sh`, `scripts/smoke-test.sh`, `docs/contrat-qualite.md` et des preuves O1/O2/O3.
+- **Ce qui a été conservé** : description des éléments réellement présents (route `/health`, smoke test, déploiement staging, retour arrière de `deploy.sh`, collecte des journaux, CI bloquante) et exemple réel SC-04 avec ses commits `715653a`, `f99a280` et la PR #57 (`c54de6c`).
+- **Ce qui a été rejeté** : inventer des chiffres, décrire un outil ou une procédure absents du dépôt, modifier les preuves V0, le test SC-04 ou les workflows, faire un `git add`, un commit ou un push.
+- **Vérification** : relecture des fichiers sources cités ; les éléments absents sont marqués « à faire » dans `docs/rapport/control-oumayma.md` et dans `README.md`.
