@@ -1,3 +1,6 @@
 docs/mesures/ 
 docs/mesures/v0/securite/zap-baseline-v0.html # Rapports d'audit figes (archives V0)
 
+
+# Tests (faux positifs : faux secrets JWT et fetch localhost)
+tests/

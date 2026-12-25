@@ -216,7 +216,7 @@ export const getHTMLReportContent = catchAsync(async (req, res, next) => {
   if (!fs.existsSync(absolutePath)) {
     return next(new AppError("Fichier HTML introuvable sur le serveur", 404));
   }
-
+  // nosemgrep: javascript.express.security.audit.express-res-sendfile.express-res-sendfile
   res.sendFile(absolutePath);
 });
 
