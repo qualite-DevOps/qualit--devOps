@@ -28,7 +28,7 @@
 
 ### Action O2 — Santé et smoke test (`feature/oumayma-control-o1-o3`)
 - **Outils utilisés** : assistant IA (rédaction du script de smoke test et du rapport O2) + WSL2 Ubuntu 24.04, Node 22.19.0, Docker Desktop, conteneur `mongo:7`.
-- **Ce qui a été conservé** : script `scripts/smoke-test.sh` (URL de `/health` en paramètre, plusieurs tentatives, codes de sortie 0/1/2, `curl` uniquement) et preuves brutes `docs/mesures/v1/fiabilite/health-*.txt` et `smoke-test-*.txt`.
+- **Ce qui a été conservé** : script `scripts/smoke-test.sh` (URL de `/health` en paramètre, plusieurs tentatives, codes de sortie 0/1/2, `curl` uniquement) et preuves brutes `docs/mesures/control/o2/health-*.txt` et `smoke-test-*.txt`.
 - **Ce qui a été adapté au contexte réel** : vérification de `/health` sur une vraie base avec arrêt puis redémarrage du conteneur MongoDB, test du script en succès, en 503, en URL injoignable et sans URL, ligne d'appel fournie pour `deploy.sh` sans modifier le CD.
 - **Ce qui a été rejeté** : créer `deploy.sh`, modifier le workflow CD, archiver un jeton ou un secret, pousser sans accord.
-- **Vérification** : sorties brutes archivées (200 `{"status":"ok"}`, 503 `{"status":"unavailable"}`, code de sortie 0 puis 1 puis 1 puis 2), rapport `docs/mesures/v1/fiabilite/rapport-o2.md`.
+- **Vérification** : sorties brutes archivées (200 `{"status":"ok"}`, 503 `{"status":"unavailable"}`, code de sortie 0 puis 1 puis 1 puis 2), rapport `docs/mesures/control/o2/rapport-o2.md`.
