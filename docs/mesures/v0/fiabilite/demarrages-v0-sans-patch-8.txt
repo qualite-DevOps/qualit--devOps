@@ -1,0 +1,19 @@
+# REL-MAT-02 — tentative 8/10 — variante : v0-sans-patch
+date_debut: 2026-12-25T16:13:53+01:00
+date_fin: 2026-12-25T16:14:09+01:00
+commande: DATABASE_URL=<base de mesure> PORT=5001 node server.js
+application: /home/oumay/mesures-o1/pfe-v0
+commit: df92883b4dcda14fa0e98e04ef31ef2eedebcd87
+correctif: 
+patch_applique: non
+systeme: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+node: v22.19.0
+npm: 10.9.3
+resultat: ECHEC
+http_get_racine: 000
+connexion_mongodb_verifiee: non
+methode_verification_base: aucune
+erreur_detectee: aucune
+
+--- journal du processus (extrait) ---
+

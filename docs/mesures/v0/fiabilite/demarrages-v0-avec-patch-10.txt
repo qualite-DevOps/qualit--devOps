@@ -1,0 +1,23 @@
+# REL-MAT-02 — tentative 10/10 — variante : v0-avec-patch
+date_debut: 2026-12-25T16:14:30+01:00
+date_fin: 2026-12-25T16:14:30+01:00
+commande: DATABASE_URL=<base de mesure> PORT=5001 node server.js
+application: /home/oumay/mesures-o1/pfe-v0
+commit: df92883b4dcda14fa0e98e04ef31ef2eedebcd87
+correctif: /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/docs/mesures/v0/patch-demarrage-casse-sprint.patch
+patch_applique: oui
+systeme: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+node: v22.19.0
+npm: 10.9.3
+resultat: SUCCES
+http_get_racine: 200
+connexion_mongodb_verifiee: oui
+methode_verification_base: journal : Successfully connected to Database!
+erreur_detectee: aucune
+
+--- journal du processus (extrait) ---
+[dotenv@17.2.3] injecting env (0) from .env -- tip: ⚙️  override existing env vars with { override: true }
+📚 Swagger docs available at http://localhost:5000/api-docs
+[dotenv@17.2.3] injecting env (0) from .env -- tip: 🔐 encrypt with Dotenvx: https://dotenvx.com
+Successfully connected to Database!
+Server listening on port 5001

@@ -1,0 +1,35 @@
+# REL-MAT-02 — tentative 10/10 — variante : v0-sans-patch
+date_debut: 2026-12-25T16:14:09+01:00
+date_fin: 2026-12-25T16:14:10+01:00
+commande: DATABASE_URL=<base de mesure> PORT=5001 node server.js
+application: /home/oumay/mesures-o1/pfe-v0
+commit: df92883b4dcda14fa0e98e04ef31ef2eedebcd87
+correctif: 
+patch_applique: non
+systeme: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+node: v22.19.0
+npm: 10.9.3
+resultat: ECHEC
+http_get_racine: 000
+connexion_mongodb_verifiee: non
+methode_verification_base: aucune
+erreur_detectee:     throw new ERR_MODULE_NOT_FOUND(
+
+--- journal du processus (extrait) ---
+node:internal/modules/esm/resolve:274
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/demarrages-a5oRG1/app/models/sprint.js' imported from /tmp/demarrages-a5oRG1/app/utils/report.js
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:859:10)
+    at defaultResolve (node:internal/modules/esm/resolve:983:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:717:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:694:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:308:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:183:49) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///tmp/demarrages-a5oRG1/app/models/sprint.js'
+}
+
+Node.js v22.19.0
