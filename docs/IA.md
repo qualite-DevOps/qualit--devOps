@@ -45,3 +45,17 @@
 - **Ce qui a été conservé** : description des éléments réellement présents (route `/health`, smoke test, déploiement staging, retour arrière de `deploy.sh`, collecte des journaux, CI bloquante) et exemple réel SC-04 avec ses commits `715653a`, `f99a280` et la PR #57 (`c54de6c`).
 - **Ce qui a été rejeté** : inventer des chiffres, décrire un outil ou une procédure absents du dépôt, modifier les preuves V0, le test SC-04 ou les workflows, faire un `git add`, un commit ou un push.
 - **Vérification** : relecture des fichiers sources cités ; les éléments absents sont marqués « à faire » dans `docs/rapport/control-oumayma.md` et dans `README.md`.
+
+### Action O4 — Re-mesure V1 avec redémarrage et relecture (`docs/oumayma-control-preparation`)
+- **Outils utilisés** : assistant IA (rédaction du script `o4-remesure-v1.sh`, adaptation des scénarios V1 et marquage provisoire) + WSL2 Ubuntu 24.04, Node v22.19.0, MongoDB local `mongo:7` (port 27018), scripts V0 `demarrages.sh`, `api-scenarios.mjs`, `scenarios-v0.test.js`.
+- **Ce qui a été conservé** : mêmes scripts et mêmes scénarios qu'en V0 (REL-MAT-02 sur 10 démarrages, REL-MAT-01, REL-TF-01, SC-01 à SC-07) appliqués au code V1 sans patch, plus `SC-RELANCE` (redémarrage puis relecture des données), sorties marquées `PROVISOIRE` dans `docs/mesures/control/o4/provisoire/`.
+- **Ce qui a été adapté au contexte réel** : provisionnement direct des encadrants en base pour V1 (l'API refuse l'auto-attribution des rôles, SEC-A2), scripts paramétrés par `MEASURE_LABEL`, `MEASURE_RESTART` et `MEASURE_PROVISION_SUPERVISORS=db` sans changer le comportement V0 par défaut.
+- **Ce qui a été rejeté** : écrire des sorties dans `docs/mesures/v1/`, présenter les sorties de test comme une mesure V1 officielle, inventer des chiffres, faire un `git add`, un commit ou un push.
+- **Vérification** : exécution complète de `o4-remesure-v1.sh` sous WSL (code de sortie 0) ; sorties provisoires dans `docs/mesures/control/o4/provisoire/`.
+
+### Action O5 — Lead Time commit vers fusion et commit vers staging (`docs/oumayma-control-preparation`)
+- **Outils utilisés** : assistant IA (rédaction du script `o5-lead-time.py`) + Git local, GitHub CLI `gh`, GitHub Actions (`cd.yml`).
+- **Ce qui a été conservé** : méthode V0 pour commit → fusion (premier commit de la branche fusionnée vers la fusion, `--merges --first-parent`) et calcul commit → staging sur les runs `cd.yml` réussis uniquement, avec période et branche en paramètres obligatoires et sorties marquées `PROVISOIRE` dans `docs/mesures/control/o5/provisoire/`.
+- **Ce qui a été adapté au contexte réel** : lecture des runs réussis via `gh run list`, date de fin du job staging via `gh api`, repli sur `updatedAt` du run si le job n'est pas lisible, date du commit via Git local puis API GitHub ; refus d'une sortie sous `docs/mesures/v1/`.
+- **Ce qui a été rejeté** : inventer des valeurs (absence → `null` / « non calculable »), inclure les runs en échec, écrire dans `docs/mesures/v1/`, faire un `git add`, un commit ou un push.
+- **Vérification** : exécution sur la branche `develop` du 24 au 25/12/2026 (code de sortie 0) ; sorties provisoires dans `docs/mesures/control/o5/provisoire/`.

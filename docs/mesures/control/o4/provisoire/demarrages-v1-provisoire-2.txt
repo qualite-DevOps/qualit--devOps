@@ -1,0 +1,25 @@
+PROVISOIRE — sortie de test O4/O5, hors docs/mesures/v1/, ne pas utiliser comme résultat V1 officiel.
+
+# REL-MAT-02 — tentative 2/10 — variante : v1-provisoire
+date_debut: 2026-12-25T20:09:20+01:00
+date_fin: 2026-12-25T20:09:21+01:00
+commande: DATABASE_URL=<base de mesure> PORT=5001 node server.js
+application: /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps
+commit: b98cc093f3ab0ac19a67e535d99fc6384959aac0
+correctif: 
+patch_applique: non
+systeme: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+node: v22.19.0
+npm: 10.9.3
+resultat: SUCCES
+http_get_racine: 200
+connexion_mongodb_verifiee: oui
+methode_verification_base: GET /health = 200
+erreur_detectee: aucune
+
+--- journal du processus (extrait) ---
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+📚 Swagger docs available at http://localhost:5000/api-docs
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+Successfully connected to Database!
+Server listening on port 5001
