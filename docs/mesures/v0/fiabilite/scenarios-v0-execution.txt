@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: SC-01 — connexion et projet
+ok 1 - SC-01 — connexion et projet
+  ---
+  duration_ms: 1009.779817
+  type: 'test'
+  ...
+# Subtest: SC-02 — sprints et user stories
+ok 2 - SC-02 — sprints et user stories
+  ---
+  duration_ms: 365.39069
+  type: 'test'
+  ...
+# Subtest: SC-03 — taches et historique
+ok 3 - SC-03 — taches et historique
+  ---
+  duration_ms: 375.339139
+  type: 'test'
+  ...
+# Subtest: SC-04 — tableau de bord
+not ok 4 - SC-04 — tableau de bord
+  ---
+  duration_ms: 377.162666
+  type: 'test'
+  location: '/tmp/pfe-v0-scenarios-o1/measure-scenarios/scenarios-v0.test.js:670:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    SC-04 : ANOMALIE — Tableau de bord etudiant : la tache creee est comptee : totalTasks = 0 alors qu'une tache Done a ete creee.
+    + actual - expected
+    
+    + 'ANOMALIE'
+    - 'REUSSI'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'REUSSI'
+  actual: 'ANOMALIE'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/pfe-v0-scenarios-o1/measure-scenarios/scenarios-v0.test.js:743:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SC-05 — projets de l'encadrant
+ok 5 - SC-05 — projets de l'encadrant
+  ---
+  duration_ms: 475.975726
+  type: 'test'
+  ...
+# Subtest: SC-06 — rapports
+ok 6 - SC-06 — rapports
+  ---
+  duration_ms: 528.781355
+  type: 'test'
+  ...
+# Subtest: SC-07 — validations
+ok 7 - SC-07 — validations
+  ---
+  duration_ms: 373.081061
+  type: 'test'
+  ...
+# Preuves ecrites : /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/docs/mesures/v0/fiabilite/scenarios-v0-resultats.json ; /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/docs/mesures/v0/fiabilite/scenarios-v0-resume.md
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8609.694724
