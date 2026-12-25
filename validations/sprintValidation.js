@@ -1,8 +1,6 @@
 import { z } from "zod";
 import { objectId } from "./common.js";
 
-const objectIdSchema = objectId("Invalid ObjectId format");
-
 //  create Sprint Schema validation
 export const createSprintSchema = z
   .object({
@@ -28,7 +26,7 @@ export const createSprintSchema = z
       .optional()
       .default("planned"),
 
-    userStories: z.array(objectIdSchema).optional().default([]),
+    userStories: z.array(objectId("Invalid ObjectId format")).optional().default([]),
   })
   .refine(
     (data) => {
@@ -69,7 +67,7 @@ export const updateSprintSchema = z
       .enum(["planned", "in progress", "completed", "cancelled"])
       .optional(),
 
-    userStories: z.array(objectIdSchema).optional(),
+    userStories: z.array(objectId("Invalid ObjectId format")).optional(),
   })
   .refine(
     (data) => {
@@ -88,15 +86,15 @@ export const updateSprintSchema = z
 
 // Param ID Schema (for route params)
 export const paramIdSchema = z.object({
-  id: objectIdSchema,
+  id: objectId("Invalid ObjectId format"),
 });
 
 // Project ID Schema (for getting sprints by project)
 export const projectIdParamSchema = z.object({
-  projectId: objectIdSchema,
+  projectId: objectId("Invalid ObjectId format"),
 });
 // Params schema for sprint routes
 export const sprintParamsSchema = z.object({
-  // id: objectIdSchema, // project ID
-  id_sprint: objectIdSchema, // sprint ID
+  // id: objectId("Invalid ObjectId format"), // project ID
+  id_sprint: objectId("Invalid ObjectId format"), // sprint ID
 });

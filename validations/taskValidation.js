@@ -1,8 +1,6 @@
 import { z } from "zod";
 import { objectId } from "./common.js";
 
-const mongoIdSchema = objectId();
-
 // CREATE TASK
 export const createTaskSchema = z.object({
   title: z
@@ -36,9 +34,9 @@ export const changeStatusSchema = z.object({
 
 // PARAM VALIDATION
 export const userStoryParamSchema = z.object({
-  id_userstory: mongoIdSchema,
+  id_userstory: objectId(),
 });
 
 export const taskIdParamSchema = z.object({
-  id_task: mongoIdSchema,
+  id_task: objectId(),
 });
