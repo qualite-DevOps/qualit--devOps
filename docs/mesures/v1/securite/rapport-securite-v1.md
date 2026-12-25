@@ -48,14 +48,45 @@ Règle de preuve appliquée :
 | Élément | Date | Résultat | Limite |
 |---|---|---|---|
 | Campagne de tests sur `develop` (`ad8489b`) | 18/12/2026 | 27 suites, 267 tests réussis, 0 échec ; lignes 72,01 %, branches 85,25 % | ne donne pas les taux SEC-A1, SEC-C1 et SEC-I1 par route ; n'est pas une mesure `v1-final` |
-| Run CI `50329706856` | 18/12/2026 | artefact `couverture` disponible au moment de la rédaction du bilan de couverture | ce run ne contient pas de preuve du job `secrets` ni de scan Trivy |
+| Run CI [`50329706856`](https://github.com/qualite-DevOps/qualit--devOps/actions/runs/50329706856) | 18/12/2026 | artefact `couverture` disponible au moment de la rédaction du bilan de couverture | run intermédiaire du 18/12/2026 sur `ad8489b`, pas une preuve V1 ; ce run ne contient pas de preuve du job `secrets` ni de scan Trivy |
 | Vérifications locales Gitleaks P08 | date non documentée | 0 détection sur le répertoire et avec la baseline | vérification locale, pas une exécution CI |
 | Scripts `utils/securityLogger.js`, `app.js` et middlewares | `develop` | code présent sur `develop` | la présence du code n'est pas une mesure du taux SEC-R1 ou SEC-C3 |
 
 Sources : `docs/mesures/branche-travail/tests/bilan-couverture.md`,
 `docs/securite/preuves-jobs-securite.md`, `docs/securite/resultats-sec-a1-c1-i1-hotspots.md`.
 
-## 4. Écarts et limites
+## 4. Comparaison avant / après vérifiée dans le dépôt (non mesurée)
+
+Ces constats sont vérifiés par lecture du code, des workflows et de l'historique Git sur
+`develop` (candidat `d913acd`). Ils ne sont pas des mesures V1 : aucune sortie brute n'est
+archivée et le tag `v1-final` n'existe pas.
+
+| Élément | Avant (V0 ou estimation) | État vérifié dans le dépôt | Cible V1 | Statut |
+|---|---|---|---|---|
+| SEC-A2 — rôle à l'inscription (P01) | 2 rôles d'encadrant acceptés (estimation revue) | `validations/userValidation.js` n'accepte que `student` ; `controllers/auth.js` force `role: "student"` ; `tests/unit/signupRole.test.js` présent | 0 | constat de code et test présents ; V1 à mesurer |
+| SEC-A1 — erreurs JWT (P02) | JWT malformé → HTTP 500 | `middlewares/errorHandler.js` convertit `JsonWebTokenError`, `TokenExpiredError` et `NotBeforeError` en 401 ; `tests/integration/jwt-errors.test.js` présent | 100 % par route | constat de code ; taux par route non mesuré |
+| SEC-C1 / SEC-I1 — cloisonnement (P01) | non mesuré | `utils/accessControl.js` (`isProjectMember`, `canAccessProject`, `canAccessMeeting`) utilisé par `controllers/meetingController.js` et `controllers/ValidationController.js` ; tests `accessControl.test.js`, `meetingController.test.js`, `reportsAccess.test.js` présents | 100 % | constat de code ; taux par route non mesuré |
+| SEC-A5 — longueur minimale du mot de passe | 6 | `validations/userValidation.js` impose toujours `.min(6)` | ≥ 8 | cible non atteinte dans le code |
+| SEC-A3 — limitation des tentatives de connexion | illimité (estimation revue) | aucun middleware de limitation ni réponse 429 trouvé dans `app.js`, `middlewares/`, `controllers/` et `validations/` | ≤ 10, puis 429 | cible non atteinte dans le code |
+| SEC-A4 — contrôle de `JWT_SECRET` au démarrage | non (estimation revue) | aucun contrôle d'absence ou de longueur (< 32 octets) de `JWT_SECRET` dans `server.js` ou `app.js` | oui | cible non atteinte dans le code |
+| SEC-C5 — fichiers `storage` suivis par Git | 10 PDF | `git ls-files storage` renvoie 1 fichier : `storage/uploads/.gitkeep` ; `.gitignore` ignore `storage/uploads` sauf `.gitkeep` | 0 | 9 fichiers retirés ; 1 fichier technique reste suivi |
+| SEC-R1 — journalisation de sécurité (P18) | 0 % (estimation revue) | `utils/securityLogger.js` et `requestIdMiddleware` présents ; `logRequestEvent` appelé dans `controllers/auth.js`, `middlewares/auth.js` et `middlewares/errorHandler.js` ; tests `securityLogger.test.js`, `securityLogging.test.js` présents | 100 % | code présent ; taux non mesuré |
+| SEC-RS3 — en-têtes HTTP (P17) | 6 WARN ZAP, 0 FAIL | `app.js` utilise `helmet` avec CSP et ajoute `Permissions-Policy` ; `tests/integration/securityHeaders.test.js` présent | 0 ou exception justifiée | code présent ; ZAP V1 non exécuté |
+| SEC-C4 — détection de secrets (P08) | 82 détections historiques ; 0 sur `df92883` | job `secrets` dans `.github/workflows/ci.yml` (Gitleaks 8.30.1), `.gitleaksignore` et baseline présents ; commit `579934c` et `4191dd4` dans l'historique | 0 ou faux positif justifié | configuration présente ; run CI à archiver |
+| SEC-RS1 — dépendances (P07) | 9 vulnérabilités `high` + `critical`, 1 modérée | commit `bddaeee` (mise à jour `mongoose`, override `glob`) présent dans l'historique | 0 | audit V1 non remesuré ni archivé |
+| SEC-RS2 — Semgrep | 0 avec `p/security-audit` seul | aucun job Semgrep dans `.github/workflows/ci.yml` | 0 ou faux positif justifié | union des trois jeux de règles non mesurée |
+| SEC-A6 — hotspots SonarQube | 3 hotspots, 0 % examinés, note E | état inchangé ; export détaillé absent du dépôt | 100 % (note A) | aucune revue possible sans nouvel export |
+
+Où récupérer les preuves V1 manquantes :
+- tag `v1-final` : à créer par l'équipe sur le commit retenu ;
+- sorties brutes (`npm audit --omit=dev --json`, Gitleaks, Semgrep, ZAP, SonarQube) : à exécuter sur un checkout propre du tag V1 et à archiver dans `docs/mesures/v1/securite/` ;
+- run CI du job `secrets` et run CD (Trivy, smoke test, artefact `logs-staging-<tag>`) : GitHub Actions, puis archivage de l'URL, du numéro, de la date et du journal ;
+- taux par route SEC-A1, SEC-C1, SEC-I1 : exécuter les tests d'autorisation sur le tag V1 et archiver un résultat par route ;
+- hotspots : export SonarQube du projet `pfe-tracker-backend` (clé CI) ;
+- UTI-4 : scénarios réels sur l'environnement `staging` (`docs/staging.md`) ;
+- DORA : runs `CD` et artefacts `logs-staging-1.0.<run_number>` (90 jours).
+
+## 5. Écarts et limites
 
 1. Le tag `v1-final` n'existe pas dans le dépôt ; seul `v0-baseline` existe.
 2. Aucune sortie brute V1 de sécurité n'est archivée dans `docs/mesures/v1/securite/` :
@@ -69,7 +100,7 @@ Sources : `docs/mesures/branche-travail/tests/bilan-couverture.md`,
 9. Les valeurs V0 marquées « estimation revue » ne sont pas des mesures outillées.
 10. DF et CFR restent non calculables faute de registre de déploiements (`docs/mesures/v1/dora/rapport-dora-v1.md`).
 
-## 5. Conditions de validation V1
+## 6. Conditions de validation V1
 
 La V1 sécurité ne peut être déclarée validée que si toutes les conditions suivantes sont remplies :
 1. tag `v1-final` créé sur un commit identifié ;

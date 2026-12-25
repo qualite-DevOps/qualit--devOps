@@ -33,7 +33,7 @@ Commit : `ad8489b` sur `develop`. Ce n'est pas le commit de `v1-final`.
 
 - 27 suites, 267 tests réussis, 0 échec.
 - Couverture (Jest v8) : lignes 72,01 %, branches 85,25 %, fonctions 76,92 %.
-- L'artefact `couverture` appartient au run `50329706856` (date de campagne : 18/12/2026).
+- L'artefact `couverture` appartient au run [`50329706856`](https://github.com/qualite-DevOps/qualit--devOps/actions/runs/50329706856) (workflow `CI`, run n° 24, commit `ad8489b`, 18/12/2026). Ce run est intermédiaire et ne contient aucun job `secrets` ni scan Trivy ; ce n'est pas une preuve V1.
 - Les fichiers de tests de sécurité existent : `authMiddleware.test.js`, `jwt-errors.test.js`,
   `auth-flow.test.js`, `securityHeaders.test.js`, `securityLogging.test.js`,
   `securityLogger.test.js`, `accessControl.test.js`, `meetingController.test.js`,
@@ -41,6 +41,27 @@ Commit : `ad8489b` sur `develop`. Ce n'est pas le commit de `v1-final`.
   `errorHandler.test.js`.
 - Limite : aucune sortie ne donne le taux SEC-A1, SEC-C1 ou SEC-I1 par route.
   La réussite globale des 267 tests ne vaut pas validation complète de ces trois métriques.
+
+### 1.3 Constats de code vérifiés sur `develop` (non mesurés)
+
+Ces éléments sont vérifiés par lecture du code et par la présence des tests. Ils ne
+remplacent pas les taux par route attendus en V1.
+
+- SEC-A1 : `middlewares/errorHandler.js` convertit `JsonWebTokenError`, `TokenExpiredError`
+  et `NotBeforeError` en réponse HTTP 401. Tests présents :
+  `tests/unit/authMiddleware.test.js`, `tests/integration/jwt-errors.test.js`.
+- SEC-C1 / SEC-I1 : `utils/accessControl.js` fournit `isProjectMember`, `canAccessProject`
+  et `canAccessMeeting` ; `controllers/meetingController.js` et `controllers/ValidationController.js`
+  les utilisent. Tests présents : `tests/unit/accessControl.test.js`,
+  `tests/unit/meetingController.test.js`, `tests/unit/reportsAccess.test.js`.
+- SEC-A2 (lié) : `validations/userValidation.js` n'accepte que le rôle `student` à l'inscription ;
+  `controllers/auth.js` force `role: "student"`. Test présent : `tests/unit/signupRole.test.js`.
+
+Où récupérer les preuves manquantes :
+- taux par route : exécuter les tests d'autorisation sur le tag `v1-final` et archiver un
+  résultat par route dans `docs/mesures/v1/securite/` ;
+- hotspots : nouvel export SonarQube du projet utilisé par la CI (`pfe-tracker-backend`,
+  `.github/workflows/ci.yml`), puis remplir le tableau du §2.
 
 ## 2. Revue des Security Hotspots SonarQube
 
@@ -55,5 +76,9 @@ Aucun résultat intermédiaire ni V1 n'est archivé. La revue nécessite un nouv
 | 1 | à compléter | à compléter | à compléter | à compléter | à compléter | | Emna |
 | 2 | à compléter | à compléter | à compléter | à compléter | à compléter | | Emna |
 | 3 | à compléter | à compléter | à compléter | à compléter | à compléter | | Emna |
+
+Où récupérer l'export : SonarQube, projet `pfe-tracker-backend` (clé utilisée par le job
+`quality-gate` dans `.github/workflows/ci.yml`) ; archiver l'export dans
+`docs/mesures/v1/securite/`.
 
 Valeur V1 de SEC-A6 : non disponible — nouvel export SonarQube requis.

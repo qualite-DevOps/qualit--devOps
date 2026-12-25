@@ -31,3 +31,13 @@
 - Aucun scénario réel, aucune date de campagne et aucune preuve d'incident ne sont inventés.
 
 Aucune valeur n'est écrite avant les scénarios réels.
+
+## 4. Où récupérer les preuves manquantes
+
+- Environnement : staging éphémère décrit dans `docs/staging.md` (runner GitHub Actions).
+  La date et la version du déploiement se relèvent dans le run `CD` et son artefact
+  `logs-staging-<tag>`.
+- Scénarios : exécuter les vérifications d'accès non autorisé et de perte de données sur
+  données fictives, selon le protocole `docs/qualite-utilisation/protocole.md`.
+- Consigner pour chaque scénario : date, environnement, résultat, preuve. Ne remplir la
+  fiche qu'après exécution réelle.
