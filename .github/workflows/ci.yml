@@ -5,6 +5,7 @@ on:
     branches: [develop, main]
   pull_request:
   workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,6 +13,9 @@ permissions:
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  TZ: UTC
 
 jobs:
   quality-gate:
@@ -45,10 +49,23 @@ jobs:
           docker run --rm --network host -v "$PWD:/usr/src" \
             -e SONAR_HOST_URL -e SONAR_TOKEN sonarsource/sonar-scanner-cli:5 \
             -Dsonar.projectKey=pfe-tracker-backend \
-            -Dsonar.exclusions=node_modules/**,coverage/**,tests/** \
+            -Dsonar.exclusions=node_modules/**,storage/**,docs/**,coverage/**,reports/**,tests/** \
             -Dsonar.tests=tests \
             -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info \
             -Dsonar.qualitygate.wait=true
+      - name: Exporter les mesures Sonar
+        if: always()
+        run: |
+          printf 'user = "%s:"\n' "$SONAR_TOKEN" | curl -fsS --config - -o sonar-mesures.json \
+            "$SONAR_HOST_URL/api/measures/component?component=pfe-tracker-backend&metricKeys=sqale_index,sqale_debt_ratio,sqale_rating,code_smells,cognitive_complexity,duplicated_lines_density,duplicated_blocks,bugs,vulnerabilities,security_hotspots_reviewed,coverage,blocker_violations,critical_violations"
+          printf 'user = "%s:"\n' "$SONAR_TOKEN" | curl -fsS --config - -o sonar-cognitive.json \
+            "$SONAR_HOST_URL/api/issues/search?componentKeys=pfe-tracker-backend&rules=javascript:S3776&resolved=false"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mesures-sonar
+          path: sonar-*.json
+          retention-days: 90
 
   verif-commits:
     # Stage 0 : convention de commit (PR seulement)
@@ -206,9 +223,12 @@ jobs:
           retention-days: 14
 
   analyse-statique:
-    # Stage 3 : métriques V0 rejouées
+    # Stage 3 : maintenabilite, bloquant (ANA-1, MDL-1, MOD-1)
     needs: build
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash # active pipefail : sans lui, "| tee" masque l'echec
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -221,15 +241,15 @@ jobs:
       - run: npm ci
       - run: pip install lizard==1.26.1
       - name: Lizard
-        run: mkdir -p rapports && lizard -C 15 -w controllers middlewares models routes utils validations | tee rapports/lizard.txt
-        continue-on-error: true
+        run: mkdir -p rapports && lizard -C 15 -w controllers middlewares models routes utils validations app.js server.js swagger.js | tee rapports/lizard.txt
       - name: Madge (dépendances circulaires)
-        run: npx madge --circular --extensions js . | tee rapports/madge.txt
-        continue-on-error: true
+        if: always()
+        run: mkdir -p rapports && npx --yes madge@8.0.0 --circular --extensions js --exclude node_modules . | tee rapports/madge.txt
       - name: jscpd (duplication)
-        run: npx jscpd controllers middlewares models routes utils validations --reporters json --output rapports/jscpd
-        continue-on-error: true
+        if: always()
+        run: npx --yes jscpd@5.4.3 controllers middlewares models routes utils validations --threshold 3 --reporters console,json --output rapports/jscpd
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: rapports-statiques
           path: rapports/

@@ -36,6 +36,8 @@ condition security_hotspots_reviewed LT "${MIN_HOTSPOTS:-100}"
 condition reliability_rating GT 1
 condition security_rating GT 1
 condition sqale_rating GT "${MAX_MAINTAINABILITY_RATING:-1}"
+condition blocker_violations GT 0
+condition critical_violations GT 0
 
 api GET projects/search "projects=$PROJECT" | jq -e '.components | length > 0' >/dev/null ||
   api POST projects/create "project=$PROJECT" "name=$PROJECT" >/dev/null
