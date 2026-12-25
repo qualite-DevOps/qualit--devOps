@@ -89,11 +89,12 @@ async function startServer() {
   child.stdout.on("data", (chunk) => serverLogs.push(chunk.toString()));
   child.stderr.on("data", (chunk) => serverLogs.push(chunk.toString()));
 
+  const stopped = () => child.exitCode !== null || child.signalCode !== null;
   const deadline = Date.now() + 15000;
   while (Date.now() < deadline) {
-    if (child.exitCode !== null) {
+    if (stopped()) {
       throw new Error(
-        `Le backend s'est arrete au demarrage (code ${child.exitCode}).\n` +
+        `Le backend s'est arrete au demarrage (code ${child.exitCode ?? child.signalCode}).\n` +
           serverLogs.join("").slice(-3000)
       );
     }
@@ -116,11 +117,12 @@ async function stopServer() {
   if (!server) return;
   const child = server;
   server = null;
-  if (child.exitCode !== null) return;
+  const stopped = () => child.exitCode !== null || child.signalCode !== null;
+  if (stopped()) return;
   child.kill("SIGTERM");
   const deadline = Date.now() + 4000;
-  while (child.exitCode === null && Date.now() < deadline) await sleep(100);
-  if (child.exitCode === null) {
+  while (!stopped() && Date.now() < deadline) await sleep(50);
+  if (!stopped()) {
     child.kill("SIGKILL");
     await sleep(300);
   }
