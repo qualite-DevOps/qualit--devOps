@@ -1,4 +1,6 @@
 
+> **Note (25/12/2026) :** pour la phase Control, voir `docs/mesures/control/o6/protocole-o6.md` (définitions UTI-1 et UTI-2, seuils et procédure participant).
+
 # Protocole d'Ã©valuation de la qualitÃ© en utilisation â€” PFE Tracker Backend
 
 ## 1. Objectif
