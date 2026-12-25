@@ -255,6 +255,25 @@ jobs:
           path: rapports/
           retention-days: 14
 
+  audit-dependances:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm audit --omit=dev --audit-level=high
+
+  analyse-securite-statique:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install semgrep==1.188.0
+      - run: semgrep scan --config p/security-audit --config p/nodejs --config p/owasp-top-ten --severity WARNING --severity ERROR --error --metrics=off
+
   artefact:
     # Stage 4 : publication
     needs: [tests-integration, analyse-statique, quality-gate]
