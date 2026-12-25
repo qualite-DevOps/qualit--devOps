@@ -18,3 +18,24 @@
 - **Ce qui a été adapté au contexte réel** : ajustement des commandes/tests et de la séquence de validation selon l'état réel des branches et des tests présents sur le dépôt, conservation d'URLs distinctes pour le run rouge et le run vert, et relevé de la durée du pipeline dans le journal DORA (`docs/dora/journal.md`).
 - **Ce qui a été rejeté / corrigé** : la tentative initiale d'ouverture de PR sans modification effective (`nothing to compare`) a été corrigée en ciblant un fichier de test existant et une base pertinente pour obtenir un véritable run rouge de démonstration.
 - **Vérification** : le graphe des jobs, les logs des runs rouge et vert, les artefacts téléchargeables et la durée d'exécution ont été vérifiés et archivés.
+
+### Action O1 — Mesures V0 de fiabilité et scripts réutilisables (`feature/oumayma-control-o1-o3`)
+- **Outils utilisés** : assistant IA (rédaction des scripts de mesure, comparaison avec la campagne antérieure et documentation) + WSL2 Ubuntu 24.04, Node 22.19.0, Docker Desktop, `mongo:7` (volume `pfe-mesures-mongo-data`), k6 v2.4.0, Python 3.12.
+- **Ce qui a été conservé** : scripts `scripts/mesures/` (démarrages, scénarios API, k6, lead time), `infra/measure/k6/perf.js`, patch d'import repris de `feature/oumayma-measure-v0`, worktree `v0-baseline` hors OneDrive, correctif appliqué uniquement dans une copie temporaire, masquage des jetons JWT dans les preuves, référence V0 unique documentée dans `docs/mesures/v0/fiabilite/rapport-o1-v0.md`.
+- **Ce qui a été adapté au contexte réel** : critère de démarrage avec connexion MongoDB vérifiée, correction du délai de redémarrage (attente de `signalCode` en plus de `exitCode`), profil k6 `load` seulement, comparaison des écarts avec la campagne non fusionnée du 2026-12-06.
+- **Ce qui a été rejeté** : modifier `v0-baseline`, archiver des jetons ou mots de passe, mélanger les valeurs O1 avec celles de `feature/oumayma-measure-v0`, pousser ou fusionner sans accord.
+- **Vérification** : campagnes exécutées sous WSL2 (0/10 puis 10/10 démarrages, 14/14 REL-MAT-01, 10/10 REL-TF-01, k6 `load`), recherche de motifs de secrets dans le commit `7e8f9ce` (aucun résultat), documentation de la comparaison et des 10 cas REL-TF-01. Complément : rejeu de SC-01 à SC-07 sur `v0-baseline` + patch (6/7, 135/136 étapes, anomalie SC-04 comptée dans REL-MAT-01) ; profil k6 `sequential` non rejoué car non exigé par le contrat.
+
+### Action O2 — Santé et smoke test (`feature/oumayma-control-o1-o3`)
+- **Outils utilisés** : assistant IA (rédaction du script de smoke test et du rapport O2) + WSL2 Ubuntu 24.04, Node 22.19.0, Docker Desktop, conteneur `mongo:7`.
+- **Ce qui a été conservé** : script `scripts/smoke-test.sh` (URL de `/health` en paramètre, plusieurs tentatives, codes de sortie 0/1/2, `curl` uniquement) et preuves brutes `docs/mesures/control/o2/health-*.txt` et `smoke-test-*.txt`.
+- **Ce qui a été adapté au contexte réel** : vérification de `/health` sur une vraie base avec arrêt puis redémarrage du conteneur MongoDB, test du script en succès, en 503, en URL injoignable et sans URL, ligne d'appel fournie pour `deploy.sh` sans modifier le CD.
+- **Ce qui a été rejeté** : créer `deploy.sh`, modifier le workflow CD, archiver un jeton ou un secret, pousser sans accord.
+- **Vérification** : sorties brutes archivées (200 `{"status":"ok"}`, 503 `{"status":"unavailable"}`, code de sortie 0 puis 1 puis 1 puis 2), rapport `docs/mesures/control/o2/rapport-o2.md`.
+
+### Action O3 — Tests et couverture (`feature/oumayma-control-o1-o3`)
+- **Outils utilisés** : assistant IA (rédaction des tests d'intégration REL-MAT-01, REL-TF-01, SC-04, rapport de couverture et job CI c8) + Jest 30, Supertest, c8 12.0.0, Node v22.19.0, MongoDB local `mongo:7`.
+- **Ce qui a été conservé** : mesure c8 `--all` sur tout le code applicatif avant et après ajout, tests REL-MAT-01 (dont redémarrage réel du serveur) et REL-TF-01 (10 cas), test SC-04 qui expose le défaut `totalTasks = 0` sans être sauté, seuils `--lines 60 --branches 50` sans exclusion ajoutée, job CI `couverture-c8` bloquant avec publication `lcov.info` dans un commit séparé.
+- **Ce qui a été adapté au contexte réel** : encadrants provisionnés en base dans les tests (l'API refuse l'auto-attribution, SEC-A2), base MongoDB dédiée par suite, `--runInBand` pour une capture c8 stable.
+- **Ce qui a été rejeté** : baisser les seuils, exclure des fichiers pour atteindre la cible, sauter le test SC-04, corriger le code du tableau de bord sur cette branche, pousser sans accord.
+- **Vérification** : couverture avant 83,78 % lignes / 86,04 % branches, après 87,78 % lignes / 82,54 % branches ; REL-MAT-01 et REL-TF-01 réussis ; SC-04 échoue sur `totalTasks = 0` ; rapport `docs/mesures/control/o3/rapport-o3.md`.

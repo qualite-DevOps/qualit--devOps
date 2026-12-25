@@ -127,7 +127,7 @@ jobs:
       - run: npm ci
       - name: Générer un secret JWT éphémère
         run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
-      - run: npm test -- --coverage
+      - run: npm test -- --coverage --testPathIgnorePatterns /node_modules/ tests/integration
       - uses: actions/upload-artifact@v4
         with:
           name: couverture
@@ -159,6 +159,51 @@ jobs:
           echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
           echo "MONGO_URI_TEST=mongodb://localhost:27017/pfe_test" >> "$GITHUB_ENV"
       - run: npm test -- tests/integration
+
+  couverture-c8:
+    # Stage 2c : couverture c8 sur tout le code applicatif (TST-1, TST-2)
+    needs: build
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1})'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Variables de test éphémères
+        run: |
+          echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "MONGO_URI_TEST=mongodb://localhost:27017/pfe_test" >> "$GITHUB_ENV"
+      - name: "Couverture c8 (seuils bloquants : lignes 60 %, branches 50 %)"
+        run: |
+          npx c8 --all \
+            --include "app.js" --include "server.js" --include "swagger.js" \
+            --include "controllers/**" --include "middlewares/**" --include "models/**" \
+            --include "routes/**" --include "utils/**" --include "validations/**" \
+            --exclude "tests/**" --exclude "docs/**" --exclude "scripts/**" \
+            --exclude "infra/**" --exclude "coverage/**" --exclude "storage/**" \
+            --reporter=text --reporter=lcov --report-dir=coverage \
+            --check-coverage --lines 60 --branches 50 \
+            npm test -- --runInBand
+      - name: Publier le rapport lcov
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: couverture-c8-lcov
+          path: |
+            coverage/lcov.info
+            coverage/lcov-report
+          retention-days: 14
 
   analyse-statique:
     # Stage 3 : métriques V0 rejouées

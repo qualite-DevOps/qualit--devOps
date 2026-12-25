@@ -1,0 +1,219 @@
+{
+  "branche": "main",
+  "fusions_total": 23,
+  "fusions_avec_delai": 23,
+  "mediane_h": 0.04,
+  "moyenne_h": 60.23,
+  "min_h": 0.01,
+  "max_h": 928.08,
+  "part_sous_24h_pct": 87.0,
+  "details": [
+    {
+      "merge": "6686598",
+      "sujet": "Merge pull request #20 from inesCherif/feat/validation",
+      "commits_branche": 1,
+      "premier_commit": "c1671bc",
+      "premier_commit_date": 1765147817,
+      "fusion": 1765147868,
+      "delai_h": 0.01
+    },
+    {
+      "merge": "9f30f57",
+      "sujet": "Merge pull request #19 from inesCherif/feat/reports-final",
+      "commits_branche": 1,
+      "premier_commit": "c23e640",
+      "premier_commit_date": 1765144900,
+      "fusion": 1765145051,
+      "delai_h": 0.04
+    },
+    {
+      "merge": "2d932cc",
+      "sujet": "Merge pull request #18 from inesCherif/feat/userstories-module",
+      "commits_branche": 2,
+      "premier_commit": "34be8ff",
+      "premier_commit_date": 1765139039,
+      "fusion": 1765141554,
+      "delai_h": 0.7
+    },
+    {
+      "merge": "a6e835e",
+      "sujet": "Merge pull request #17 from inesCherif/feat/swagger-documentation",
+      "commits_branche": 2,
+      "premier_commit": "18d84b5",
+      "premier_commit_date": 1765137668,
+      "fusion": 1765137796,
+      "delai_h": 0.04
+    },
+    {
+      "merge": "2dc2ed4",
+      "sujet": "Merge branch 'feat/swagger-documentation'",
+      "commits_branche": 1,
+      "premier_commit": "e5fd1a7",
+      "premier_commit_date": 1765133238,
+      "fusion": 1765136973,
+      "delai_h": 1.04
+    },
+    {
+      "merge": "35b7d76",
+      "sujet": "Merge pull request #16 from inesCherif/feat/swagger-documentation",
+      "commits_branche": 1,
+      "premier_commit": "82a9b4b",
+      "premier_commit_date": 1765131653,
+      "fusion": 1765131731,
+      "delai_h": 0.02
+    },
+    {
+      "merge": "f3581f3",
+      "sujet": "Merge pull request #15 from inesCherif/feat/validation",
+      "commits_branche": 1,
+      "premier_commit": "c98ae41",
+      "premier_commit_date": 1765068068,
+      "fusion": 1765068464,
+      "delai_h": 0.11
+    },
+    {
+      "merge": "17d38fb",
+      "sujet": "Merge pull request #14 from inesCherif/feat/swagger-documentation",
+      "commits_branche": 1,
+      "premier_commit": "23d3847",
+      "premier_commit_date": 1765058715,
+      "fusion": 1765058787,
+      "delai_h": 0.02
+    },
+    {
+      "merge": "5525cca",
+      "sujet": "Merge pull request #13 from inesCherif/feat/reports-final",
+      "commits_branche": 1,
+      "premier_commit": "572d85c",
+      "premier_commit_date": 1765058554,
+      "fusion": 1765058630,
+      "delai_h": 0.02
+    },
+    {
+      "merge": "c6a21af",
+      "sujet": "Merge pull request #12 from inesCherif/feat/swagger-documentation",
+      "commits_branche": 1,
+      "premier_commit": "2ca3277",
+      "premier_commit_date": 1765058472,
+      "fusion": 1765058603,
+      "delai_h": 0.04
+    },
+    {
+      "merge": "22e1d25",
+      "sujet": "Merge pull request #11 from inesCherif/feat/dashboard",
+      "commits_branche": 1,
+      "premier_commit": "8786837",
+      "premier_commit_date": 1765057987,
+      "fusion": 1765058029,
+      "delai_h": 0.01
+    },
+    {
+      "merge": "c9ce100",
+      "sujet": "Merge pull request #10 from inesCherif/feat/dashboard",
+      "commits_branche": 1,
+      "premier_commit": "1ddeca6",
+      "premier_commit_date": 1765057799,
+      "fusion": 1765057837,
+      "delai_h": 0.01
+    },
+    {
+      "merge": "6d8117a",
+      "sujet": "Merge pull request #9 from inesCherif/feat/dashboard",
+      "commits_branche": 1,
+      "premier_commit": "55576c3",
+      "premier_commit_date": 1765057597,
+      "fusion": 1765057649,
+      "delai_h": 0.01
+    },
+    {
+      "merge": "2993725",
+      "sujet": "Merge pull request #8 from inesCherif/feat/meetings-crud",
+      "commits_branche": 5,
+      "premier_commit": "020895b",
+      "premier_commit_date": 1765031917,
+      "fusion": 1765057380,
+      "delai_h": 7.07
+    },
+    {
+      "merge": "eb0e936",
+      "sujet": "Merge branch 'feat/userstories-module'",
+      "commits_branche": 2,
+      "premier_commit": "75e1b60",
+      "premier_commit_date": 1765044178,
+      "fusion": 1765044330,
+      "delai_h": 0.04
+    },
+    {
+      "merge": "6493596",
+      "sujet": "Merge pull request #7 from inesCherif/feat/dashboard",
+      "commits_branche": 1,
+      "premier_commit": "6ef0712",
+      "premier_commit_date": 1765036165,
+      "fusion": 1765036259,
+      "delai_h": 0.03
+    },
+    {
+      "merge": "29df5df",
+      "sujet": "Merge pull request #6 from inesCherif/feat/reports-final",
+      "commits_branche": 1,
+      "premier_commit": "de66a30",
+      "premier_commit_date": 1765035647,
+      "fusion": 1765035693,
+      "delai_h": 0.01
+    },
+    {
+      "merge": "5408534",
+      "sujet": "Merge pull request #5 from inesCherif/feat/dashboard",
+      "commits_branche": 1,
+      "premier_commit": "eeed340",
+      "premier_commit_date": 1765025796,
+      "fusion": 1765033602,
+      "delai_h": 2.17
+    },
+    {
+      "merge": "a4e43c3",
+      "sujet": "Merge pull request #4 from inesCherif/feat/reports-final",
+      "commits_branche": 6,
+      "premier_commit": "9541662",
+      "premier_commit_date": 1764696560,
+      "fusion": 1765032722,
+      "delai_h": 93.38
+    },
+    {
+      "merge": "c721a13",
+      "sujet": "Merge branch 'main' of https://github.com/inesCherif/pfe-backend-2026",
+      "commits_branche": 4,
+      "premier_commit": "5f339c5",
+      "premier_commit_date": 1764965296,
+      "fusion": 1765023923,
+      "delai_h": 16.29
+    },
+    {
+      "merge": "13ea2e6",
+      "sujet": "Merge branch 'feat/userstories-module'",
+      "commits_branche": 4,
+      "premier_commit": "5a12e9e",
+      "premier_commit_date": 1764933940,
+      "fusion": 1764934398,
+      "delai_h": 0.13
+    },
+    {
+      "merge": "9fef001",
+      "sujet": "Merge pull request #2 from inesCherif/feat/swagger-documentation",
+      "commits_branche": 9,
+      "premier_commit": "0387cb8",
+      "premier_commit_date": 1763712937,
+      "fusion": 1764922421,
+      "delai_h": 335.97
+    },
+    {
+      "merge": "1fbc4ec",
+      "sujet": "Merge pull request #1 from inesCherif/feat/swagger-documentation",
+      "commits_branche": 9,
+      "premier_commit": "fe72777",
+      "premier_commit_date": 1761519249,
+      "fusion": 1764860321,
+      "delai_h": 928.08
+    }
+  ]
+}
