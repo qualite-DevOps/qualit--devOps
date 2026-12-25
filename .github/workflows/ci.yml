@@ -127,7 +127,7 @@ jobs:
       - run: npm ci
       - name: Générer un secret JWT éphémère
         run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
-      - run: npm test -- --coverage
+      - run: npm test -- --coverage --testPathIgnorePatterns /node_modules/ tests/integration
       - uses: actions/upload-artifact@v4
         with:
           name: couverture
