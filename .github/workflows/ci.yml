@@ -13,6 +13,9 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  TZ: UTC
+
 jobs:
   quality-gate:
     needs: tests-unitaires
