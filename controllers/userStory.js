@@ -1,4 +1,6 @@
 import { UserStory } from "../models/userStory.js";
+import Sprint from "../models/Sprint.js";
+import Project from "../models/Project.js";
 import catchAsync from "../utils/catchAsync.js";
 import AppError from "../utils/appError.js";
 
@@ -8,12 +10,26 @@ export const createUserStory = catchAsync(async (req, res, next) => {
 
   const { nom, description, priorite } = req.body;
 
+  const sprint = await Sprint.findById(id_sprint);
+  if (!sprint) return next(new AppError("Sprint introuvable", 404));
+
   const newUserStory = await UserStory.create({
     nom,
     description,
     priorite,
     sprint: id_sprint,
   });
+
+  await Promise.all([
+    Sprint.updateOne(
+      { _id: sprint._id },
+      { $addToSet: { userStories: newUserStory._id } }
+    ),
+    Project.updateOne(
+      { _id: sprint.project },
+      { $addToSet: { userStories: newUserStory._id } }
+    ),
+  ]);
 
   res.status(201).json({
     status: "success",
