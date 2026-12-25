@@ -3,6 +3,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import catchAsync from "../utils/catchAsync.js";
 import AppError from "../utils/appError.js";
+import { logRequestEvent } from "../utils/securityLogger.js";
 
 export const signup = catchAsync(async (req, res, next) => {
   const { email, password } = req.body;
@@ -23,17 +24,27 @@ export const signup = catchAsync(async (req, res, next) => {
   });
 });
 
+// Un seul evenement, identique pour un email inconnu et un mauvais mot de passe (P18).
+const rejectLogin = (req, next) => {
+  logRequestEvent(req, {
+    event: "auth.login.failure",
+    level: "warn",
+    statusCode: 401,
+  });
+  return next(new AppError("Invalid credentials", 401));
+};
+
 export const signin = catchAsync(async (req, res, next) => {
   const { email, password } = req.body;
 
   const user = await User.findOne({ email: email });
   if (!user) {
-    return next(new AppError("Invalid credentials", 401));
+    return rejectLogin(req, next);
   }
 
   const isMatch = await bcrypt.compare(password, user.password);
   if (!isMatch) {
-    return next(new AppError("Invalid credentials", 401));
+    return rejectLogin(req, next);
   }
 
   const token = jwt.sign(
@@ -41,6 +52,13 @@ export const signin = catchAsync(async (req, res, next) => {
     process.env.JWT_SECRET,
     { expiresIn: "1h" }
   );
+
+  logRequestEvent(req, {
+    event: "auth.login.success",
+    level: "info",
+    statusCode: 200,
+    userId: user._id,
+  });
 
   res.status(200).json({
     status: "success",

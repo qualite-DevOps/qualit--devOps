@@ -10,10 +10,46 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  quality-gate:
+    needs: tests-unitaires
+    runs-on: ubuntu-latest
+    services:
+      sonarqube:
+        image: sonarqube:9.9.8-community
+        ports: ["9000:9000"]
+    env:
+      SONAR_HOST_URL: http://localhost:9000
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/download-artifact@v4
+        with: { name: couverture, path: coverage }
+      - name: Attendre Sonar et creer un jeton ephemere
+        run: |
+          timeout 300 bash -c 'until curl -s $SONAR_HOST_URL/api/system/status | grep -q "\"UP\""; do sleep 5; done'
+          PASS="Aa1!$(openssl rand -hex 16)"
+          echo "::add-mask::$PASS"
+          printf 'user = "admin:admin"\n' | curl -fsS --config - -X POST "$SONAR_HOST_URL/api/users/change_password" \
+            --data-urlencode login=admin --data-urlencode previousPassword=admin \
+            --data-urlencode "password=$PASS"
+          TOKEN="$(printf 'user = "admin:%s"\n' "$PASS" | curl -fsS --config - -X POST "$SONAR_HOST_URL/api/user_tokens/generate" -d name=ci | jq -r .token)"
+          echo "::add-mask::$TOKEN"
+          echo "SONAR_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+      - run: bash scripts/configure-quality-gate.sh
+      - name: Analyse et verdict (LECTURE SEULE en Improve)
+        run: |
+          docker run --rm --network host -v "$PWD:/usr/src" \
+            -e SONAR_HOST_URL -e SONAR_TOKEN sonarsource/sonar-scanner-cli:5 \
+            -Dsonar.projectKey=pfe-tracker-backend \
+            -Dsonar.exclusions=node_modules/**,coverage/**,tests/** \
+            -Dsonar.tests=tests \
+            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info \
+            -Dsonar.qualitygate.wait=true
+
   verif-commits:
     # Stage 0 : convention de commit (PR seulement)
     if: github.event_name == 'pull_request'
@@ -201,7 +237,7 @@ jobs:
 
   artefact:
     # Stage 4 : publication
-    needs: [tests-integration, analyse-statique]
+    needs: [tests-integration, analyse-statique, quality-gate]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

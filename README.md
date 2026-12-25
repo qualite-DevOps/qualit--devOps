@@ -241,3 +241,57 @@ docker compose up -d
 curl http://localhost:5000/
 curl http://localhost:5000/health
 ```
+
+---
+
+## Sécurité (P07, P08, P17, P18)
+
+Cette section décrit les contrôles de sécurité du backend.
+Les contrôles visent à empêcher l'ajout de secrets dans le dépôt.
+Des détections historiques existent ; elles sont expurgées dans les rapports.
+Voir `docs/securite/preuves-jobs-securite.md` et `docs/mesures/v0/securite/rapport-securite-v0.md` §2.2.
+
+### En-têtes HTTP et journalisation
+
+- **P17** : Helmet et une politique `Permissions-Policy` sont configurés dans `app.js`.
+  La directive `upgrade-insecure-requests` est retirée pour garder Swagger UI en HTTP local.
+- **P18** : les événements de sécurité sont journalisés par `utils/securityLogger.js`,
+  avec un identifiant de requête interne.
+
+### Dépendances
+
+```bash
+npm audit --omit=dev --audit-level=high
+```
+
+Le seuil du contrat est 0 vulnérabilité `high` ou `critical` en production (SEC-RS1).
+Le CD bloque la publication de l'image si Trivy détecte une vulnérabilité HIGH ou CRITICAL avec un correctif disponible (`--ignore-unfixed`).
+
+### Détection de secrets
+
+Le job CI `secrets` exécute Gitleaks 8.30.1 sur le répertoire et sur l'historique Git :
+
+```bash
+gitleaks dir . --redact --exit-code 1
+gitleaks git . --redact --baseline-path docs/mesures/v0/securite/gitleaks-baseline-v0.json --exit-code 1
+```
+
+Les exceptions sont dans `.gitleaksignore`. La justification écrite des faux positifs
+est dans `docs/securite/preuves-jobs-securite.md` et `docs/mesures/v0/securite/rapport-securite-v0.md` §2.2.
+
+### Analyse statique et dynamique
+
+- **Semgrep** : `semgrep scan --config p/security-audit --config p/nodejs --config p/owasp-top-ten --metrics=off --severity WARNING --json`
+- **OWASP ZAP** : scan baseline et scan API authentifié ; les rapports V0 sont dans `docs/mesures/v0/securite/`.
+- **SonarQube** : suivi des bugs, vulnérabilités et Security Hotspots, avec un Quality Gate bloquant en CI.
+
+### Documentation de sécurité
+
+- Contrat qualité et seuils : `docs/contrat-qualite.md` §4.1
+- Modèle et plan de mesures : `docs/securite/modele-qualite.md`, `docs/securite/plan-mesures.md`
+- Preuves V0 : `docs/mesures/v0/securite/`
+- Suivi CONTROL : `docs/securite/preuves-jobs-securite.md`, `docs/securite/resultats-sec-a1-c1-i1-hotspots.md`
+- Bilan sécurité V0/V1 : `docs/mesures/v1/securite/rapport-securite-v1.md`
+- Bilan DORA V1 (DF/CFR) : `docs/mesures/v1/dora/rapport-dora-v1.md`
+- Fiche UTI-4 : `docs/mesures/v1/securite/fiche-uti-4.md`
+- Contribution CONTROL : `docs/rapport/control-emna.md`

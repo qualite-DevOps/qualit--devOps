@@ -13,3 +13,4 @@ storage/reports/*
 Dockerfile*
 compose*.yaml
 infra
+.deployed-tag

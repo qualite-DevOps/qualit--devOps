@@ -14,6 +14,9 @@ ENV NODE_ENV=production
 # /app/app permet à utils/report.js (qui remonte de deux niveaux avec ..) d'écrire dans /app/storage/reports
 WORKDIR /app/app
 
+# Mise à jour des paquets OS
+RUN apk --no-cache upgrade
+
 # Récupère uniquement node_modules de production depuis l'étape "deps"
 COPY --from=deps /app/node_modules ./node_modules
 # Copie le code applicatif en attribuant la propriété à l'utilisateur non-root "node"

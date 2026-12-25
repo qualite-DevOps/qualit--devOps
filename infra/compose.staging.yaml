@@ -1,0 +1,6 @@
+# Surcharge staging : on exécute l'image publiée dans GHCR, sans la reconstruire.
+services:
+  app:
+    image: ${IMAGE:?definir IMAGE}:${IMAGE_TAG:?definir IMAGE_TAG}
+    pull_policy: missing
+    restart: unless-stopped

@@ -1,8 +1,11 @@
 import { z } from "zod";
+import { OBJECT_ID_REGEX } from "./common.js";
+
 export const objectIdSchema = z
   .string()
   .length(24, "L'ID doit contenir 24 caractères")
-  .regex(/^[0-9a-fA-F]{24}$/, "L'ID doit être un ObjectId MongoDB valide");
+  .regex(OBJECT_ID_REGEX, "L'ID doit être un ObjectId MongoDB valide");
+
 export const createUserStorySchema = z.object({
   nom: z.string({
     required_error: "Le nom est obligatoire",
