@@ -22,8 +22,8 @@ SEC-RS1 Vulnérabilités high+critical production  | 9 (2 critiques, 7 hautes) +
 SEC-RS2 Alertes Semgrep WARNING ou plus  | 0 (p/security-audit seul) ; union non mesurée | non disponible   | attente V1 ; code : job Semgrep absent des workflows | docs/mesures/v0/securite/semgrep-v0.json
 SEC-RS3 Avertissements ZAP baseline  | 6 WARN, 0 FAIL | non disponible   | attente V1 ; code : helmet + Permissions-Policy présents | docs/mesures/v0/securite/zap-baseline-v0.json
 SEC-RS4 Fichiers non conformes acceptés  | non disponible | non disponible   | attend v1-final | docs/mesures/v1/securite/rapport-securite-v1.md
-DORA-DF Fréquence de déploiement  | non mesurable (aucun déploiement tracé) | non disponible   | attente registre E3 ; outil CD présent (.github/workflows/cd.yml) | docs/mesures/v1/dora/rapport-dora-v1.md ; docs/mesures/v0/dora/deployment-frequency-v0.json
-DORA-CFR Taux de déploiements problématiques  | non mesurable (aucun déploiement tracé) | non disponible   | attente registre E3 ; outil CD présent (.github/workflows/cd.yml) | docs/mesures/v1/dora/rapport-dora-v1.md ; docs/mesures/v0/dora/change-failure-rate-v0.json
+DORA-DF Fréquence de déploiement  | non mesurable (aucun déploiement tracé) | non disponible   | PDF p.3 : E3 registre des déploiements, E5 calcul DF/CFR ; aucun registre versionné ; outil CD présent (.github/workflows/cd.yml) | docs/mesures/v1/dora/rapport-dora-v1.md ; docs/mesures/v0/dora/deployment-frequency-v0.json
+DORA-CFR Taux de déploiements problématiques  | non mesurable (aucun déploiement tracé) | non disponible   | PDF p.3 : E3 registre des déploiements, E5 calcul DF/CFR ; aucun registre versionné ; outil CD présent (.github/workflows/cd.yml) | docs/mesures/v1/dora/rapport-dora-v1.md ; docs/mesures/v0/dora/change-failure-rate-v0.json
 UTI-4 Accès non autorisés et pertes de données  | non disponible | non disponible   | attend collecte réelle | docs/mesures/v1/securite/fiche-uti-4.md
 
 ## Lignes d'Oumayma — Fiabilité, Lead Time et utilisabilité

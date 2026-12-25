@@ -9,7 +9,7 @@
 ## 1. Périmètre
 
 Ce document couvre les actions de sécurité dont Emna est responsable dans le plan
-d'action. Il décrit l'état vérifiable dans le dépôt sur `develop` (candidat `d913acd`)
+d'action. Il décrit l'état vérifiable dans le dépôt sur `origin/develop` (`5d32a89`, merge PR #54 du 25/12/2026 ; dernier commit local `02cec1c` non fusionné)
 et les preuves V1 encore manquantes. Aucune mesure n'est inventée.
 
 ## 2. Actions et statut
@@ -45,6 +45,9 @@ route reste à mesurer.
 | SEC-RS3 — en-têtes HTTP | 6 WARN, 0 FAIL | `helmet` + `Permissions-Policy` présents ; ZAP non refait | 0 ou exception justifiée |
 
 Le détail par métrique figure dans `docs/mesures/v1/securite/rapport-securite-v1.md` §4.
+Le tableau de suivi et les modalités de suivi après V1 figurent dans
+`docs/rapport/control-emna.md` §3 et §4 ; la section prête pour le rapport
+collectif est dans `docs/rapport/control-securite-emna.md`.
 
 ## 4. Limites
 
