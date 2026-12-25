@@ -32,3 +32,10 @@
 - **Ce qui a été adapté au contexte réel** : vérification de `/health` sur une vraie base avec arrêt puis redémarrage du conteneur MongoDB, test du script en succès, en 503, en URL injoignable et sans URL, ligne d'appel fournie pour `deploy.sh` sans modifier le CD.
 - **Ce qui a été rejeté** : créer `deploy.sh`, modifier le workflow CD, archiver un jeton ou un secret, pousser sans accord.
 - **Vérification** : sorties brutes archivées (200 `{"status":"ok"}`, 503 `{"status":"unavailable"}`, code de sortie 0 puis 1 puis 1 puis 2), rapport `docs/mesures/control/o2/rapport-o2.md`.
+
+### Action O3 — Tests et couverture (`feature/oumayma-control-o1-o3`)
+- **Outils utilisés** : assistant IA (rédaction des tests d'intégration REL-MAT-01, REL-TF-01, SC-04, rapport de couverture et job CI c8) + Jest 30, Supertest, c8 12.0.0, Node v22.19.0, MongoDB local `mongo:7`.
+- **Ce qui a été conservé** : mesure c8 `--all` sur tout le code applicatif avant et après ajout, tests REL-MAT-01 (dont redémarrage réel du serveur) et REL-TF-01 (10 cas), test SC-04 qui expose le défaut `totalTasks = 0` sans être sauté, seuils `--lines 60 --branches 50` sans exclusion ajoutée, job CI `couverture-c8` bloquant avec publication `lcov.info` dans un commit séparé.
+- **Ce qui a été adapté au contexte réel** : encadrants provisionnés en base dans les tests (l'API refuse l'auto-attribution, SEC-A2), base MongoDB dédiée par suite, `--runInBand` pour une capture c8 stable.
+- **Ce qui a été rejeté** : baisser les seuils, exclure des fichiers pour atteindre la cible, sauter le test SC-04, corriger le code du tableau de bord sur cette branche, pousser sans accord.
+- **Vérification** : couverture avant 83,78 % lignes / 86,04 % branches, après 87,78 % lignes / 82,54 % branches ; REL-MAT-01 et REL-TF-01 réussis ; SC-04 échoue sur `totalTasks = 0` ; rapport `docs/mesures/control/o3/rapport-o3.md`.
