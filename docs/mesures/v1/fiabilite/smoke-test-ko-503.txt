@@ -1,0 +1,12 @@
+# Smoke test — cas echec (base coupee, HTTP 503)
+date: 2026-12-25T16:59:41+01:00
+commande: bash scripts/smoke-test.sh http://127.0.0.1:5002/health 3 1
+--- sortie ---
+Smoke test /health : http://127.0.0.1:5002/health
+Tentatives : 3, delai : 1s, timeout : 5s
+Date : 2026-12-25T16:59:41+01:00
+Tentative 1/3 : HTTP 503 — corps : {"status":"unavailable"}
+Tentative 2/3 : HTTP 503 — corps : {"status":"unavailable"}
+Tentative 3/3 : HTTP 503 — corps : {"status":"unavailable"}
+RESULTAT : ECHEC — /health n'a pas repondu 200 avec status ok apres 3 tentative(s).
+code_sortie: 1

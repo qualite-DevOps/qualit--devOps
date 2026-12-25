@@ -1,0 +1,8 @@
+# Smoke test — cas erreur d'usage (URL absente)
+date: 2026-12-25T16:59:44+01:00
+commande: bash scripts/smoke-test.sh
+--- sortie ---
+ERREUR : l'URL de /health est obligatoire.
+Usage : /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/scripts/smoke-test.sh <url_health> [tentatives] [delai_secondes]
+Exemple : /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/scripts/smoke-test.sh http://localhost:5000/health 5 2
+code_sortie: 2
