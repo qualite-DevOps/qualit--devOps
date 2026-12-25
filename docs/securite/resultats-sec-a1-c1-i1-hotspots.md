@@ -2,29 +2,53 @@
 
 > **Phase DMAIC :** CONTROL — tâche E2
 > **Responsable :** Emna Jouini (Sécurité / DevSecOps)
-> **Référence :** `docs/contrat-qualite.md` §4.1, `docs/mesures/v0/securite/sonar-summary-v0.json`
+> **Référence :** `docs/contrat-qualite.md` §4.1, `docs/mesures/v0/securite/rapport-securite-v0.md`
 
 ## 1. Résultats des tests d'autorisation
 
-Les valeurs V0 ne sont pas mesurées sur `v0-baseline`. Les valeurs V1 ne sont pas mesurées.
-Aucune valeur de branche n'est reportée comme mesure V1.
+Les valeurs V0 ne sont pas mesurées sur `v0-baseline`. Les valeurs de la campagne
+intermédiaire du 18/12/2026 ne sont pas des mesures V1 finales. Aucune valeur de branche
+n'est reportée comme mesure V1.
 
-| Métrique | Seuil | Méthode | Tests existants | V0 | V1 | Preuve |
+| Métrique | Seuil | Méthode | Tests existants | V0 | Résultat intermédiaire | V1 finale |
 |---|---|---|---|---|---|---|
-| SEC-A1 | 100 %, 0 réponse 2xx, 0 réponse 500 | Rejet 401 sans JWT, JWT invalide ou expiré | `tests/unit/authMiddleware.test.js`, `tests/integration/jwt-errors.test.js`, `tests/integration/auth-flow.test.js`, `tests/integration/securityLogging.test.js` | non disponible (JWT malformé → 500 observé dans `docs/mesures/v0/bilan-measure-v0.md`) | non disponible | à produire (campagne complète) |
-| SEC-C1 | 100 % | GET refusés pour un non-associé au projet / GET renvoyant des données | `tests/unit/reportsAccess.test.js`, `tests/unit/meetingController.test.js`, `tests/unit/accessControl.test.js` (partiels) | non disponible | non disponible | à produire (campagne complète) |
-| SEC-I1 | 100 % | POST/PATCH/PUT/DELETE refusés à un non-propriétaire | `tests/unit/meetingController.test.js`, `tests/unit/accessControl.test.js`, `tests/integration/project-flow.test.js` (partiels) | non disponible | non disponible | à produire (campagne complète) |
+| SEC-A1 | 100 %, 0 réponse 2xx, 0 réponse 500 | Rejet 401 sans JWT, JWT invalide ou expiré | `tests/unit/authMiddleware.test.js`, `tests/integration/jwt-errors.test.js`, `tests/integration/auth-flow.test.js`, `tests/integration/securityLogging.test.js` | non disponible ; observation V0 : JWT malformé → 500 (`bilan-measure-v0.md` §4 ; `bilan-auth-fiabilite-v0.txt`) | non calculé ; suites exécutées le 18/12/2026 sur `develop` (`ad8489b`), 267/267 tests réussis, sans résultat par métrique | non disponible — attend `v1-final` |
+| SEC-C1 | 100 % | GET refusés pour un non-associé au projet / GET renvoyant des données | `tests/unit/reportsAccess.test.js`, `tests/unit/meetingController.test.js`, `tests/unit/accessControl.test.js` (partiels) | non disponible | non calculé ; aucune valeur par route archivée | non disponible — attend `v1-final` |
+| SEC-I1 | 100 % | POST/PATCH/PUT/DELETE refusés à un non-propriétaire | `tests/unit/meetingController.test.js`, `tests/unit/accessControl.test.js`, `tests/integration/project-flow.test.js` (partiels) | non disponible | non calculé ; aucune valeur par route archivée | non disponible — attend `v1-final` |
 
-Les tests existants ne couvrent pas tous les cas du contrat. Le taux ne sera calculé
-qu'après une campagne complète avec la sortie brute des tests.
+### 1.1 Détail V0
+
+- `docs/mesures/v0/bilan-measure-v0.md` §4 signale qu'un JWT malformé provoque HTTP 500.
+- `docs/mesures/v0/bilan-auth-fiabilite-v0.txt` (05/12/2026 15:05:43, commit `df92883`)
+  relève 14 PASS, 0 FAIL, 2 INFO ; le cas « JWT malformé » est INFO avec HTTP 500.
+- `docs/mesures/v0/bilan-v0-initial.txt` (05/12/2026 15:02:00, commit `df92883`)
+  relève 16 PASS, 0 FAIL, 5 INFO, dont 4 routes protégées sans token en 401.
+- `docs/mesures/v0/securite/rapport-securite-v0.md` §6 identifie 7 constats statiques
+  (SEC-01 à SEC-07) sur le contrôle d'accès. Ce sont des constats de revue, pas des taux mesurés.
+
+### 1.2 Détail intermédiaire — campagne du 18/12/2026
+
+Source : `docs/mesures/branche-travail/tests/bilan-couverture.md`.
+Commit : `ad8489b` sur `develop`. Ce n'est pas le commit de `v1-final`.
+
+- 27 suites, 267 tests réussis, 0 échec.
+- Couverture (Jest v8) : lignes 72,01 %, branches 85,25 %, fonctions 76,92 %.
+- L'artefact `couverture` appartient au run `50329706856` (date de campagne : 18/12/2026).
+- Les fichiers de tests de sécurité existent : `authMiddleware.test.js`, `jwt-errors.test.js`,
+  `auth-flow.test.js`, `securityHeaders.test.js`, `securityLogging.test.js`,
+  `securityLogger.test.js`, `accessControl.test.js`, `meetingController.test.js`,
+  `reportsAccess.test.js`, `signupRole.test.js`, `multer.test.js`, `multerLimits.test.js`,
+  `errorHandler.test.js`.
+- Limite : aucune sortie ne donne le taux SEC-A1, SEC-C1 ou SEC-I1 par route.
+  La réussite globale des 267 tests ne vaut pas validation complète de ces trois métriques.
 
 ## 2. Revue des Security Hotspots SonarQube
 
-Constat V0 : 3 hotspots, 0 % examinés, note de revue E
+Constat V0 (05/12/2026) : 3 hotspots, 0 % examinés, note de revue E
 (`docs/mesures/v0/securite/sonar-summary-v0.json`).
 
 L'export détaillé des hotspots (`docs/mesures/v0/sonar-hotspots.json`) a été supprimé du dépôt.
-La revue nécessite un nouvel export SonarQube.
+Aucun résultat intermédiaire ni V1 n'est archivé. La revue nécessite un nouvel export SonarQube.
 
 | # | Règle | Fichier | Ligne | Décision | Justification | Date | Auteur |
 |---|---|---|---|---|---|---|---|

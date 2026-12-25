@@ -291,3 +291,7 @@ est dans `docs/securite/preuves-jobs-securite.md` et `docs/mesures/v0/securite/r
 - Modèle et plan de mesures : `docs/securite/modele-qualite.md`, `docs/securite/plan-mesures.md`
 - Preuves V0 : `docs/mesures/v0/securite/`
 - Suivi CONTROL : `docs/securite/preuves-jobs-securite.md`, `docs/securite/resultats-sec-a1-c1-i1-hotspots.md`
+- Bilan sécurité V0/V1 : `docs/mesures/v1/securite/rapport-securite-v1.md`
+- Bilan DORA V1 (DF/CFR) : `docs/mesures/v1/dora/rapport-dora-v1.md`
+- Fiche UTI-4 : `docs/mesures/v1/securite/fiche-uti-4.md`
+- Contribution CONTROL : `docs/rapport/control-emna.md`

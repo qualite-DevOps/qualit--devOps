@@ -9,9 +9,9 @@
 
 | # | Scénario | Date | Environnement | Résultat attendu | Accès non autorisé constaté | Perte de données constatée | Preuve |
 |---|---|---|---|---|---|---|---|
-| 1 | à compléter | | | 0 | | | |
-| 2 | à compléter | | | 0 | | | |
-| 3 | à compléter | | | 0 | | | |
+| 1 | à compléter | | | 0 | non disponible | non disponible | |
+| 2 | à compléter | | | 0 | non disponible | non disponible | |
+| 3 | à compléter | | | 0 | non disponible | non disponible | |
 
 ## 2. Synthèse
 
@@ -19,5 +19,15 @@
 |---|---|---|---|
 | Accès non autorisés | 0 | non disponible | attend collecte réelle |
 | Pertes de données | 0 | non disponible | attend collecte réelle |
+
+## 3. Résultats déjà disponibles et limites
+
+- Aucune mesure UTI-4 V1 n'est archivée.
+- Le questionnaire V0 (`docs/mesures/v0/bilan-measure-v0.md` §2) comporte 5 réponses sur 6
+  citant la « perte de données » comme difficulté perçue. Ce résultat est déclaratif et exploratoire :
+  il ne prouve ni perte de données réelle, ni accès non autorisé.
+- Les constats statiques SEC-01 à SEC-07 (`docs/mesures/v0/securite/rapport-securite-v0.md` §6)
+  signalent des risques de contrôle d'accès. Ce sont des risques, pas des incidents observés.
+- Aucun scénario réel, aucune date de campagne et aucune preuve d'incident ne sont inventés.
 
 Aucune valeur n'est écrite avant les scénarios réels.
