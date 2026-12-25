@@ -5,8 +5,10 @@
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import net from "node:net";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import request from "supertest";
 
 export const APP_DIR = process.env.APP_DIR || process.cwd();
@@ -16,7 +18,8 @@ export const OUT_DIR =
   process.env.MEASURE_OUT_DIR ||
   path.resolve(APP_DIR, "docs/mesures/v0/fiabilite");
 export const RUN_ID = `${Date.now()}-${randomBytes(3).toString("hex")}`;
-export const TAG = "v0-baseline";
+export const LABEL = process.env.MEASURE_LABEL || "v0";
+export const TAG = process.env.MEASURE_TAG || "v0-baseline";
 export const COMMIT =
   process.env.MEASURE_COMMIT || "df92883b4dcda14fa0e98e04ef31ef2eedebcd87";
 
@@ -28,7 +31,7 @@ let serverLogs = [];
 export const api = () => request(BASE_URL);
 
 export function uniqueEmail(role) {
-  return `mesure-v0-${role}-${RUN_ID}@example.com`;
+  return `mesure-${LABEL}-${role}-${RUN_ID}@example.com`;
 }
 
 export function account(role) {
@@ -36,10 +39,37 @@ export function account(role) {
   // le meme role sans provoquer un doublon (HTTP 409) dans la base de mesure.
   const localId = randomBytes(4).toString("hex");
   return {
-    email: `mesure-v0-${role}-${RUN_ID}-${localId}@example.com`,
+    email: `mesure-${LABEL}-${role}-${RUN_ID}-${localId}@example.com`,
     password: PASSWORD,
     role,
   };
+}
+
+let provisionCtx = null;
+
+// Creation directe en base (V1 : l'API refuse l'auto-attribution des roles,
+// correctif SEC-A2). Utilise uniquement quand MEASURE_PROVISION_SUPERVISORS=db.
+export async function provisionUser({ email, password, role }) {
+  if (!provisionCtx) {
+    const requireFromApp = createRequire(path.join(APP_DIR, "package.json"));
+    const mongoose = requireFromApp("mongoose");
+    const bcrypt = requireFromApp("bcrypt");
+    const { default: User } = await import(
+      pathToFileURL(path.join(APP_DIR, "models", "User.js")).href
+    );
+    if (mongoose.connection.readyState !== 1) {
+      await mongoose.connect(process.env.DATABASE_URL);
+    }
+    provisionCtx = { mongoose, bcrypt, User };
+  }
+  const hashed = await provisionCtx.bcrypt.hash(password, 10);
+  return provisionCtx.User.create({ email, password: hashed, role });
+}
+
+export async function closeProvisioning() {
+  if (!provisionCtx) return;
+  await provisionCtx.mongoose.disconnect();
+  provisionCtx = null;
 }
 
 export function messageOf(response) {

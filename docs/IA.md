@@ -45,3 +45,38 @@
 - **Ce qui a été conservé** : description des éléments réellement présents (route `/health`, smoke test, déploiement staging, retour arrière de `deploy.sh`, collecte des journaux, CI bloquante) et exemple réel SC-04 avec ses commits `715653a`, `f99a280` et la PR #57 (`c54de6c`).
 - **Ce qui a été rejeté** : inventer des chiffres, décrire un outil ou une procédure absents du dépôt, modifier les preuves V0, le test SC-04 ou les workflows, faire un `git add`, un commit ou un push.
 - **Vérification** : relecture des fichiers sources cités ; les éléments absents sont marqués « à faire » dans `docs/rapport/control-oumayma.md` et dans `README.md`.
+
+### Action O4 — Re-mesure V1 avec redémarrage et relecture (`docs/oumayma-control-preparation`)
+- **Outils utilisés** : assistant IA (rédaction du script `o4-remesure-v1.sh`, adaptation des scénarios V1 et marquage provisoire) + WSL2 Ubuntu 24.04, Node v22.19.0, MongoDB local `mongo:7` (port 27018), scripts V0 `demarrages.sh`, `api-scenarios.mjs`, `scenarios-v0.test.js`.
+- **Ce qui a été conservé** : mêmes scripts et mêmes scénarios qu'en V0 (REL-MAT-02 sur 10 démarrages, REL-MAT-01, REL-TF-01, SC-01 à SC-07) appliqués au code V1 sans patch, plus `SC-RELANCE` (redémarrage puis relecture des données), sorties marquées `PROVISOIRE` dans `docs/mesures/control/o4/provisoire/`.
+- **Ce qui a été adapté au contexte réel** : provisionnement direct des encadrants en base pour V1 (l'API refuse l'auto-attribution des rôles, SEC-A2), scripts paramétrés par `MEASURE_LABEL`, `MEASURE_RESTART` et `MEASURE_PROVISION_SUPERVISORS=db` sans changer le comportement V0 par défaut.
+- **Ce qui a été rejeté** : écrire des sorties dans `docs/mesures/v1/`, présenter les sorties de test comme une mesure V1 officielle, inventer des chiffres, faire un `git add`, un commit ou un push.
+- **Vérification** : exécution complète de `o4-remesure-v1.sh` sous WSL (code de sortie 0) ; sorties provisoires dans `docs/mesures/control/o4/provisoire/`.
+
+### Action O5 — Lead Time commit vers fusion et commit vers staging (`docs/oumayma-control-preparation`)
+- **Outils utilisés** : assistant IA (rédaction du script `o5-lead-time.py`) + Git local, GitHub CLI `gh`, GitHub Actions (`cd.yml`).
+- **Ce qui a été conservé** : méthode V0 pour commit → fusion (premier commit de la branche fusionnée vers la fusion, `--merges --first-parent`) et calcul commit → staging sur les runs `cd.yml` réussis uniquement, avec période et branche en paramètres obligatoires et sorties marquées `PROVISOIRE` dans `docs/mesures/control/o5/provisoire/`.
+- **Ce qui a été adapté au contexte réel** : lecture des runs réussis via `gh run list`, date de fin du job staging via `gh api`, repli sur `updatedAt` du run si le job n'est pas lisible, date du commit via Git local puis API GitHub ; refus d'une sortie sous `docs/mesures/v1/`.
+- **Ce qui a été rejeté** : inventer des valeurs (absence → `null` / « non calculable »), inclure les runs en échec, écrire dans `docs/mesures/v1/`, faire un `git add`, un commit ou un push.
+- **Vérification** : exécution sur la branche `develop` du 24 au 25/12/2026 (code de sortie 0) ; sorties provisoires dans `docs/mesures/control/o5/provisoire/`.
+
+### Action O6 — Protocole de qualité en utilisation (UTI-1 et UTI-2) (`docs/oumayma-control-preparation`)
+- **Outils utilisés** : assistant IA (relecture du contrat qualité et du protocole existant, rédaction du protocole O6) + lecture de `docs/contrat-qualite.md`, `docs/qualite-utilisation/protocole.md`, `docs/fiabilite/plan-tests.md`, `swagger.js`, `app.js`, `routes/*.js` et `tests/api/fiabilite.postman_collection.json`.
+- **Ce qui a été conservé** : formule du taux de réussite sans assistance directe (UTI-1), durée des tâches (UTI-2), seuil SUS et scénarios existants ; aucun chiffre mesuré.
+- **Ce qui a été adapté au contexte réel** : fichier `docs/mesures/control/o6/protocole-o6.md` absent, créé à partir de `docs/qualite-utilisation/protocole.md` ; UTI-1 complété par le seuil ≥ 90 % ; UTI-2 aligné sur le contrat (moyenne sur les tâches réussies, ajout du nombre de requêtes par scénario, seuil ≤ V0, V0 « à mesurer ») ; constat d'absence d'interface utilisateur et procédure via Swagger UI (`/api-docs`, jeton JWT) ou Postman.
+- **Ce qui a été rejeté** : inventer une méthode de comptage des requêtes, inventer une valeur V0 ou V1, présenter une sortie provisoire comme résultat V1, modifier le code de l'application ou les parties de Mahran et d'Emna, faire un `git add`, un commit ou un push.
+- **Vérification** : relecture des sources citées ; `docs/mesures/control/o6/protocole-o6.md` créé ; le protocole source, l'interface et les valeurs V0 sont signalés comme manquants ou à mesurer. Complément : règle de comptage des requêtes ajoutée (toutes les requêtes, y compris en erreur, connexion comptée, même règle pour tous) ; seuils SUS ≥ 68, clarté ≥ 4/5 et ≥ 5 participants vérifiés dans le protocole O6 ; note de renvoi ajoutée en tête de `docs/qualite-utilisation/protocole.md` ; UTI-2 V0 laissé « à mesurer » (décision d'équipe).
+
+### Action Control — Tableau de bord, lignes d'Oumayma (`docs/oumayma-control-preparation`)
+- **Outils utilisés** : assistant IA (ajout des lignes fiabilité, Lead Time et utilisabilité dans `docs/tableau-de-bord.md`) + lecture de `docs/contrat-qualite.md`, `docs/fiabilite/plan-tests.md` et des preuves V0 `docs/mesures/v0/fiabilite/`.
+- **Ce qui a été conservé** : lignes existantes sur la sécurité, DORA-DF, DORA-CFR et UTI-4 non modifiées ; valeurs V0 reprises des fichiers de preuve cités.
+- **Ce qui a été adapté au contexte réel** : section « Lignes d'Oumayma » ajoutée avec REL-MAT-01, REL-MAT-02, REL-SQ-01, REL-AV-01, REL-TF-01, REL-RC-01, PERF-1, DORA-LT (commit → fusion et commit → staging), UTI-1 à UTI-5 ; colonne V1 marquée « à mesurer » ; UTI-2 V0 « à mesurer ».
+- **Ce qui a été rejeté** : inventer une valeur V0 ou V1, présenter les sorties O5 provisoires comme un résultat V1, modifier les lignes de Mahran ou d'Emna, écrire dans `docs/mesures/v1/`, faire un `git add`, un commit ou un push.
+- **Vérification** : `git status --short` montre seulement `docs/IA.md`, `docs/tableau-de-bord.md` et `docs/qualite-utilisation/protocole.md` modifiés, plus `docs/mesures/control/o6/` non suivi. Complément : ligne UTI-4 retirée de la section d'Oumayma (périmètre d'Emna conservé) ; DORA-LT commit → fusion complété avec la moyenne et le maximum ; DORA-LT commit → staging V0 marqué « non mesurable » (aucun staging en V0) ; mesures PERF-1 vérifiées sur `v0-baseline` (commit `df92883` dans le fichier d'environnement k6).
+
+### Action O8 — Plan des parties 9.3, 9.5, 9.8 et 9.9 (`docs/oumayma-control-preparation`)
+- **Outils utilisés** : assistant IA (rédaction du plan de rédaction) + lecture de `docs/contrat-qualite.md`, `docs/rapport/control-oumayma.md`, `docs/tableau-de-bord.md`, `docs/mesures/v0/fiabilite/`, `docs/mesures/control/o4/provisoire/` et `docs/mesures/control/o5/provisoire/`.
+- **Ce qui a été conservé** : chemins de preuve réels du dépôt ; distinction V0, sorties provisoires et V1 « à mesurer ».
+- **Ce qui a été adapté au contexte réel** : les intitulés des parties 9.3, 9.5, 9.8 et 9.9 sont absents du dépôt ; le plan utilise des libellés de travail signalés « à confirmer » et cite les preuves existantes.
+- **Ce qui a été rejeté** : inventer des intitulés officiels ou des valeurs, présenter les sorties O4/O5 provisoires comme des résultats V1, écrire dans `docs/mesures/v1/`, faire un `git add`, un commit, un merge, un tag ou un push.
+- **Vérification** : `docs/rapport/plan-o8-oumayma.md` créé ; `git status --short` montre les fichiers modifiés et nouveaux listés dans le résumé.

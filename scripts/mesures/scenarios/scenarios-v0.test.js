@@ -19,32 +19,51 @@ import {
   account,
   api,
   APP_DIR,
+  closeProvisioning,
   COMMIT,
+  LABEL,
   messageOf,
   OUT_DIR,
+  provisionUser,
+  restartServer,
   startServer,
   stopServer,
   TAG,
 } from "./helpers/measure.js";
 
+const RESTART_ENABLED = process.env.MEASURE_RESTART === "1";
+const PROVISION_DIRECT = process.env.MEASURE_PROVISION_SUPERVISORS === "db";
+const PATCH_APPLIED = process.env.MEASURE_PATCH_APPLIQUE !== "non";
+const BACKEND_NOTE =
+  process.env.MEASURE_BACKEND_NOTE ||
+  "code V0 avec correctif d'import (`utils/report.js` : `models/Sprint.js`)";
+const BASE_NAME = process.env.MEASURE_BASE_NAME || "pfe_tracker_v0_measure";
+
 const evidence = {
-  mesure: ["SC-01", "SC-02", "SC-03", "SC-04", "SC-05", "SC-06", "SC-07"],
+  mesure: RESTART_ENABLED
+    ? ["SC-01", "SC-02", "SC-03", "SC-04", "SC-05", "SC-06", "SC-07", "SC-RELANCE"]
+    : ["SC-01", "SC-02", "SC-03", "SC-04", "SC-05", "SC-06", "SC-07"],
   indicateurs: ["REL-MAT-01", "UTI-1", "UTI-2", "UTI-4"],
   date: new Date().toISOString(),
   commande:
-    "DATABASE_URL=mongodb://<hote>:27018/pfe_tracker_v0_measure JWT_SECRET=<aleatoire> PORT=5001 node --test tests/mesure-v0/scenarios-v0.test.js",
+    `DATABASE_URL=mongodb://<hote>:27018/${BASE_NAME} JWT_SECRET=<aleatoire> PORT=5001 node --test scenarios.test.js`,
   version: {
     tag: TAG,
     commit: COMMIT,
-    correctif: "docs/mesures/v0/patch-demarrage-casse-sprint.patch",
+    correctif: PATCH_APPLIED
+      ? "docs/mesures/v0/patch-demarrage-casse-sprint.patch"
+      : "aucun (V1 sans patch)",
   },
   environnement: {
     node: process.version,
     plateforme: `${process.platform} ${process.arch}`,
     port: Number(process.env.PORT || 5001),
-    base: "pfe_tracker_v0_measure",
-    patch_applique: true,
-    correctif: "utils/report.js : ../models/sprint.js -> ../models/Sprint.js",
+    base: BASE_NAME,
+    patch_applique: PATCH_APPLIED,
+    correctif: PATCH_APPLIED
+      ? "utils/report.js : ../models/sprint.js -> ../models/Sprint.js"
+      : "aucun",
+    redemarrage_active: RESTART_ENABLED,
     application: APP_DIR,
   },
   scenarios: [],
@@ -52,18 +71,20 @@ const evidence = {
     {
       indicateur: "UTI-3 (SUS)",
       raison:
-        "Aucun staging et aucun participant en V0 : le questionnaire SUS n'a pas ete administre.",
+        "Aucun staging et aucun participant dans cette campagne : le questionnaire SUS n'a pas ete administre.",
     },
     {
       indicateur: "UTI-5 (>= 5 participants)",
       raison:
-        "Aucun participant n'a ete recrute en V0 ; la mesure exige un environnement de staging et des utilisateurs reels.",
+        "Aucun participant recrute dans cette campagne ; la mesure exige un environnement de staging et des utilisateurs reels.",
     },
   ],
   limites: [
     "Mesure locale, base MongoDB dediee, un seul serveur, aucun trafic concurrent.",
     "Donnees fictives et comptes temporaires propres a cette execution.",
-    "Les scenarios ne redemarrent pas le serveur : la persistance apres redemarrage reste mesuree par REL-MAT-01.",
+    RESTART_ENABLED
+      ? "Les scenarios SC-01 a SC-07 ne redemarrent pas le serveur ; le scenario SC-RELANCE teste le redemarrage et la relecture des donnees."
+      : "Les scenarios ne redemarrent pas le serveur : la persistance apres redemarrage reste mesuree par REL-MAT-01.",
     "Les codes 5xx et les acces non autorises sont des constats, sans seuil ; SEC-C1 reste mesure par Emna.",
     "Un scenario dont un test constate un defaut est marque ANOMALIE et ne compte pas comme succes.",
     "Une seule execution : la variance des durees n'est pas mesuree.",
@@ -80,6 +101,7 @@ before(async () => {
 });
 
 after(async () => {
+  await closeProvisioning();
   await stopServer();
   const paths = writeEvidence();
   console.log(`Preuves ecrites : ${paths.jsonPath} ; ${paths.mdPath}`);
@@ -267,9 +289,18 @@ async function createActors(ctx) {
   const actors = {};
   for (const role of ["student", "company_supervisor", "university_supervisor"]) {
     const credentials = account(role);
-    await ctx.step(`Inscription ${role}`, 201, () =>
-      api().post("/api/auth/signup").send(credentials)
-    );
+    if (role !== "student" && PROVISION_DIRECT) {
+      await provisionUser(credentials);
+      ctx.check(
+        `Provisionnement ${role} en base (V1, SEC-A2)`,
+        true,
+        "Compte encadrant cree directement en base."
+      );
+    } else {
+      await ctx.step(`Inscription ${role}`, 201, () =>
+        api().post("/api/auth/signup").send(credentials)
+      );
+    }
     const signin = await ctx.step(`Connexion ${role}`, 200, () =>
       api()
         .post("/api/auth/signin")
@@ -801,9 +832,18 @@ test("SC-05 — projets de l'encadrant", async () => {
 
       // Encadrant non associe au projet.
       const outsiderCredentials = account("company_supervisor");
-      await ctx.step("Inscription encadrant non associe", 201, () =>
-        api().post("/api/auth/signup").send(outsiderCredentials)
-      );
+      if (PROVISION_DIRECT) {
+        await provisionUser(outsiderCredentials);
+        ctx.check(
+          "Provisionnement encadrant non associe en base (V1, SEC-A2)",
+          true,
+          "Compte encadrant cree directement en base."
+        );
+      } else {
+        await ctx.step("Inscription encadrant non associe", 201, () =>
+          api().post("/api/auth/signup").send(outsiderCredentials)
+        );
+      }
       const outsiderSignin = await ctx.step("Connexion encadrant non associe", 200, () =>
         api()
           .post("/api/auth/signin")
@@ -952,9 +992,18 @@ test("SC-06 — rapports", async () => {
 
       // Encadrant non associe au projet.
       const outsiderCredentials = account("university_supervisor");
-      await ctx.step("Inscription encadrant non associe", 201, () =>
-        api().post("/api/auth/signup").send(outsiderCredentials)
-      );
+      if (PROVISION_DIRECT) {
+        await provisionUser(outsiderCredentials);
+        ctx.check(
+          "Provisionnement encadrant non associe en base (V1, SEC-A2)",
+          true,
+          "Compte encadrant cree directement en base."
+        );
+      } else {
+        await ctx.step("Inscription encadrant non associe", 201, () =>
+          api().post("/api/auth/signup").send(outsiderCredentials)
+        );
+      }
       const outsiderSignin = await ctx.step("Connexion encadrant non associe", 200, () =>
         api()
           .post("/api/auth/signin")
@@ -1105,6 +1154,128 @@ test("SC-07 — validations", async () => {
 });
 
 // ---------------------------------------------------------------------------
+// SC-RELANCE — redemarrage du serveur et relecture des donnees (V1)
+// Active uniquement avec MEASURE_RESTART=1 ; le rejeu V0 reste inchange.
+// ---------------------------------------------------------------------------
+if (RESTART_ENABLED) {
+  test("SC-RELANCE — redemarrage et relecture des donnees", async () => {
+    const scenario = await runScenario(
+      {
+        id: "SC-RELANCE",
+        titre: "Redemarrage et relecture des donnees",
+        exigences: ["REL-MAT-01", "UTI-4"],
+      },
+      async (ctx) => {
+        const actors = await createActors(ctx);
+        const project = await createProject(ctx, actors, "SC-RELANCE");
+        const sprint = await createSprint(ctx, actors, project, "SC-RELANCE");
+        const story = await createUserStory(ctx, actors, sprint, "SC-RELANCE");
+        const task = await createTask(ctx, actors, story, "SC-RELANCE");
+        await markTaskDone(ctx, actors, task);
+
+        const before = await ctx.step("GET /api/project (avant redemarrage)", 200, () =>
+          api().get("/api/project").set(auth(actors.student.token))
+        );
+        checkNoDataLoss(
+          ctx,
+          "Projet relu avant redemarrage (id + titre)",
+          project,
+          before.body?.data?.project,
+          ["_id", "title"]
+        );
+
+        const restartStartedAt = performance.now();
+        let restartError = null;
+        try {
+          await stopServer();
+          await startServer();
+        } catch (error) {
+          restartError = String(error.message).slice(0, 400);
+        }
+        const restartMs = Math.round(performance.now() - restartStartedAt);
+        ctx.check(
+          "Redemarrage du serveur",
+          restartError === null,
+          restartError === null
+            ? `Serveur arrete puis relance en ${restartMs} ms`
+            : `ECHEC : ${restartError}`
+        );
+        if (restartError !== null) return;
+
+        const projectAfter = await ctx.step("GET /api/project (apres redemarrage)", 200, () =>
+          api().get("/api/project").set(auth(actors.student.token))
+        );
+        checkNoDataLoss(
+          ctx,
+          "Projet relu apres redemarrage (id + titre)",
+          project,
+          projectAfter.body?.data?.project,
+          ["_id", "title"]
+        );
+
+        const sprintAfter = await ctx.step("GET sprint apres redemarrage", 200, () =>
+          api()
+            .get(`/api/project/${project._id}/sprint/${sprint._id}`)
+            .set(auth(actors.student.token))
+        );
+        checkNoDataLoss(
+          ctx,
+          "Sprint relu apres redemarrage (id + titre)",
+          sprint,
+          sprintAfter.body?.sprint,
+          ["_id", "title"]
+        );
+
+        const storyAfter = await ctx.step("GET user story apres redemarrage", 200, () =>
+          api()
+            .get(`/api/project/sprint/${sprint._id}/userstory/${story._id}`)
+            .set(auth(actors.student.token))
+        );
+        checkNoDataLoss(
+          ctx,
+          "User story relue apres redemarrage (id + nom)",
+          story,
+          storyAfter.body?.model,
+          ["_id", "nom"]
+        );
+
+        const taskAfter = await ctx.step("GET tache apres redemarrage", 200, () =>
+          api().get(`/tasks/${task._id}`).set(auth(actors.student.token))
+        );
+        const taskReread = taskAfter.body?.data?.task;
+        checkNoDataLoss(
+          ctx,
+          "Tache relue apres redemarrage (id + titre)",
+          task,
+          taskReread,
+          ["_id", "title"]
+        );
+        ctx.check(
+          "La tache relue apres redemarrage est Done",
+          taskReread?.status === "Done",
+          `Statut relu : ${taskReread?.status}.`
+        );
+
+        const dashboardAfter = await ctx.step("GET /api/dashboard apres redemarrage", 200, () =>
+          api().get("/api/dashboard").set(auth(actors.student.token))
+        );
+        ctx.check(
+          "Tableau de bord apres redemarrage : la tache est comptee",
+          Number(dashboardAfter.body?.data?.stats?.totalTasks) >= 1,
+          `totalTasks = ${dashboardAfter.body?.data?.stats?.totalTasks}.`
+        );
+      }
+    );
+
+    assert.equal(
+      scenario.statut,
+      "REUSSI",
+      `${scenario.id} : ${scenario.statut} — ${scenario.incidents.join(" | ")}`
+    );
+  });
+}
+
+// ---------------------------------------------------------------------------
 // Synthese et preuves
 // ---------------------------------------------------------------------------
 function buildSummary() {
@@ -1176,22 +1347,20 @@ function writeEvidence() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const synthese = buildSummary();
   const payload = { ...evidence, synthese };
-  const jsonPath = path.join(OUT_DIR, "scenarios-v0-resultats.json");
-  const mdPath = path.join(OUT_DIR, "scenarios-v0-resume.md");
+  const jsonPath = path.join(OUT_DIR, `scenarios-${LABEL}-resultats.json`);
+  const mdPath = path.join(OUT_DIR, `scenarios-${LABEL}-resume.md`);
 
   fs.writeFileSync(jsonPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
 
   const lines = [];
-  lines.push("# Scenarios fonctionnels SC-01 a SC-07 — V0");
+  lines.push(`# Scenarios fonctionnels SC-01 a SC-07 — ${TAG}`);
   lines.push("");
   lines.push(`- Date : ${evidence.date}`);
   lines.push(`- Version : ${TAG} (commit \`${COMMIT}\`)`);
   lines.push(
     `- Environnement : Node ${evidence.environnement.node}, ${evidence.environnement.plateforme}, port ${evidence.environnement.port}, base \`${evidence.environnement.base}\``
   );
-  lines.push(
-    `- Backend : code V0 avec correctif d'import (\`utils/report.js\` : \`models/Sprint.js\`)`
-  );
+  lines.push(`- Backend : ${BACKEND_NOTE}`);
   lines.push("");
   lines.push("## Tableau des scenarios");
   lines.push("");
@@ -1258,7 +1427,7 @@ function writeEvidence() {
     }
   }
   lines.push("");
-  lines.push("## Indicateurs non mesurables en V0");
+  lines.push(`## Indicateurs non mesurables — ${TAG}`);
   lines.push("");
   for (const item of evidence.non_mesurables) {
     lines.push(`- **${item.indicateur}** : ${item.raison}`);

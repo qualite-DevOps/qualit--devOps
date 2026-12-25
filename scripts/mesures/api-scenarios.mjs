@@ -21,8 +21,10 @@
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import net from "node:net";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const MODE = (process.argv[2] || "all").toLowerCase();
 const APP_DIR = process.env.APP_DIR || "";
@@ -53,8 +55,35 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const RUN_ID = `${Date.now()}-${randomBytes(3).toString("hex")}`;
 const PASSWORD = `M-${randomBytes(10).toString("hex")}`;
 
+const PROVISION_DIRECT = process.env.MEASURE_PROVISION_SUPERVISORS === "db";
+let provisionCtx = null;
 let server = null;
 let serverLogs = [];
+
+async function ensureProvisioning() {
+  if (provisionCtx) return provisionCtx;
+  const requireFromApp = createRequire(path.join(APP_DIR, "package.json"));
+  const mongoose = requireFromApp("mongoose");
+  const bcrypt = requireFromApp("bcrypt");
+  const { default: User } = await import(
+    pathToFileURL(path.join(APP_DIR, "models", "User.js")).href
+  );
+  if (mongoose.connection.readyState !== 1) await mongoose.connect(DATABASE_URL);
+  provisionCtx = { mongoose, bcrypt, User };
+  return provisionCtx;
+}
+
+async function provisionSupervisor(accountData) {
+  const { bcrypt, User } = await ensureProvisioning();
+  const password = await bcrypt.hash(accountData.password, 10);
+  return User.create({ email: accountData.email, password, role: accountData.role });
+}
+
+async function closeProvisioning() {
+  if (!provisionCtx) return;
+  await provisionCtx.mongoose.disconnect();
+  provisionCtx = null;
+}
 
 function portIsListening() {
   return new Promise((resolve) => {
@@ -283,12 +312,29 @@ async function runPersistance() {
   let errorMessage = null;
 
   try {
-    await step("Inscription encadrant universitaire", 201, () =>
-      request("POST", "/api/auth/signup", { body: university })
-    );
-    await step("Inscription encadrant entreprise", 201, () =>
-      request("POST", "/api/auth/signup", { body: company })
-    );
+    if (PROVISION_DIRECT) {
+      for (const [label, item] of [
+        ["encadrant universitaire", university],
+        ["encadrant entreprise", company],
+      ]) {
+        await provisionSupervisor(item);
+        steps.push({
+          etape: `Provisionnement ${label} (base)`,
+          attendu: null,
+          http: null,
+          statut: "PASS",
+          message: "Compte cree directement en base (V1, SEC-A2)",
+          duree_ms: null,
+        });
+      }
+    } else {
+      await step("Inscription encadrant universitaire", 201, () =>
+        request("POST", "/api/auth/signup", { body: university })
+      );
+      await step("Inscription encadrant entreprise", 201, () =>
+        request("POST", "/api/auth/signup", { body: company })
+      );
+    }
     await step("Inscription etudiant", 201, () =>
       request("POST", "/api/auth/signup", { body: student })
     );
@@ -436,11 +482,20 @@ async function runErreurs() {
   const supervisor = account("company_supervisor");
 
   const studentSignup = await request("POST", "/api/auth/signup", { body: student });
-  const supervisorSignup = await request("POST", "/api/auth/signup", { body: supervisor });
-  if (studentSignup.status !== 201 || supervisorSignup.status !== 201) {
+  if (studentSignup.status !== 201) {
     throw new Error(
-      `Compte de mesure non cree : etudiant HTTP ${studentSignup.status}, superviseur HTTP ${supervisorSignup.status}.`
+      `Compte etudiant de mesure non cree : HTTP ${studentSignup.status}.`
     );
+  }
+  if (PROVISION_DIRECT) {
+    await provisionSupervisor(supervisor);
+  } else {
+    const supervisorSignup = await request("POST", "/api/auth/signup", { body: supervisor });
+    if (supervisorSignup.status !== 201) {
+      throw new Error(
+        `Compte superviseur de mesure non cree : HTTP ${supervisorSignup.status}.`
+      );
+    }
   }
   const studentSignin = await request("POST", "/api/auth/signin", {
     body: { email: student.email, password: student.password },
@@ -642,6 +697,7 @@ try {
   console.error(`ERREUR : ${error.message}`);
   ok = false;
 } finally {
+  await closeProvisioning();
   await stopServer();
 }
 process.exit(ok ? 0 : 1);
