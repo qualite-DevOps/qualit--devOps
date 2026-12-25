@@ -295,6 +295,7 @@ est dans `docs/securite/preuves-jobs-securite.md` et `docs/mesures/v0/securite/r
 - Bilan DORA V1 (DF/CFR) : `docs/mesures/v1/dora/rapport-dora-v1.md`
 - Fiche UTI-4 : `docs/mesures/v1/securite/fiche-uti-4.md`
 - Contribution CONTROL : `docs/rapport/control-emna.md`
+- Contribution IMPROVE : `docs/rapport/improve-emna.md`
 
 ---
 
@@ -338,5 +339,4 @@ Restent à faire : le lien vers une issue, la sortie brute du test après correc
 - Contrat qualité : `docs/contrat-qualite.md`
 - Rapports O2 et O3 : `docs/mesures/control/o2/rapport-o2.md`, `docs/mesures/control/o3/rapport-o3.md`
 - Configuration staging : `docs/staging.md`
-- Registre DORA : `docs/mesures/v1/dora/rapport-dora-v1.md`
-- Contribution IMPROVE : `docs/rapport/improve-emna.md`
+- Rapport DORA : `docs/mesures/v1/dora/rapport-dora-v1.md`
