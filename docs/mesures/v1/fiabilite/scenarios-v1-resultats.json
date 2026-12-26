@@ -1,0 +1,1469 @@
+{
+  "mesure": [
+    "SC-01",
+    "SC-02",
+    "SC-03",
+    "SC-04",
+    "SC-05",
+    "SC-06",
+    "SC-07",
+    "SC-RELANCE"
+  ],
+  "indicateurs": [
+    "REL-MAT-01",
+    "UTI-1",
+    "UTI-2",
+    "UTI-4"
+  ],
+  "date": "2026-12-26T15:37:10.761Z",
+  "commande": "DATABASE_URL=mongodb://<hote>:27018/base dediee aux mesures JWT_SECRET=<aleatoire> PORT=5001 node --test scenarios.test.js",
+  "version": {
+    "tag": "v1",
+    "commit": "1c0ce8a9d4716ba4feb5d8a1f41f679e1e9bd557",
+    "correctif": "aucun (V1 sans patch)"
+  },
+  "environnement": {
+    "node": "v22.19.0",
+    "plateforme": "linux x64",
+    "port": 5001,
+    "base": "base dediee aux mesures",
+    "patch_applique": false,
+    "correctif": "aucun",
+    "redemarrage_active": true,
+    "application": "/tmp/o4-remesure-v1-WKk6RC"
+  },
+  "scenarios": [
+    {
+      "id": "SC-01",
+      "titre": "Connexion et projet",
+      "exigences": [
+        "REL-MAT-01",
+        "UTI-1",
+        "UTI-2"
+      ],
+      "statut": "REUSSI",
+      "statut_fonctionnel": "REUSSI",
+      "duree_ms": 957,
+      "requetes": 8,
+      "etapes": [
+        {
+          "nom": "Inscription student",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "User created successfully. Please sign in.",
+          "duree_ms": 144
+        },
+        {
+          "nom": "Connexion student",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 113
+        },
+        {
+          "nom": "Provisionnement company_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion company_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 89
+        },
+        {
+          "nom": "Provisionnement university_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion university_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 94
+        },
+        {
+          "nom": "Creation du projet",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 18
+        },
+        {
+          "nom": "GET /api/project (relire le projet cree)",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 23
+        },
+        {
+          "nom": "Projet cree puis relu (id + titre)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Donnee identique apres relecture.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "POST /api/project par un encadrant (doit etre refuse)",
+          "attendu": 403,
+          "http": 403,
+          "statut": "PASS",
+          "message": "Access forbidden: Students only!",
+          "duree_ms": 9
+        },
+        {
+          "nom": "GET /api/project sans jeton (doit etre refuse)",
+          "attendu": 401,
+          "http": 401,
+          "statut": "PASS",
+          "message": "You are not logged in. Please log in to get access.",
+          "duree_ms": 3
+        }
+      ],
+      "incidents": [],
+      "pertes_donnees": [],
+      "acces_non_autorises": []
+    },
+    {
+      "id": "SC-02",
+      "titre": "Sprints et user stories",
+      "exigences": [
+        "REL-MAT-01",
+        "UTI-1",
+        "UTI-2",
+        "UTI-4"
+      ],
+      "statut": "REUSSI",
+      "statut_fonctionnel": "REUSSI",
+      "duree_ms": 658,
+      "requetes": 13,
+      "etapes": [
+        {
+          "nom": "Inscription student",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "User created successfully. Please sign in.",
+          "duree_ms": 96
+        },
+        {
+          "nom": "Connexion student",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 95
+        },
+        {
+          "nom": "Provisionnement company_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion company_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 90
+        },
+        {
+          "nom": "Provisionnement university_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion university_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 91
+        },
+        {
+          "nom": "Creation du projet",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 9
+        },
+        {
+          "nom": "Creation du sprint",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 14
+        },
+        {
+          "nom": "GET sprint par identifiant",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 10
+        },
+        {
+          "nom": "Sprint cree puis relu (id + titre)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Donnee identique apres relecture.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET liste des sprints du projet",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 9
+        },
+        {
+          "nom": "Le sprint cree apparait dans la liste du projet",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Sprint present dans la liste.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Creation de la user story",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 21
+        },
+        {
+          "nom": "GET user story par identifiant",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "Success",
+          "duree_ms": 18
+        },
+        {
+          "nom": "User story creee puis relue (id + nom)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Donnee identique apres relecture.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET liste des user stories du sprint",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "Success",
+          "duree_ms": 8
+        },
+        {
+          "nom": "La user story creee apparait dans la liste du sprint",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "User story presente dans la liste.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "POST sprint par un encadrant (doit etre refuse)",
+          "attendu": 403,
+          "http": 403,
+          "statut": "PASS",
+          "message": "Access forbidden: Students only!",
+          "duree_ms": 8
+        },
+        {
+          "nom": "GET user stories du sprint sans jeton (doit etre refuse)",
+          "attendu": 401,
+          "http": 401,
+          "statut": "PASS",
+          "message": "You are not logged in. Please log in to get access.",
+          "duree_ms": 2
+        }
+      ],
+      "incidents": [],
+      "pertes_donnees": [],
+      "acces_non_autorises": []
+    },
+    {
+      "id": "SC-03",
+      "titre": "Taches et historique",
+      "exigences": [
+        "REL-MAT-01",
+        "UTI-1",
+        "UTI-2",
+        "UTI-4"
+      ],
+      "statut": "REUSSI",
+      "statut_fonctionnel": "REUSSI",
+      "duree_ms": 724,
+      "requetes": 16,
+      "etapes": [
+        {
+          "nom": "Inscription student",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "User created successfully. Please sign in.",
+          "duree_ms": 90
+        },
+        {
+          "nom": "Connexion student",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 95
+        },
+        {
+          "nom": "Provisionnement company_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion company_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 90
+        },
+        {
+          "nom": "Provisionnement university_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion university_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 91
+        },
+        {
+          "nom": "Creation du projet",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 10
+        },
+        {
+          "nom": "Creation du sprint",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 16
+        },
+        {
+          "nom": "Creation de la user story",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 24
+        },
+        {
+          "nom": "Creation de la tache",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 19
+        },
+        {
+          "nom": "GET tache par identifiant",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 15
+        },
+        {
+          "nom": "Tache creee puis relue (id + titre)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Donnee identique apres relecture.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET historique initial de la tache",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 16
+        },
+        {
+          "nom": "Historique initial a une entree",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Historique initial : 1 entree(s).",
+          "duree_ms": 0
+        },
+        {
+          "nom": "PATCH statut de la tache",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 17
+        },
+        {
+          "nom": "La reponse du changement de statut renvoie InProgress",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Statut renvoye : InProgress.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET tache apres changement de statut",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 14
+        },
+        {
+          "nom": "Le statut relu est InProgress",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Statut relu : InProgress.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET historique apres changement de statut",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 10
+        },
+        {
+          "nom": "Historique apres changement : deux entrees",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Historique apres changement : 2 entree(s).",
+          "duree_ms": 0
+        },
+        {
+          "nom": "La derniere entree d'historique porte le statut InProgress",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Dernier statut d'historique : InProgress.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET taches filtrees par user story",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 16
+        },
+        {
+          "nom": "La tache creee apparait dans la liste filtree",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Tache presente dans la liste.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "PATCH statut par un encadrant (doit etre refuse)",
+          "attendu": 403,
+          "http": 403,
+          "statut": "PASS",
+          "message": "Access forbidden: Students only!",
+          "duree_ms": 6
+        },
+        {
+          "nom": "GET tache sans jeton (doit etre refuse)",
+          "attendu": 401,
+          "http": 401,
+          "statut": "PASS",
+          "message": "You are not logged in. Please log in to get access.",
+          "duree_ms": 2
+        }
+      ],
+      "incidents": [],
+      "pertes_donnees": [],
+      "acces_non_autorises": []
+    },
+    {
+      "id": "SC-04",
+      "titre": "Tableau de bord",
+      "exigences": [
+        "UTI-1",
+        "UTI-2",
+        "UTI-4"
+      ],
+      "statut": "REUSSI",
+      "statut_fonctionnel": "REUSSI",
+      "duree_ms": 658,
+      "requetes": 13,
+      "etapes": [
+        {
+          "nom": "Inscription student",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "User created successfully. Please sign in.",
+          "duree_ms": 91
+        },
+        {
+          "nom": "Connexion student",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 90
+        },
+        {
+          "nom": "Provisionnement company_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion company_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 93
+        },
+        {
+          "nom": "Provisionnement university_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion university_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 86
+        },
+        {
+          "nom": "Creation du projet",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 9
+        },
+        {
+          "nom": "Creation du sprint",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 13
+        },
+        {
+          "nom": "Creation de la user story",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 14
+        },
+        {
+          "nom": "Creation de la tache",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 9
+        },
+        {
+          "nom": "Passage de la tache a Done",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 9
+        },
+        {
+          "nom": "GET tache Done avant tableau de bord",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 11
+        },
+        {
+          "nom": "La tache relue est Done",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Statut relu : Done.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET /api/dashboard (etudiant)",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 31
+        },
+        {
+          "nom": "Tableau de bord etudiant : role student",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Role renvoye : student.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Tableau de bord etudiant : projet cree present",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Le projet du tableau de bord correspond au projet cree.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Tableau de bord etudiant : la tache creee est comptee",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "totalTasks = 1 alors qu'une tache Done a ete creee.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET /api/dashboard (encadrant entreprise)",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 15
+        },
+        {
+          "nom": "Tableau de bord encadrant : role supervisor",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Role renvoye : supervisor.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Tableau de bord encadrant : le projet est compte",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "projectsCount = 1.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET /api/dashboard sans jeton (doit etre refuse)",
+          "attendu": 401,
+          "http": 401,
+          "statut": "PASS",
+          "message": "You are not logged in. Please log in to get access.",
+          "duree_ms": 3
+        }
+      ],
+      "incidents": [],
+      "pertes_donnees": [],
+      "acces_non_autorises": []
+    },
+    {
+      "id": "SC-05",
+      "titre": "Projets de l'encadrant",
+      "exigences": [
+        "REL-MAT-01",
+        "UTI-1",
+        "UTI-2",
+        "UTI-4"
+      ],
+      "statut": "REUSSI",
+      "statut_fonctionnel": "REUSSI",
+      "duree_ms": 821,
+      "requetes": 11,
+      "etapes": [
+        {
+          "nom": "Inscription student",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "User created successfully. Please sign in.",
+          "duree_ms": 94
+        },
+        {
+          "nom": "Connexion student",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 95
+        },
+        {
+          "nom": "Provisionnement company_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion company_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 102
+        },
+        {
+          "nom": "Provisionnement university_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion university_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 92
+        },
+        {
+          "nom": "Creation du projet",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 9
+        },
+        {
+          "nom": "GET projets de l'encadrant entreprise",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 10
+        },
+        {
+          "nom": "Le projet cree apparait dans la liste de l'encadrant",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Projet present dans la liste.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET projet par identifiant (encadrant entreprise)",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 12
+        },
+        {
+          "nom": "Projet relu par l'encadrant entreprise (id + titre)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Donnee identique apres relecture.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET projet par identifiant (encadrant universitaire)",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 10
+        },
+        {
+          "nom": "Projet relu par l'encadrant universitaire (id + titre)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Donnee identique apres relecture.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Provisionnement encadrant non associe en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion encadrant non associe",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 92
+        },
+        {
+          "nom": "GET projet par un encadrant non associe (doit etre refuse)",
+          "attendu": 403,
+          "http": 403,
+          "statut": "PASS",
+          "message": "You are not authorized to view this project.",
+          "duree_ms": 11
+        },
+        {
+          "nom": "GET projets encadrant par un etudiant (doit etre refuse)",
+          "attendu": 403,
+          "http": 403,
+          "statut": "PASS",
+          "message": "Access forbidden: Supervisors only!",
+          "duree_ms": 5
+        }
+      ],
+      "incidents": [],
+      "pertes_donnees": [],
+      "acces_non_autorises": []
+    },
+    {
+      "id": "SC-06",
+      "titre": "Rapports",
+      "exigences": [
+        "REL-MAT-01",
+        "UTI-1",
+        "UTI-2",
+        "UTI-4"
+      ],
+      "statut": "ECHOUE",
+      "statut_fonctionnel": "ECHOUE",
+      "duree_ms": 645,
+      "requetes": 9,
+      "etapes": [
+        {
+          "nom": "Inscription student",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "User created successfully. Please sign in.",
+          "duree_ms": 87
+        },
+        {
+          "nom": "Connexion student",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 88
+        },
+        {
+          "nom": "Provisionnement company_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion company_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 93
+        },
+        {
+          "nom": "Provisionnement university_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion university_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 97
+        },
+        {
+          "nom": "Creation du projet",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 13
+        },
+        {
+          "nom": "POST /reports/upload (PDF fictif)",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "Rapport uploadé avec succès",
+          "duree_ms": 37
+        },
+        {
+          "nom": "GET /reports/versions/:projectId (encadrant)",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 16
+        },
+        {
+          "nom": "Le rapport uploade apparait dans les versions du projet",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Versions retournees : 1.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET /reports/version/:id (etudiant)",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 14
+        },
+        {
+          "nom": "Rapport uploade puis relu (id + version)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Donnee identique apres relecture.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET /reports/download/:id (etudiant)",
+          "attendu": 200,
+          "http": 404,
+          "statut": "ECHEC",
+          "message": "Fichier introuvable sur le serveur",
+          "duree_ms": 13
+        }
+      ],
+      "incidents": [
+        "GET /reports/download/:id (etudiant) : HTTP 404 (attendu 200) — Fichier introuvable sur le serveur"
+      ],
+      "pertes_donnees": [],
+      "acces_non_autorises": [],
+      "erreur": "GET /reports/download/:id (etudiant) : HTTP 404 (attendu 200) — Fichier introuvable sur le serveur"
+    },
+    {
+      "id": "SC-07",
+      "titre": "Validations",
+      "exigences": [
+        "REL-MAT-01",
+        "UTI-1",
+        "UTI-2",
+        "UTI-4"
+      ],
+      "statut": "REUSSI",
+      "statut_fonctionnel": "REUSSI",
+      "duree_ms": 704,
+      "requetes": 15,
+      "etapes": [
+        {
+          "nom": "Inscription student",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "User created successfully. Please sign in.",
+          "duree_ms": 94
+        },
+        {
+          "nom": "Connexion student",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 88
+        },
+        {
+          "nom": "Provisionnement company_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion company_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 101
+        },
+        {
+          "nom": "Provisionnement university_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion university_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 88
+        },
+        {
+          "nom": "Creation du projet",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 10
+        },
+        {
+          "nom": "Creation du sprint",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 12
+        },
+        {
+          "nom": "Creation de la user story",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 14
+        },
+        {
+          "nom": "Creation de la tache",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 10
+        },
+        {
+          "nom": "Passage de la tache a Done",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 11
+        },
+        {
+          "nom": "GET tache Done avant validation",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 11
+        },
+        {
+          "nom": "La tache relue est Done",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Statut relu : Done.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "POST validation par l'encadrant entreprise",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 18
+        },
+        {
+          "nom": "GET validations de la tache (encadrant entreprise)",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 20
+        },
+        {
+          "nom": "La validation entreprise est relue",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Validations retournees : 1.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "POST validation par l'encadrant universitaire",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 17
+        },
+        {
+          "nom": "GET validations de la tache (apres deux validations)",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 17
+        },
+        {
+          "nom": "Les deux validations sont relues",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Validations retournees : 2.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "POST validation par un etudiant (doit etre refuse)",
+          "attendu": 403,
+          "http": 403,
+          "statut": "PASS",
+          "message": "Access forbidden: Supervisors only!",
+          "duree_ms": 7
+        }
+      ],
+      "incidents": [],
+      "pertes_donnees": [],
+      "acces_non_autorises": []
+    },
+    {
+      "id": "SC-RELANCE",
+      "titre": "Redemarrage et relecture des donnees",
+      "exigences": [
+        "REL-MAT-01",
+        "UTI-4"
+      ],
+      "statut": "REUSSI",
+      "statut_fonctionnel": "REUSSI",
+      "duree_ms": 1612,
+      "requetes": 15,
+      "etapes": [
+        {
+          "nom": "Inscription student",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "User created successfully. Please sign in.",
+          "duree_ms": 110
+        },
+        {
+          "nom": "Connexion student",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 100
+        },
+        {
+          "nom": "Provisionnement company_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion company_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 92
+        },
+        {
+          "nom": "Provisionnement university_supervisor en base (V1, SEC-A2)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Compte encadrant cree directement en base.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Connexion university_supervisor",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 90
+        },
+        {
+          "nom": "Creation du projet",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 10
+        },
+        {
+          "nom": "Creation du sprint",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 12
+        },
+        {
+          "nom": "Creation de la user story",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 14
+        },
+        {
+          "nom": "Creation de la tache",
+          "attendu": 201,
+          "http": 201,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 10
+        },
+        {
+          "nom": "Passage de la tache a Done",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 11
+        },
+        {
+          "nom": "GET /api/project (avant redemarrage)",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 13
+        },
+        {
+          "nom": "Projet relu avant redemarrage (id + titre)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Donnee identique apres relecture.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "Redemarrage du serveur",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Serveur arrete puis relance en 834 ms",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET /api/project (apres redemarrage)",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 44
+        },
+        {
+          "nom": "Projet relu apres redemarrage (id + titre)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Donnee identique apres relecture.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET sprint apres redemarrage",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 24
+        },
+        {
+          "nom": "Sprint relu apres redemarrage (id + titre)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Donnee identique apres relecture.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET user story apres redemarrage",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "Success",
+          "duree_ms": 16
+        },
+        {
+          "nom": "User story relue apres redemarrage (id + nom)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Donnee identique apres relecture.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET tache apres redemarrage",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 21
+        },
+        {
+          "nom": "Tache relue apres redemarrage (id + titre)",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Donnee identique apres relecture.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "La tache relue apres redemarrage est Done",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "Statut relu : Done.",
+          "duree_ms": 0
+        },
+        {
+          "nom": "GET /api/dashboard apres redemarrage",
+          "attendu": 200,
+          "http": 200,
+          "statut": "PASS",
+          "message": "",
+          "duree_ms": 26
+        },
+        {
+          "nom": "Tableau de bord apres redemarrage : la tache est comptee",
+          "attendu": null,
+          "http": null,
+          "statut": "PASS",
+          "message": "totalTasks = 1.",
+          "duree_ms": 0
+        }
+      ],
+      "incidents": [],
+      "pertes_donnees": [],
+      "acces_non_autorises": []
+    }
+  ],
+  "non_mesurables": [
+    {
+      "indicateur": "UTI-3 (SUS)",
+      "raison": "Aucun staging et aucun participant dans cette campagne : le questionnaire SUS n'a pas ete administre."
+    },
+    {
+      "indicateur": "UTI-5 (>= 5 participants)",
+      "raison": "Aucun participant recrute dans cette campagne ; la mesure exige un environnement de staging et des utilisateurs reels."
+    }
+  ],
+  "limites": [
+    "Mesure locale, base MongoDB dediee, un seul serveur, aucun trafic concurrent.",
+    "Donnees fictives et comptes temporaires propres a cette execution.",
+    "Les scenarios SC-01 a SC-07 ne redemarrent pas le serveur ; le scenario SC-RELANCE teste le redemarrage et la relecture des donnees.",
+    "Les codes 5xx et les acces non autorises sont des constats, sans seuil ; SEC-C1 reste mesure par Emna.",
+    "Un scenario dont un test constate un defaut est marque ANOMALIE et ne compte pas comme succes.",
+    "Une seule execution : la variance des durees n'est pas mesuree."
+  ],
+  "synthese": {
+    "sc_relance": {
+      "libelle": "SC-RELANCE — presenté à part (ajout V1, hors SC-01 à SC-07)",
+      "id": "SC-RELANCE",
+      "titre": "Redemarrage et relecture des donnees",
+      "statut": "REUSSI",
+      "statut_fonctionnel": "REUSSI",
+      "duree_ms": 1612,
+      "requetes": 15,
+      "etapes_reussies": 25,
+      "etapes_executees": 25,
+      "incidents": [],
+      "pertes_donnees": [],
+      "acces_non_autorises": []
+    },
+    "rel_mat_01": {
+      "libelle": "Scenarios SC-01 a SC-07 — creer puis relire",
+      "scenarios_reussis": 6,
+      "scenarios_executes": 7,
+      "etapes_reussies": 125,
+      "etapes_executees": 126,
+      "requetes": 85
+    },
+    "uti_1": {
+      "libelle": "Taux de reussite des scenarios",
+      "reussis": 6,
+      "executes": 7,
+      "taux": "85.7 %",
+      "fonctionnellement_reussis": 6,
+      "fonctionnellement_executes": 7,
+      "taux_fonctionnel": "85.7 %"
+    },
+    "uti_2": {
+      "libelle": "Duree moyenne et requetes moyennes des scenarios reussis",
+      "scenarios_reussis": 6,
+      "duree_moyenne_ms": 754,
+      "requetes_moyennes": 12.67
+    },
+    "uti_4": {
+      "libelle": "Pertes de donnees et acces non autorises observes",
+      "pertes_donnees": [],
+      "acces_non_autorises": [],
+      "note": "Constat sans seuil ; donnees fictives ; SEC-C1 reste mesure par Emna."
+    },
+    "non_mesurables": [
+      {
+        "indicateur": "UTI-3 (SUS)",
+        "raison": "Aucun staging et aucun participant dans cette campagne : le questionnaire SUS n'a pas ete administre."
+      },
+      {
+        "indicateur": "UTI-5 (>= 5 participants)",
+        "raison": "Aucun participant recrute dans cette campagne ; la mesure exige un environnement de staging et des utilisateurs reels."
+      }
+    ]
+  }
+}
