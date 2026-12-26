@@ -1279,7 +1279,8 @@ if (RESTART_ENABLED) {
 // Synthese et preuves
 // ---------------------------------------------------------------------------
 function buildSummary() {
-  const scenarios = evidence.scenarios;
+  const scenarios = evidence.scenarios.filter((item) => item.id !== "SC-RELANCE");
+  const relance = evidence.scenarios.find((item) => item.id === "SC-RELANCE") || null;
   const executes = scenarios.length;
   const reussis = scenarios.filter((item) => item.statut === "REUSSI");
   const fonctionnels = scenarios.filter(
@@ -1304,8 +1305,25 @@ function buildSummary() {
 
   const pertes = scenarios.flatMap((item) => item.pertes_donnees);
   const acces = scenarios.flatMap((item) => item.acces_non_autorises);
+  const relanceEtapes = relance ? relance.etapes : [];
 
   return {
+    sc_relance: relance
+      ? {
+          libelle: "SC-RELANCE — presenté à part (ajout V1, hors SC-01 à SC-07)",
+          id: relance.id,
+          titre: relance.titre,
+          statut: relance.statut,
+          statut_fonctionnel: relance.statut_fonctionnel,
+          duree_ms: relance.duree_ms,
+          requetes: relance.requetes,
+          etapes_reussies: relanceEtapes.filter((item) => item.statut === "PASS").length,
+          etapes_executees: relanceEtapes.length,
+          incidents: relance.incidents,
+          pertes_donnees: relance.pertes_donnees,
+          acces_non_autorises: relance.acces_non_autorises,
+        }
+      : null,
     rel_mat_01: {
       libelle: "Scenarios SC-01 a SC-07 — creer puis relire",
       scenarios_reussis: reussis.length,
@@ -1362,16 +1380,28 @@ function writeEvidence() {
   );
   lines.push(`- Backend : ${BACKEND_NOTE}`);
   lines.push("");
-  lines.push("## Tableau des scenarios");
+  const standard = evidence.scenarios.filter((item) => item.id !== "SC-RELANCE");
+  const relance = evidence.scenarios.find((item) => item.id === "SC-RELANCE") || null;
+  lines.push("## Tableau des scenarios SC-01 a SC-07");
   lines.push("");
   lines.push("| Scenario | Titre | Statut | Statut fonctionnel | Duree (ms) | Requetes | Incidents |");
   lines.push("|---|---|---|---|---:|---:|---:|");
-  for (const item of evidence.scenarios) {
+  for (const item of standard) {
     lines.push(
       `| ${item.id} | ${escapeCell(item.titre)} | ${item.statut} | ${item.statut_fonctionnel} | ${item.duree_ms} | ${item.requetes} | ${item.incidents.length} |`
     );
   }
   lines.push("");
+  if (relance) {
+    lines.push("## SC-RELANCE — presenté à part (ajout V1, hors SC-01 a SC-07)");
+    lines.push("");
+    lines.push("| Scenario | Titre | Statut | Statut fonctionnel | Duree (ms) | Requetes | Etapes | Incidents |");
+    lines.push("|---|---|---|---|---:|---:|---:|---:|");
+    lines.push(
+      `| ${relance.id} | ${escapeCell(relance.titre)} | ${relance.statut} | ${relance.statut_fonctionnel} | ${relance.duree_ms} | ${relance.requetes} | ${relance.etapes.filter((e) => e.statut === "PASS").length}/${relance.etapes.length} | ${relance.incidents.length} |`
+    );
+    lines.push("");
+  }
 
   lines.push("## Synthese des indicateurs");
   lines.push("");
@@ -1390,9 +1420,9 @@ function writeEvidence() {
   lines.push("");
   lines.push("## Anomalies et incidents");
   lines.push("");
-  const anomalies = evidence.scenarios.filter((item) => item.statut !== "REUSSI");
+  const anomalies = standard.filter((item) => item.statut !== "REUSSI");
   if (anomalies.length === 0) {
-    lines.push("Aucune anomalie sur les scenarios executes.");
+    lines.push("Aucune anomalie sur les scenarios SC-01 a SC-07.");
   } else {
     for (const item of anomalies) {
       lines.push(`### ${item.id} — ${item.titre} : ${item.statut}`);
@@ -1404,6 +1434,16 @@ function writeEvidence() {
       }
       lines.push("");
     }
+  }
+  if (relance) {
+    lines.push(`### SC-RELANCE — presenté à part : ${relance.statut}`);
+    lines.push("");
+    if (relance.incidents.length === 0) {
+      lines.push("- Aucun incident.");
+    } else {
+      for (const incident of relance.incidents) lines.push(`- ${incident}`);
+    }
+    lines.push("");
   }
 
   lines.push("## UTI-4 — pertes et acces non autorises");
