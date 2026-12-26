@@ -90,10 +90,24 @@ Pour la CI (fichier CD, propriété de Mahran) : ajouter une étape qui appelle 
 
 `server.js` ne démarre l'écoute HTTP qu'après le succès de `mongoose.connect`. Si MongoDB est indisponible au démarrage, `/health` n'est pas joignable (connexion refusée) ; le smoke test détecte quand même l'échec (HTTP 000, code de sortie 1 après toutes les tentatives).
 
-## 5. Preuves
+## 5. Runs CD vérifiés via `gh` (ajout du 2026-12-26)
+
+Les runs CD n'étaient pas archivés dans ce rapport. Recherche faite avec `gh run list --workflow cd.yml` et vérification des jobs et journaux avec `gh api` / `gh run view`.
+
+| Cas | Run | Branche et commit | Résultat | Lien réel | Extrait vérifié |
+|---|---|---|---|---|---|
+| CD réussi | `51976752433` | `main`, `9057cff` | `success` ; job staging et smoke test `success` | https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51976752433 | `Smoke test /health` : 200 et `status ok` ; signin compte inexistant : 401 |
+| CD `casser_smoke_test` | `51590180339` | `develop`, `9d5d05f` | `failure` ; job staging `failure`, étape smoke test `failure` | https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51590180339 | `HEALTH_PATH: /health-inexistant` ; `curl: (22) The requested URL returned error: 404` ; code de sortie 22 |
+
+- Le run `51976752433` est le run CD de la fusion PR #74 (`9057cff`), qui contient le correctif SC-06.
+- Le run `51590180339` est un `workflow_dispatch` du 2026-12-24. L'entrée `casser_smoke_test` force `HEALTH_PATH=/health-inexistant` : le smoke test échoue volontairement, après un déploiement staging réussi.
+- Preuve locale : `cd-runs.txt`.
+
+## 6. Preuves
 
 | Fichier | Contenu |
 |---|---|
+| `cd-runs.txt` | Détail et liens des runs CD `51976752433` et `51590180339` |
 | `health-200.txt` | `curl -i` sur `/health`, base connectée |
 | `health-503.txt` | `curl -i` sur `/health`, conteneur MongoDB arrêté |
 | `health-reprise-200.txt` | `curl -i` sur `/health` après redémarrage de MongoDB |

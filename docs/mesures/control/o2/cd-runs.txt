@@ -1,0 +1,29 @@
+# Runs CD vérifiés via GitHub CLI (gh)
+# Date de vérification : 2026-12-26
+# Dépôt : qualite-DevOps/qualit--devOps
+# Workflow : cd.yml
+
+## Run CD réussi
+run_id: 51976752433
+url: https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51976752433
+evenement: push
+branche: main
+head_sha: 9057cffa8730d1d0682d80187c77799e2b22423a
+titre: Merge pull request #74 from qualite-DevOps/fix/chemin-telechargement-rapports
+conclusion: success
+job_staging: success (deploiement staging et smoke test)
+fin_staging: 2026-12-26T16:44:01Z
+extrait_smoke_test: "Smoke test /health : http://localhost:5000/health ; RESULTAT /health : SUCCES ; RESULTAT : SUCCES — signin refuse le compte inexistant avec 401."
+
+## Run CD avec casser_smoke_test (échec volontaire du smoke test)
+run_id: 51590180339
+url: https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51590180339
+evenement: workflow_dispatch
+branche: develop
+head_sha: 9d5d05f63f6922a034f94b617f43ae33243bc372
+titre: CD
+conclusion: failure
+job_staging: failure (deploiement staging et smoke test)
+etape_smoke_test: failure
+extrait_log: "HEALTH_PATH: /health-inexistant ; curl: (22) The requested URL returned error: 404 ; Process completed with exit code 22."
+commentaire: l'échec du smoke test est volontaire (entrée workflow_dispatch casser_smoke_test = true) ; le déploiement staging a réussi avant le smoke test.

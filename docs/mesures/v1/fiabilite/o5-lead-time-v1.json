@@ -1,0 +1,131 @@
+{
+  "date_calcul": "2026-12-26T17:51:21.907828Z",
+  "branche": "main",
+  "periode": {
+    "debut": "2026-12-24",
+    "fin": "2026-12-26",
+    "bornes": "UTC, bornes incluses"
+  },
+  "depot": "qualite-DevOps/qualit--devOps",
+  "workflow_cd": "cd.yml",
+  "commit_vers_fusion": {
+    "methode": "methode V0 (lead-time.py) : plus ancien commit de la branche fusionnee -> date de fusion",
+    "source": "historique Git local",
+    "fusions_avec_delai": 4,
+    "fusions_sans_delai": 0,
+    "valeur_mediane_h": 4.53,
+    "valeur_moyenne_h": 132.25,
+    "valeur_min_h": 0.09,
+    "valeur_max_h": 519.84,
+    "part_sous_24h_pct": 75.0,
+    "details": [
+      {
+        "merge": "e117b6b",
+        "merge_sha": "e117b6be227faf5b82f2df1bd51b4717c4c703da",
+        "sujet": "Merge pull request #75 from qualite-DevOps/docs/oumayma-remesure-v1",
+        "date_fusion": "2026-12-26T16:52:08Z",
+        "commits_branche": 2,
+        "premier_commit": "5af30db",
+        "premier_commit_date": "2026-12-26T15:52:09Z",
+        "delai_h": 1.0,
+        "note": null
+      },
+      {
+        "merge": "9057cff",
+        "merge_sha": "9057cffa8730d1d0682d80187c77799e2b22423a",
+        "sujet": "Merge pull request #74 from qualite-DevOps/fix/chemin-telechargement-rapports",
+        "date_fusion": "2026-12-26T16:39:40Z",
+        "commits_branche": 1,
+        "premier_commit": "91dbbfb",
+        "premier_commit_date": "2026-12-26T16:34:22Z",
+        "delai_h": 0.09,
+        "note": null
+      },
+      {
+        "merge": "aa99c48",
+        "merge_sha": "aa99c4870057ca18046d7147d83ecb33664cbb99",
+        "sujet": "Merge pull request #72 from qualite-DevOps/develop",
+        "date_fusion": "2026-12-26T16:23:29Z",
+        "commits_branche": 9,
+        "premier_commit": "5bf45c1",
+        "premier_commit_date": "2026-12-26T08:20:30Z",
+        "delai_h": 8.05,
+        "note": null
+      },
+      {
+        "merge": "1c0ce8a",
+        "merge_sha": "1c0ce8a9d4716ba4feb5d8a1f41f679e1e9bd557",
+        "sujet": "Merge pull request #65 from qualite-DevOps/develop",
+        "date_fusion": "2026-12-26T08:18:05Z",
+        "commits_branche": 160,
+        "premier_commit": "8fdc78b",
+        "premier_commit_date": "2026-12-04T16:27:52Z",
+        "delai_h": 519.84,
+        "note": null
+      }
+    ]
+  },
+  "commit_vers_staging": {
+    "methode": "date du commit deploye -> fin du job staging (ou fin du run) pour les runs cd.yml reussis",
+    "source": "GitHub Actions (gh run list / gh api)",
+    "runs_reussis_avec_delai": 4,
+    "runs_reussis_sans_delai": 0,
+    "statut": "calcule",
+    "raison": null,
+    "valeur_mediane_h": 0.07,
+    "valeur_moyenne_h": 0.07,
+    "valeur_min_h": 0.07,
+    "valeur_max_h": 0.07,
+    "part_sous_24h_pct": 100.0,
+    "details": [
+      {
+        "run_id": 51978259689,
+        "run_url": "https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51978259689",
+        "evenement": "push",
+        "head_sha": "e117b6be227faf5b82f2df1bd51b4717c4c703da",
+        "commit_date": "2026-12-26T16:52:08Z",
+        "source_date_commit": "git local",
+        "staging_date": "2026-12-26T16:56:06Z",
+        "source_date_staging": "fin du job staging (deploiement staging et smoke test)",
+        "delai_h": 0.07,
+        "titre": "Merge pull request #75 from qualite-DevOps/docs/oumayma-remesure-v1"
+      },
+      {
+        "run_id": 51976752433,
+        "run_url": "https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51976752433",
+        "evenement": "push",
+        "head_sha": "9057cffa8730d1d0682d80187c77799e2b22423a",
+        "commit_date": "2026-12-26T16:39:40Z",
+        "source_date_commit": "git local",
+        "staging_date": "2026-12-26T16:44:01Z",
+        "source_date_staging": "fin du job staging (deploiement staging et smoke test)",
+        "delai_h": 0.07,
+        "titre": "Merge pull request #74 from qualite-DevOps/fix/chemin-telechargement-…"
+      },
+      {
+        "run_id": 51974813790,
+        "run_url": "https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51974813790",
+        "evenement": "push",
+        "head_sha": "aa99c4870057ca18046d7147d83ecb33664cbb99",
+        "commit_date": "2026-12-26T16:23:29Z",
+        "source_date_commit": "git local",
+        "staging_date": "2026-12-26T16:27:58Z",
+        "source_date_staging": "fin du job staging (deploiement staging et smoke test)",
+        "delai_h": 0.07,
+        "titre": "Merge pull request #72 from qualite-DevOps/develop"
+      },
+      {
+        "run_id": 51920755452,
+        "run_url": "https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51920755452",
+        "evenement": "push",
+        "head_sha": "1c0ce8a9d4716ba4feb5d8a1f41f679e1e9bd557",
+        "commit_date": "2026-12-26T08:18:05Z",
+        "source_date_commit": "git local",
+        "staging_date": "2026-12-26T08:22:19Z",
+        "source_date_staging": "fin du job staging (deploiement staging et smoke test)",
+        "delai_h": 0.07,
+        "titre": "Merge pull request #65 from qualite-DevOps/develop"
+      }
+    ]
+  }
+}

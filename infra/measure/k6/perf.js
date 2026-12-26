@@ -83,21 +83,25 @@ function requestJson(method, path, body, token) {
   return http.request(method, `${BASE_URL}${path}`, body ? JSON.stringify(body) : null, params);
 }
 
+function signinAccount(email, password, label) {
+  const signin = requestJson("POST", "/api/auth/signin", { email, password });
+  if (signin.status !== 200) {
+    fail(`Connexion du compte ${label} impossible : HTTP ${signin.status} ${signin.body}`);
+  }
+  const payload = signin.json();
+  if (!payload || !payload.token) {
+    fail(`Reponse de connexion ${label} sans jeton.`);
+  }
+  return { token: payload.token, userId: payload.userId };
+}
+
 function createAccount(role, suffix, password) {
   const email = `k6-${role}-${suffix}@example.com`;
   const signup = requestJson("POST", "/api/auth/signup", { email, password, role });
   if (signup.status !== 201) {
     fail(`Creation du compte ${role} impossible : HTTP ${signup.status} ${signup.body}`);
   }
-  const signin = requestJson("POST", "/api/auth/signin", { email, password });
-  if (signin.status !== 200) {
-    fail(`Connexion du compte ${role} impossible : HTTP ${signin.status} ${signin.body}`);
-  }
-  const payload = signin.json();
-  if (!payload || !payload.token) {
-    fail(`Reponse de connexion ${role} sans jeton.`);
-  }
-  return { token: payload.token, userId: payload.userId };
+  return signinAccount(email, password, role);
 }
 
 export function setup() {
@@ -116,7 +120,17 @@ export function setup() {
     .slice(2)}`;
 
   const student = createAccount("student", suffix, password);
-  const supervisor = createAccount("company_supervisor", suffix, password);
+  // V1 (SEC-A2) refuse l'auto-attribution du role encadrant par signup.
+  // Le compte encadrant peut alors etre cree directement en base par
+  // k6-campagne.sh (MEASURE_PROVISION_SUPERVISORS=db) puis connecte ici.
+  const supervisor =
+    __ENV.K6_SUPERVISOR_EMAIL && __ENV.K6_SUPERVISOR_PASSWORD
+      ? signinAccount(
+          __ENV.K6_SUPERVISOR_EMAIL,
+          __ENV.K6_SUPERVISOR_PASSWORD,
+          "company_supervisor"
+        )
+      : createAccount("company_supervisor", suffix, password);
 
   // Verification des droits : les routes etudiant et superviseur doivent
   // repondre 200 avant de compter les mesures de performance.
