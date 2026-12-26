@@ -12,9 +12,9 @@ n'est reportée comme mesure V1.
 
 | Métrique | Seuil | Méthode | Tests existants | V0 | Résultat intermédiaire | V1 finale |
 |---|---|---|---|---|---|---|
-| SEC-A1 | 100 %, 0 réponse 2xx, 0 réponse 500 | Rejet 401 sans JWT, JWT invalide ou expiré | `tests/unit/authMiddleware.test.js`, `tests/integration/jwt-errors.test.js`, `tests/integration/auth-flow.test.js`, `tests/integration/securityLogging.test.js` | non disponible ; observation V0 : JWT malformé → 500 (`bilan-measure-v0.md` §4 ; `bilan-auth-fiabilite-v0.txt`) | non calculé ; suites exécutées le 18/12/2026 sur `develop` (`ad8489b`), 267/267 tests réussis, sans résultat par métrique | non disponible — attend `v1-final` |
-| SEC-C1 | 100 % | GET refusés pour un non-associé au projet / GET renvoyant des données | `tests/unit/reportsAccess.test.js`, `tests/unit/meetingController.test.js`, `tests/unit/accessControl.test.js` (partiels) | non disponible | non calculé ; aucune valeur par route archivée | non disponible — attend `v1-final` |
-| SEC-I1 | 100 % | POST/PATCH/PUT/DELETE refusés à un non-propriétaire | `tests/unit/meetingController.test.js`, `tests/unit/accessControl.test.js`, `tests/integration/project-flow.test.js` (partiels) | non disponible | non calculé ; aucune valeur par route archivée | non disponible — attend `v1-final` |
+| SEC-A1 | 100 %, 0 réponse 2xx, 0 réponse 500 | Rejet 401 sans JWT, JWT invalide ou expiré | `tests/unit/authMiddleware.test.js`, `tests/integration/jwt-errors.test.js`, `tests/integration/auth-flow.test.js`, `tests/integration/securityLogging.test.js` | non disponible ; observation V0 : JWT malformé → 500 (`bilan-measure-v0.md` §4 ; `bilan-auth-fiabilite-v0.txt`) | non calculé ; suites exécutées le 18/12/2026 sur `develop` (`ad8489b`), 267/267 tests réussis, sans résultat par métrique | non disponible — campagne sur `v1-final` non exécutée |
+| SEC-C1 | 100 % | GET refusés pour un non-associé au projet / GET renvoyant des données | `tests/unit/reportsAccess.test.js`, `tests/unit/meetingController.test.js`, `tests/unit/accessControl.test.js` (partiels) | non disponible | non calculé ; aucune valeur par route archivée | non disponible — campagne sur `v1-final` non exécutée |
+| SEC-I1 | 100 % | POST/PATCH/PUT/DELETE refusés à un non-propriétaire | `tests/unit/meetingController.test.js`, `tests/unit/accessControl.test.js`, `tests/integration/project-flow.test.js` (partiels) | non disponible | non calculé ; aucune valeur par route archivée | non disponible — campagne sur `v1-final` non exécutée |
 
 ### 1.1 Détail V0
 
@@ -29,7 +29,7 @@ n'est reportée comme mesure V1.
 ### 1.2 Détail intermédiaire — campagne du 18/12/2026
 
 Source : `docs/mesures/branche-travail/tests/bilan-couverture.md`.
-Commit : `ad8489b` sur `develop`. Ce n'est pas le commit de `v1-final`.
+Commit : `ad8489b` sur `develop`. Ce n'est pas le commit de `v1-final` (`1c0ce8a`).
 
 - 27 suites, 267 tests réussis, 0 échec.
 - Couverture (Jest v8) : lignes 72,01 %, branches 85,25 %, fonctions 76,92 %.

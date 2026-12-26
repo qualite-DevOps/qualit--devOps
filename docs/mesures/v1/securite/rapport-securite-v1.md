@@ -10,7 +10,7 @@
 
 Ce bilan reprend les 20 métriques de sécurité du contrat (`docs/contrat-qualite.md` §4.1).
 Les valeurs V0 proviennent des rapports et fichiers archivés listés dans le tableau.
-Les valeurs V1 finales attendent le tag `v1-final` et une campagne dédiée.
+Les valeurs V1 finales attendent une campagne sur le tag `v1-final`, qui existe (tag annoté `f037ac0` sur le commit `1c0ce8a`, 26/12/2026).
 
 Règle de preuve appliquée :
 - une valeur n'est reportée que si elle est présente dans un fichier suivi par Git ;
@@ -57,9 +57,9 @@ Sources : `docs/mesures/branche-travail/tests/bilan-couverture.md`,
 
 ## 4. Comparaison avant / après vérifiée dans le dépôt (non mesurée)
 
-Ces constats sont vérifiés par lecture du code, des workflows et de l'historique Git sur
-`develop` (candidat `d913acd`). Ils ne sont pas des mesures V1 : aucune sortie brute n'est
-archivée et le tag `v1-final` n'existe pas.
+Ces constats sont vérifiés par lecture du code, des workflows et de l'historique Git
+sur le tag `v1-final` (`1c0ce8a`, 26/12/2026). Ils ne sont pas des mesures V1 : aucune
+sortie brute datée et rattachée à ce tag n'est archivée.
 
 | Élément | Avant (V0 ou estimation) | État vérifié dans le dépôt | Cible V1 | Statut |
 |---|---|---|---|---|
@@ -74,11 +74,11 @@ archivée et le tag `v1-final` n'existe pas.
 | SEC-RS3 — en-têtes HTTP (P17) | 6 WARN ZAP, 0 FAIL | `app.js` utilise `helmet` avec CSP et ajoute `Permissions-Policy` ; `tests/integration/securityHeaders.test.js` présent | 0 ou exception justifiée | code présent ; ZAP V1 non exécuté |
 | SEC-C4 — détection de secrets (P08) | 82 détections historiques ; 0 sur `df92883` | job `secrets` dans `.github/workflows/ci.yml` (Gitleaks 8.30.1), `.gitleaksignore` et baseline présents ; commit `579934c` et `4191dd4` dans l'historique | 0 ou faux positif justifié | configuration présente ; run CI à archiver |
 | SEC-RS1 — dépendances (P07) | 9 vulnérabilités `high` + `critical`, 1 modérée | commit `bddaeee` (mise à jour `mongoose`, override `glob`) présent dans l'historique | 0 | audit V1 non remesuré ni archivé |
-| SEC-RS2 — Semgrep | 0 avec `p/security-audit` seul | aucun job Semgrep dans `.github/workflows/ci.yml` | 0 ou faux positif justifié | union des trois jeux de règles non mesurée |
+| SEC-RS2 — Semgrep | 0 avec `p/security-audit` seul | job `analyse-securite-statique` dans `.github/workflows/ci.yml` sur `v1-final` (Semgrep 1.188.0, union des 3 configs, `.semgrepignore`) | 0 ou faux positif justifié | configuration présente ; run non archivé ; union non mesurée |
 | SEC-A6 — hotspots SonarQube | 3 hotspots, 0 % examinés, note E | état inchangé ; export détaillé absent du dépôt | 100 % (note A) | aucune revue possible sans nouvel export |
 
 Où récupérer les preuves V1 manquantes :
-- tag `v1-final` : à créer par l'équipe sur le commit retenu ;
+- tag `v1-final` : existe (`f037ac0` → commit `1c0ce8a`) ; lancer la campagne sur ce tag ;
 - sorties brutes (`npm audit --omit=dev --json`, Gitleaks, Semgrep, ZAP, SonarQube) : à exécuter sur un checkout propre du tag V1 et à archiver dans `docs/mesures/v1/securite/` ;
 - run CI du job `secrets` et run CD (Trivy, smoke test, artefact `logs-staging-<tag>`) : GitHub Actions, puis archivage de l'URL, du numéro, de la date et du journal ;
 - taux par route SEC-A1, SEC-C1, SEC-I1 : exécuter les tests d'autorisation sur le tag V1 et archiver un résultat par route ;
@@ -88,15 +88,15 @@ Où récupérer les preuves V1 manquantes :
 
 ## 5. Écarts et limites
 
-1. Le tag `v1-final` n'existe pas dans le dépôt ; seul `v0-baseline` existe.
+1. Le tag `v1-final` existe dans le dépôt (`f037ac0` → commit `1c0ce8a`) ; aucune campagne datée et rattachée à ce tag n'est archivée.
 2. Aucune sortie brute V1 de sécurité n'est archivée dans `docs/mesures/v1/securite/` :
    ni `npm audit`, ni Gitleaks, ni Semgrep, ni ZAP, ni SonarQube, ni résultats de tests d'autorisation.
 3. SEC-C1, SEC-C2, SEC-C3, SEC-I1, SEC-I2, SEC-I3, SEC-R2 et SEC-RS4 n'ont aucune valeur mesurée en V0.
 4. SEC-RS2 n'a été exécuté qu'avec `p/security-audit` ; la configuration contractuelle en union de trois jeux de règles n'est pas mesurée.
 5. Les hotspots SonarQube restent à 0 % examinés ; l'export détaillé a été supprimé du dépôt.
 6. Les valeurs historiques de secrets restent dans l'historique Git ; les rapports sont expurgés.
-7. Le job CI `secrets` et le scan image Trivy n'ont pas de preuve d'exécution archivée.
-8. `npm audit` et Semgrep ne sont pas configurés comme jobs CI.
+7. Les jobs CI `secrets`, `audit-dependances` et `analyse-securite-statique` et le scan image Trivy sont configurés sur `v1-final`, mais n'ont pas de preuve d'exécution archivée.
+8. L'union des trois jeux Semgrep n'est pas attestée comme exécutée sur `v1-final`.
 9. Les valeurs V0 marquées « estimation revue » ne sont pas des mesures outillées.
 10. DF et CFR restent non calculables faute de registre de déploiements (`docs/mesures/v1/dora/rapport-dora-v1.md`).
 
