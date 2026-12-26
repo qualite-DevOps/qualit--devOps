@@ -251,19 +251,22 @@ Les contrôles visent à empêcher l'ajout de secrets dans le dépôt.
 Des détections historiques existent ; elles sont expurgées dans les rapports.
 Voir `docs/securite/preuves-jobs-securite.md` et `docs/mesures/v0/securite/rapport-securite-v0.md` §2.2.
 
-**État au 25/12/2026 :** aucune V1 finale n'est mesurée ; le tag `v1-final`
-n'existe pas. Le run CI `50329706856` du 18/12/2026 (`ad8489b`, 267/267 tests)
-est un run intermédiaire : il ne contient ni job `secrets` ni scan Trivy et ce
-n'est pas une preuve V1. Le suivi des tâches CONTROL E1 à E8 est dans
+**État au 26/12/2026 :** le tag `v1-final` existe (tag annoté `f037ac0` sur le
+commit `1c0ce8a`, 26/12/2026). Les jobs CI `secrets`, `audit-dependances` et
+`analyse-securite-statique` sont configurés sur ce tag, mais aucun run daté et
+archivé ne porte sur `v1-final` ; aucune valeur V1 finale n'est mesurée. Le run
+CI `50329706856` du 18/12/2026 (`ad8489b`, 267/267 tests) est un run
+intermédiaire : il ne contient ni job `secrets` ni scan Trivy et ce n'est pas
+une preuve V1. Le suivi des tâches CONTROL E1 à E8 est dans
 `docs/rapport/control-emna.md` et `docs/rapport/control-securite-emna.md`.
 
 ### Contrôles de sécurité
 
 | Contrôle | Commande ou outil | Où il s'exécute | Preuve / état |
 |---|---|---|---|
-| Vulnérabilités des dépendances de production | `npm audit --omit=dev --audit-level=high` | Non configuré en CI | V0 : `docs/mesures/v0/securite/npm-audit-v0.json` ; V1 à produire |
+| Vulnérabilités des dépendances de production | `npm audit --omit=dev --audit-level=high` | CI, job `audit-dependances` (`.github/workflows/ci.yml`) | Configuration présente sur `v1-final` ; run CI à archiver ; V0 : `docs/mesures/v0/securite/npm-audit-v0.json` ; V1 à produire |
 | Détection de secrets | Gitleaks 8.30.1 (répertoire et historique) | CI, job `secrets` (`.github/workflows/ci.yml`) | Configuration présente ; run CI à archiver |
-| Analyse statique | Semgrep 1.188.0, union `p/security-audit` + `p/nodejs` + `p/owasp-top-ten` | Non configuré en CI | V0 partiel avec `p/security-audit` seul : `docs/mesures/v0/securite/semgrep-v0.json` |
+| Analyse statique | Semgrep 1.188.0, union `p/security-audit` + `p/nodejs` + `p/owasp-top-ten` (`--severity WARNING --severity ERROR --error --metrics=off`) | CI, job `analyse-securite-statique` (`.github/workflows/ci.yml`, exclusions `.semgrepignore`) | Configuration présente sur `v1-final` ; run CI à archiver ; V0 partiel avec `p/security-audit` seul : `docs/mesures/v0/securite/semgrep-v0.json` |
 | Analyse dynamique | OWASP ZAP baseline et API authentifié | Hors CI | V0 baseline : `docs/mesures/v0/securite/zap-baseline-v0.json` ; V1 à produire |
 | Hotspots et qualité | SonarQube 9.9.8.100196 | CI, job `quality-gate` | V0 : `docs/mesures/v0/securite/sonar-summary-v0.json` (3 hotspots, 0 % examinés) |
 | Tests d'autorisation | `npm test` (Jest 30 + Supertest) | CI, jobs `tests-unitaires` et `tests-integration` | Tests présents ; taux par route SEC-A1, SEC-C1 et SEC-I1 à produire |
