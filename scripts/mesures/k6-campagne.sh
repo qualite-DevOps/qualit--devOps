@@ -11,6 +11,10 @@
 #   OUT_DIR   evidence directory (default docs/mesures/v1/performance)
 #   LABEL     label used in file names (default v1)
 #   STAMP     timestamp suffix (default date +%Y%m%d-%H%M%S)
+#   APP_DIR   application directory (needed with MEASURE_PROVISION_SUPERVISORS=db)
+#   DATABASE_URL dedicated measurement database (needed with db provisioning)
+#   MEASURE_PROVISION_SUPERVISORS=db creates the supervisor account directly
+#     in the database (V1 SEC-A2 blocks role self-assignment through signup).
 #
 # The script creates its own temporary measurement accounts in setup().
 # Tokens and passwords are never written to evidence files.
@@ -44,9 +48,38 @@ if [ "$HTTP_CODE" != "200" ]; then
   exit 2
 fi
 
+PROVISION_DESC="comptes crees par POST /api/auth/signup (comportement V0)"
+K6_ACCOUNT_ARGS=()
+if [ "${MEASURE_PROVISION_SUPERVISORS:-}" = "db" ]; then
+  if [ -z "${APP_DIR:-}" ] || [ -z "${DATABASE_URL:-}" ]; then
+    echo "ERREUR : APP_DIR et DATABASE_URL sont obligatoires avec MEASURE_PROVISION_SUPERVISORS=db." >&2
+    exit 2
+  fi
+  SUP_EMAIL="k6-company_supervisor-$(date +%s)-$$@example.com"
+  SUP_PASSWORD="K6-$(node -e 'console.log(require("node:crypto").randomBytes(16).toString("hex"))')"
+  (
+    cd "$APP_DIR" &&
+      DATABASE_URL="$DATABASE_URL" SUP_EMAIL="$SUP_EMAIL" SUP_PASSWORD="$SUP_PASSWORD" node --input-type=module -e '
+import mongoose from "mongoose";
+import bcrypt from "bcrypt";
+import User from "./models/User.js";
+await mongoose.connect(process.env.DATABASE_URL);
+const password = await bcrypt.hash(process.env.SUP_PASSWORD, 10);
+await User.create({ email: process.env.SUP_EMAIL, password, role: "company_supervisor" });
+await mongoose.disconnect();
+'
+  ) >"$OUT_DIR/k6-$LABEL-$STAMP-provisionnement.txt" 2>&1 || {
+    echo "ERREUR : provisionnement de l'encadrant en base impossible (voir k6-$LABEL-$STAMP-provisionnement.txt)." >&2
+    exit 2
+  }
+  K6_ACCOUNT_ARGS=(-e "K6_SUPERVISOR_EMAIL=$SUP_EMAIL" -e "K6_SUPERVISOR_PASSWORD=$SUP_PASSWORD")
+  PROVISION_DESC="encadrant cree directement en base (V1, SEC-A2) ; etudiant cree par POST /api/auth/signup"
+fi
+
 {
   echo "date: $(date -Is)"
   echo "commande: k6 run -e BASE_URL=$BASE_URL -e PROFILE=$PROFILE --summary-export $(basename "$OUT_JSON") infra/measure/k6/perf.js"
+  echo "provisionnement_comptes: $PROVISION_DESC"
   echo "k6: $(k6 version 2>&1 | head -1)"
   echo "systeme: $(uname -srmo 2>&1)"
   echo "node: $(node --version 2>&1)"
@@ -57,6 +90,7 @@ fi
 k6 run \
   -e "BASE_URL=$BASE_URL" \
   -e "PROFILE=$PROFILE" \
+  "${K6_ACCOUNT_ARGS[@]}" \
   --summary-export "$OUT_JSON" \
   "$REPO_ROOT/infra/measure/k6/perf.js" >"$OUT_LOG" 2>&1
 STATUS=$?
