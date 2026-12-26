@@ -3,7 +3,8 @@
 > **Phase DMAIC :** CONTROL — tâche E1
 > **Responsable :** Emna Jouini (Sécurité / DevSecOps)
 > **Références :** `.github/workflows/ci.yml`, `.github/workflows/cd.yml`, `.gitleaksignore`,
-> `docs/mesures/v0/securite/rapport-securite-v0.md`
+> `.semgrepignore`, `docs/mesures/v0/securite/rapport-securite-v0.md`
+> **Configuration vérifiée sur :** tag `v1-final` (`f037ac0` → commit `1c0ce8a`, 26/12/2026)
 
 ## 1. Jobs de sécurité présents dans les workflows
 
@@ -11,14 +12,16 @@
 |---|---|---|---|---|
 | `secrets` | `.github/workflows/ci.yml` | Gitleaks 8.30.1 (SHA-256 vérifié) | `gitleaks dir . --redact --exit-code 1` et `gitleaks git . --redact --baseline-path docs/mesures/v0/securite/gitleaks-baseline-v0.json --exit-code 1` | **preuve CI manquante** — voir §4 |
 | scan image | `.github/workflows/cd.yml` | Trivy 0.69.3 | `trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1` | **preuve CI manquante** — voir §4 |
-| `npm audit` | — | npm audit | `npm audit --omit=dev --audit-level=high` | non présent dans la CI (vérifié dans les workflows) |
-| Semgrep | — | Semgrep 1.188.0 | `semgrep scan --config p/security-audit --config p/nodejs --config p/owasp-top-ten` | non présent dans la CI (vérifié dans les workflows) |
+| `audit-dependances` (`npm audit`) | `.github/workflows/ci.yml` | npm audit | `npm audit --omit=dev --audit-level=high` | Configuration présente sur `v1-final` ; **preuve CI manquante** — voir §4 |
+| `analyse-securite-statique` (Semgrep) | `.github/workflows/ci.yml` | Semgrep 1.188.0 | `semgrep scan --config p/security-audit --config p/nodejs --config p/owasp-top-ten --severity WARNING --severity ERROR --error --metrics=off` | Configuration présente sur `v1-final` ; **preuve CI manquante** — voir §4 |
 
 Les vérifications locales Gitleaks de P08 sont décrites dans
 `docs/mesures/v0/securite/rapport-securite-v0.md` §2.2.
 
 Le job `analyse-statique` de `.github/workflows/ci.yml` exécute Lizard, Madge et jscpd.
-Il n'exécute ni Semgrep ni `npm audit`.
+Semgrep et `npm audit` sont dans des jobs séparés (`analyse-securite-statique` et
+`audit-dependances`) sur `v1-final`. `.semgrepignore` exclut `docs/mesures/`,
+`tests/` et `docs/mesures/v0/securite/zap-baseline-v0.html` de Semgrep.
 
 ## 2. Résultats historiques (V0)
 
@@ -75,9 +78,9 @@ preuve V1 ni une preuve de sécurité.
 | URL du run `secrets` et sortie brute archivée | **manquantes** |
 | Run GitHub Actions du scan image Trivy dans le CD : numéro de run, date, résultat | **manquant** |
 | URL du run Trivy et journal de l'étape de scan archivés | **manquantes** |
-| Exécution du job `secrets` sur la branche ou le commit de référence | **non documentée** |
-| Run `npm audit` en CI | **job absent** des workflows |
-| Run Semgrep en CI | **job absent** des workflows |
+| Exécution du job `secrets` sur le commit `v1-final` | **non documentée** |
+| Run CI `audit-dependances` (`npm audit`) sur `v1-final` | **configuré, run non archivé** |
+| Run CI `analyse-securite-statique` (Semgrep) sur `v1-final` | **configuré, run non archivé** |
 
 Aucune URL de run n'est inventée. Aucune preuve CI de sécurité n'est déclarée acquise.
 
