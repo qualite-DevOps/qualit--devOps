@@ -1,0 +1,187 @@
+{
+  "app.js": [
+    "controllers/healthController.js",
+    "middlewares/errorHandler.js",
+    "routes/auth.js",
+    "routes/dashboard.js",
+    "routes/meetingRoutes.js",
+    "routes/project.js",
+    "routes/reports.routes.js",
+    "routes/sprint.js",
+    "routes/task.js",
+    "routes/userStory.js",
+    "routes/validations.js",
+    "swagger.js",
+    "utils/securityLogger.js"
+  ],
+  "commitlint.config.js": [],
+  "controllers/ValidationController.js": [
+    "models/Meeting.js",
+    "models/Task.js",
+    "models/TaskValidation.js",
+    "utils/accessControl.js",
+    "utils/appError.js",
+    "utils/catchAsync.js"
+  ],
+  "controllers/auth.js": [
+    "models/User.js",
+    "utils/appError.js",
+    "utils/catchAsync.js",
+    "utils/securityLogger.js"
+  ],
+  "controllers/dashboard.js": [
+    "models/Meeting.js",
+    "models/Project.js",
+    "models/Sprint.js",
+    "models/Task.js",
+    "models/reportHTML.model.js",
+    "models/userStory.js",
+    "utils/appError.js",
+    "utils/catchAsync.js"
+  ],
+  "controllers/healthController.js": [],
+  "controllers/meetingController.js": [
+    "models/Meeting.js",
+    "utils/accessControl.js",
+    "utils/appError.js"
+  ],
+  "controllers/project.js": [
+    "models/Project.js",
+    "utils/appError.js",
+    "utils/catchAsync.js"
+  ],
+  "controllers/reports.controller.js": [
+    "models/Project.js",
+    "models/reportHTML.model.js",
+    "models/reportVersion.model.js",
+    "utils/appError.js",
+    "utils/catchAsync.js",
+    "utils/report.js"
+  ],
+  "controllers/sprint.js": [
+    "models/Project.js",
+    "models/Sprint.js",
+    "utils/appError.js",
+    "utils/catchAsync.js"
+  ],
+  "controllers/task.js": [
+    "models/Sprint.js",
+    "models/Task.js",
+    "models/userStory.js",
+    "utils/appError.js",
+    "utils/catchAsync.js"
+  ],
+  "controllers/userStory.js": [
+    "models/Project.js",
+    "models/Sprint.js",
+    "models/userStory.js",
+    "utils/appError.js",
+    "utils/catchAsync.js"
+  ],
+  "jest.config.js": [],
+  "middlewares/auth.js": [
+    "models/User.js",
+    "utils/appError.js",
+    "utils/catchAsync.js",
+    "utils/securityLogger.js"
+  ],
+  "middlewares/errorHandler.js": [
+    "utils/appError.js",
+    "utils/securityLogger.js"
+  ],
+  "middlewares/multer.js": [],
+  "middlewares/validate.js": [],
+  "middlewares/validateReport.js": [
+    "utils/appError.js"
+  ],
+  "models/Meeting.js": [],
+  "models/Project.js": [],
+  "models/Sprint.js": [],
+  "models/Task.js": [],
+  "models/TaskValidation.js": [],
+  "models/User.js": [],
+  "models/reportHTML.model.js": [],
+  "models/reportVersion.model.js": [],
+  "models/userStory.js": [],
+  "routes/auth.js": [
+    "controllers/auth.js",
+    "middlewares/validate.js",
+    "validations/userValidation.js"
+  ],
+  "routes/dashboard.js": [
+    "controllers/dashboard.js",
+    "middlewares/auth.js"
+  ],
+  "routes/meetingRoutes.js": [
+    "controllers/meetingController.js",
+    "middlewares/auth.js"
+  ],
+  "routes/project.js": [
+    "controllers/project.js",
+    "middlewares/auth.js",
+    "middlewares/validate.js",
+    "validations/projectValidation.js"
+  ],
+  "routes/reports.routes.js": [
+    "controllers/reports.controller.js",
+    "middlewares/auth.js",
+    "middlewares/multer.js",
+    "middlewares/validateReport.js",
+    "validations/reports.validation.js"
+  ],
+  "routes/sprint.js": [
+    "controllers/sprint.js",
+    "middlewares/auth.js",
+    "middlewares/validate.js",
+    "validations/sprintValidation.js"
+  ],
+  "routes/task.js": [
+    "controllers/task.js",
+    "middlewares/auth.js",
+    "middlewares/validate.js",
+    "validations/taskValidation.js"
+  ],
+  "routes/userStory.js": [
+    "controllers/userStory.js",
+    "middlewares/validate.js",
+    "validations/userStoryValidation.js"
+  ],
+  "routes/validations.js": [
+    "controllers/ValidationController.js",
+    "middlewares/auth.js"
+  ],
+  "server.js": [
+    "app.js"
+  ],
+  "swagger.js": [],
+  "utils/accessControl.js": [
+    "models/Project.js",
+    "models/Sprint.js",
+    "models/Task.js",
+    "models/userStory.js"
+  ],
+  "utils/appError.js": [],
+  "utils/catchAsync.js": [],
+  "utils/report.js": [
+    "models/Project.js",
+    "models/Sprint.js",
+    "models/reportHTML.model.js",
+    "models/reportVersion.model.js"
+  ],
+  "utils/securityLogger.js": [],
+  "validations/common.js": [],
+  "validations/projectValidation.js": [
+    "validations/common.js"
+  ],
+  "validations/reports.validation.js": [],
+  "validations/sprintValidation.js": [
+    "validations/common.js"
+  ],
+  "validations/taskValidation.js": [
+    "validations/common.js"
+  ],
+  "validations/userStoryValidation.js": [
+    "validations/common.js"
+  ],
+  "validations/userValidation.js": []
+}
