@@ -1,0 +1,5 @@
+## classes
+utils/appError.js:2:class AppError extends Error {
+## extends
+commitlint.config.js:2:  extends: ["@commitlint/config-conventional"],
+utils/appError.js:2:class AppError extends Error {

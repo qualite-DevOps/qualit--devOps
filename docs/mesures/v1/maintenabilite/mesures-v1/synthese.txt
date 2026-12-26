@@ -1,0 +1,2 @@
+[lizard] fonctions=153 nloc_fonctions=2005 ccn_moy=2.58 ccn_max=12 ccn>10=2 ccn>15=0 len>50=5 nloc>50=3 len_max=68
+modules=50 fan_out_moy=2.12 fan_out_max=13 (app.js) fan_in_max=12 (utils/appError.js)
