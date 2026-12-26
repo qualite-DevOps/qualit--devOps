@@ -11,13 +11,17 @@ This is the Node.js backend for our PFE management app. The goal is to build a R
 
 ---
 
+**Sommaire :** [Installation](#prerequisites) · [Tests](#tests) · [Quality Gate et contribution](#quality-gate-et-contribution) · [Docker](#run-with-docker--docker-compose-p10) · [Sécurité](#sécurité-p07-p08-p17-p18) · [Supervision et régression](#fiabilité--supervision-et-procédure-de-régression-o1-o2-o3-o7) · [Validation](#how-to-add-validation)
+
+---
+
 ## Prerequisites
 
 - **Node.js 22 LTS** (tested with `v22.19.0`). The minimum is **22.12.0** because the dev dependency `@commitlint/cli` 21.3.0 requires Node `>=22.12.0`. The runtime dependencies (Express 5, Mongoose 8, `swagger-jsdoc`) require Node `>=20.0.0`.
 - **npm** (provided with Node.js; tested with `11.12.1`).
 - **Git**.
 - **MongoDB** (local `mongod`, a Docker container, or a MongoDB Atlas cluster) to start the application and check `/health`.
-  MongoDB is **not required** to run the automated tests: the current tests do not connect to a database.
+  Unit tests run without MongoDB; integration tests need a MongoDB instance (`MONGO_URI_TEST`).
 - **Docker and Docker Compose** (optional, see the Docker section below).
 
 ## How to Run This Project
@@ -107,7 +111,9 @@ The coverage report is written to `coverage/` (ignored by Git). The default repo
 Notes:
 
 - Always use `npm test` (it runs Jest with `--experimental-vm-modules`). Do not run `npx jest` directly.
-- The tests do not need MongoDB and do not need a `.env` file: they use mocks and set their own test secrets.
+- Unit tests use mocks and need neither MongoDB nor a `.env` file.
+- Integration tests need `MONGO_URI_TEST`, for example `MONGO_URI_TEST=mongodb://127.0.0.1:27017/pfe_test npm test`.
+- Unit tests only: `npm test -- --testPathIgnorePatterns /node_modules/ tests/integration`.
 - `tests/integration/imports-casse.test.js` reads `git ls-files`. A new file that is imported but not yet tracked by Git makes this test fail. Run `git add` on new files before `npm test`.
 - The list of tests is in `docs/tests/liste-tests.txt`.
 
@@ -115,102 +121,39 @@ For the full step-by-step reconstruction procedure, see `docs/reconstruction-env
 
 ---
 
-## Team Responsibilities
+## Quality Gate et contribution
 
-- **Team A:** Projects & Sprints
-- **Team B:** User Stories & Reports
-- **Team C:** Tasks & Workflow
-- **Team D:** Validations & Meetings
+### Règles de branche
+- `main` est la version stable, `develop` la branche d'intégration.
+- Aucun push direct : toute modification passe par une Pull Request avec une approbation,
+  un commentaire précis et tous les checks verts.
+- Relecteurs : Emna relue par Oumayma, Oumayma par Mahran, Mahran par Emna.
 
----
+### Seuils bloquants (contrat §8.1)
 
-## Weekly Progress Log
+| Contrôle | Seuil | Job CI |
+| --- | --- | --- |
+| Tests | 100 % réussis | `tests-unitaires`, `tests-integration` |
+| Couverture (c8, tout le code applicatif) | lignes ≥ 60 %, branches ≥ 50 % | `couverture-c8` |
+| Complexité | CCN ≤ 15 (Lizard) | `analyse-statique` |
+| Dépendances circulaires | 0 (Madge) | `analyse-statique` |
+| Duplication | ≤ 3 % (jscpd, Sonar) | `analyse-statique`, `quality-gate` |
+| SonarQube | notes A (fiabilité, sécurité, maintenabilité), hotspots 100 %, 0 bloquant ou critique | `quality-gate` |
+| Secrets | 0 détection non justifiée (Gitleaks) | `secrets` |
+| Dépendances | 0 `high` ou `critical` (npm audit) | `audit-dependances` |
+| Analyse statique de sécurité | 0 alerte `WARNING` ou `ERROR` (Semgrep) | `analyse-securite-statique` |
+| Commits (PR) | convention respectée (commitlint) | `verif-commits` |
 
-### **Week 1 (Oct 13 - 19)**
+Les seuils Sonar sont versionnés dans `scripts/configure-quality-gate.sh`. Ne baisser aucun seuil
+sans commit `docs(quality)` justifié et validé par l'équipe (contrat §8.3).
 
-**Team:** A
+### Contribuer
+1. `git switch develop && git pull`, puis `git switch -c type/prenom-sujet`.
+2. Commits `type(portée): description (Pxx)` ; pour une correction, `test:` (rouge) puis `fix:` (vert).
+3. Lancer `npm test` avant de pousser.
+4. Ouvrir une PR vers `develop`. La mise en production passe par une PR `develop` → `main`.
 
-**Update:**
-Got the initial project foundation set up this week.
-
-- Created the Node.js project structure, server, and connected it to our MongoDB Atlas database.
-- Built the core user authentication (`/signup` and `/signin` endpoints are working with JWTs).
-- Set up this GitHub repository and our team workflow.
-- The base project is now ready for everyone to clone and start working on their features.
-
----
-
-## **Week 2 (Oct 20 - 26)**
-
-**Team:** A
-
-**Update:**
-Implemented a **central validation system** that all teams will use
-
-Details:
-https://www.notion.so/Validation-System-298064ab645280498316f02386fbe796?source=copy_link
-
-#### How It Works
-
-Request → Validate (Zod) → Controller → Global Error Handler → Response
-
-#### What was added
-
-- Added **Zod validation** for clean validation of request data
-- Added **centralized error handling** to return consistent error format
-- Created **reusable validation pattern** so all teams can easily integrate validation in their routes
-
----
-
-### How to Add Validation (For All Teams)
-
-1. Create validation schema
-
-```javascript
-// validations/projectValidation.js
-import { z } from "zod";
-
-export const projectSchema = z.object({
-  title: z.string().min(3, "Title must be at least 3 characters"),
-  description: z.string().optional(),
-});
-```
-
-2. Use it in your routes
-
-```javascript
-// routes/projects.js
-router.post("/", validate(projectSchema), createProject);
-```
-
-3. Done
-   Errors will automatically be formatted like this:
-
-```javascript
-{
-  "status": "error",
-  "message": "Validation failed: title: Title must be at least 3 characters"
-}
-
-```
-
----
-
-## Project Deadlines
-
-- **By Oct 26th:**
-  - Team A: CRUD for Projects & Sprints.
-  - Team B: CRUD for User Stories.
-- **By Nov 9th:**
-  - Team C: CRUD for Tasks & status workflow.
-  - Team B: Report uploading feature.
-  - Team D: CRUD for Meetings.
-- **By Nov 23rd:**
-  - Team D: Implement validation logic.
-  - Team A: Start dashboard endpoints.
-  - All Teams: Start writing Postman tests.
-- **By Dec 7th (Final Push):**
-  - Finalize all features, complete Postman collections, and fix any remaining bugs.
+Détails : [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
@@ -251,19 +194,16 @@ Les contrôles visent à empêcher l'ajout de secrets dans le dépôt.
 Des détections historiques existent ; elles sont expurgées dans les rapports.
 Voir `docs/securite/preuves-jobs-securite.md` et `docs/mesures/v0/securite/rapport-securite-v0.md` §2.2.
 
-**État au 25/12/2026 :** aucune V1 finale n'est mesurée ; le tag `v1-final`
-n'existe pas. Le run CI `50329706856` du 18/12/2026 (`ad8489b`, 267/267 tests)
-est un run intermédiaire : il ne contient ni job `secrets` ni scan Trivy et ce
-n'est pas une preuve V1. Le suivi des tâches CONTROL E1 à E8 est dans
-`docs/rapport/control-emna.md` et `docs/rapport/control-securite-emna.md`.
+**État :** le tag `v1-final` est posé (26/12/2026). Les résultats V1 et le commit mesuré sont dans
+`docs/mesures/v1/securite/rapport-securite-v1.md`.
 
 ### Contrôles de sécurité
 
 | Contrôle | Commande ou outil | Où il s'exécute | Preuve / état |
 |---|---|---|---|
-| Vulnérabilités des dépendances de production | `npm audit --omit=dev --audit-level=high` | Non configuré en CI | V0 : `docs/mesures/v0/securite/npm-audit-v0.json` ; V1 à produire |
+| Vulnérabilités des dépendances de production | `npm audit --omit=dev --audit-level=high` | CI, job `audit-dependances` | V0 : `docs/mesures/v0/securite/npm-audit-v0.json` ; V1 : rapport sécurité V1 |
 | Détection de secrets | Gitleaks 8.30.1 (répertoire et historique) | CI, job `secrets` (`.github/workflows/ci.yml`) | Configuration présente ; run CI à archiver |
-| Analyse statique | Semgrep 1.188.0, union `p/security-audit` + `p/nodejs` + `p/owasp-top-ten` | Non configuré en CI | V0 partiel avec `p/security-audit` seul : `docs/mesures/v0/securite/semgrep-v0.json` |
+| Analyse statique | Semgrep 1.188.0, `p/security-audit` + `p/nodejs` + `p/owasp-top-ten` | CI, job `analyse-securite-statique` | V0 avec `p/security-audit` seul : `docs/mesures/v0/securite/semgrep-v0.json` |
 | Analyse dynamique | OWASP ZAP baseline et API authentifié | Hors CI | V0 baseline : `docs/mesures/v0/securite/zap-baseline-v0.json` ; V1 à produire |
 | Hotspots et qualité | SonarQube 9.9.8.100196 | CI, job `quality-gate` | V0 : `docs/mesures/v0/securite/sonar-summary-v0.json` (3 hotspots, 0 % examinés) |
 | Tests d'autorisation | `npm test` (Jest 30 + Supertest) | CI, jobs `tests-unitaires` et `tests-integration` | Tests présents ; taux par route SEC-A1, SEC-C1 et SEC-I1 à produire |
@@ -284,6 +224,10 @@ n'est pas une preuve V1. Le suivi des tâches CONTROL E1 à E8 est dans
 - Les 82 détections historiques (79 `generic-api-key`, 3 `curl-auth-user`) et les
   valeurs d'origine restent dans l'historique Git ; les rapports versionnés sont
   expurgés. Ne jamais committer de secret, même par défaut.
+
+- Semgrep : `.semgrepignore` exclut `tests/` (faux secrets JWT et appels `fetch` vers localhost),
+  `docs/mesures/` et le rapport ZAP V0 (archives figées). Un commentaire `nosemgrep` cible
+  `res.sendFile` dans `controllers/reports.controller.js`.
 
 ### En-têtes HTTP et journalisation
 
@@ -319,7 +263,7 @@ exception doit être justifiée par écrit (fichier, ligne, règle, raison).
 
 ### Analyse statique et dynamique
 
-- **Semgrep** : `semgrep scan --config p/security-audit --config p/nodejs --config p/owasp-top-ten --metrics=off --severity WARNING --json`
+- **Semgrep** (bloquant) : `semgrep scan --config p/security-audit --config p/nodejs --config p/owasp-top-ten --severity WARNING --severity ERROR --error --metrics=off`
 - **OWASP ZAP** : scan baseline et scan API authentifié ; les rapports V0 sont dans `docs/mesures/v0/securite/`.
 - **SonarQube** : suivi des bugs, vulnérabilités et Security Hotspots, avec un Quality Gate bloquant en CI.
 
@@ -379,3 +323,37 @@ Restent à faire : le lien vers une issue, la sortie brute du test après correc
 - Rapports O2 et O3 : `docs/mesures/control/o2/rapport-o2.md`, `docs/mesures/control/o3/rapport-o3.md`
 - Configuration staging : `docs/staging.md`
 - Rapport DORA : `docs/mesures/v1/dora/rapport-dora-v1.md`
+
+---
+
+## How to Add Validation
+
+1. Create validation schema
+
+```javascript
+// validations/projectValidation.js
+import { z } from "zod";
+
+export const projectSchema = z.object({
+  title: z.string().min(3, "Title must be at least 3 characters"),
+  description: z.string().optional(),
+});
+```
+
+2. Use it in your routes
+
+```javascript
+// routes/projects.js
+router.post("/", validate(projectSchema), createProject);
+```
+
+3. Done
+   Errors will automatically be formatted like this:
+
+```javascript
+{
+  "status": "error",
+  "message": "Validation failed: title: Title must be at least 3 characters"
+}
+
+```
