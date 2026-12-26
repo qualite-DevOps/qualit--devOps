@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-26T17:07:26.653Z",
+  "commande": "DATABASE_URL=<base de mesure> JWT_SECRET=<aleatoire> PORT=5001 node scripts/mesures/api-scenarios.mjs persistance",
+  "version": {
+    "label": "v1",
+    "commit": "9057cffa8730d1d0682d80187c77799e2b22423a",
+    "patch": "aucun (V1 sans patch)"
+  },
+  "environnement": {
+    "node": "v22.19.0",
+    "plateforme": "linux x64",
+    "systeme": "6.6.87.2-microsoft-standard-WSL2",
+    "port": 5001,
+    "base_url": "http://127.0.0.1:5001",
+    "serveur_gere_par_script": true
+  },
+  "rel_mat_01": {
+    "scenario": "Inscription -> connexion -> creation projet -> lecture -> redemarrage -> lecture",
+    "etapes": [
+      {
+        "etape": "Provisionnement encadrant universitaire (base)",
+        "attendu": null,
+        "http": null,
+        "statut": "PASS",
+        "message": "Compte cree directement en base (V1, SEC-A2)",
+        "duree_ms": null
+      },
+      {
+        "etape": "Provisionnement encadrant entreprise (base)",
+        "attendu": null,
+        "http": null,
+        "statut": "PASS",
+        "message": "Compte cree directement en base (V1, SEC-A2)",
+        "duree_ms": null
+      },
+      {
+        "etape": "Inscription etudiant",
+        "attendu": 201,
+        "http": 201,
+        "statut": "PASS",
+        "message": "User created successfully. Please sign in.",
+        "duree_ms": 65
+      },
+      {
+        "etape": "Connexion encadrant universitaire",
+        "attendu": 200,
+        "http": 200,
+        "statut": "PASS",
+        "message": "{\"status\":\"success\",\"userId\":\"6b2ff44d83f0fbf5b941718d\",\"token\":\"[JETON MASQUE]\"}",
+        "duree_ms": 60
+      },
+      {
+        "etape": "Connexion encadrant entreprise",
+        "attendu": 200,
+        "http": 200,
+        "statut": "PASS",
+        "message": "{\"status\":\"success\",\"userId\":\"6b2ff44d83f0fbf5b941718e\",\"token\":\"[JETON MASQUE]\"}",
+        "duree_ms": 49
+      },
+      {
+        "etape": "Connexion etudiant",
+        "attendu": 200,
+        "http": 200,
+        "statut": "PASS",
+        "message": "{\"status\":\"success\",\"userId\":\"6b2ff44d253dbe7dd403cb07\",\"token\":\"[JETON MASQUE]\"}",
+        "duree_ms": 48
+      },
+      {
+        "etape": "Creation du projet",
+        "attendu": 201,
+        "http": 201,
+        "statut": "PASS",
+        "message": "{\"status\":\"success\",\"data\":{\"project\":{\"title\":\"Projet mesure fiabilite 1798304845627\",\"description\":\"Projet cree par la campagne de mesure REL-MAT-01.\",\"startDate\":\"2026-01-01T00:00:00.000Z\",\"endDate\":\"2026-12-31T00:00:00.000Z\",\"student\":\"6b2ff44d253dbe7dd403cb07\",\"universitySupervisor\":\"6b2ff44d83f0fbf5b941718d\",\"companySupervisor\":\"6b2ff44d83f0fbf5b941718e\",\"sprints\":[],\"userStories\":[],\"_id\":\"",
+        "duree_ms": 13
+      },
+      {
+        "etape": "Identifiant du projet retourne",
+        "attendu": null,
+        "http": null,
+        "statut": "PASS",
+        "message": "6b2ff44e253dbe7dd403cb08",
+        "duree_ms": null
+      },
+      {
+        "etape": "GET /api/project (avant redemarrage)",
+        "attendu": 200,
+        "http": 200,
+        "statut": "PASS",
+        "message": "{\"status\":\"success\",\"data\":{\"project\":{\"_id\":\"6b2ff44e253dbe7dd403cb08\",\"title\":\"Projet mesure fiabilite 1798304845627\",\"description\":\"Projet cree par la campagne de mesure REL-MAT-01.\",\"startDate\":\"2026-01-01T00:00:00.000Z\",\"endDate\":\"2026-12-31T00:00:00.000Z\",\"student\":\"6b2ff44d253dbe7dd403cb07\",\"universitySupervisor\":{\"_id\":\"6b2ff44d83f0fbf5b941718d\",\"email\":\"mesure-v1-university_supervisor-179",
+        "duree_ms": 13
+      },
+      {
+        "etape": "Redemarrage du serveur",
+        "attendu": null,
+        "http": null,
+        "statut": "PASS",
+        "message": "Serveur arrete puis relance en 460 ms",
+        "duree_ms": 460
+      },
+      {
+        "etape": "GET /api/project (apres redemarrage)",
+        "attendu": 200,
+        "http": 200,
+        "statut": "PASS",
+        "message": "{\"status\":\"success\",\"data\":{\"project\":{\"_id\":\"6b2ff44e253dbe7dd403cb08\",\"title\":\"Projet mesure fiabilite 1798304845627\",\"description\":\"Projet cree par la campagne de mesure REL-MAT-01.\",\"startDate\":\"2026-01-01T00:00:00.000Z\",\"endDate\":\"2026-12-31T00:00:00.000Z\",\"student\":\"6b2ff44d253dbe7dd403cb07\",\"universitySupervisor\":{\"_id\":\"6b2ff44d83f0fbf5b941718d\",\"email\":\"mesure-v1-university_supervisor-179",
+        "duree_ms": 17
+      },
+      {
+        "etape": "Verification de la persistance (id + titre)",
+        "attendu": null,
+        "http": null,
+        "statut": "PASS",
+        "message": "Projet identique apres redemarrage",
+        "duree_ms": null
+      },
+      {
+        "etape": "GET /api/project/supervisor/all (apres redemarrage)",
+        "attendu": 200,
+        "http": 200,
+        "statut": "PASS",
+        "message": "{\"status\":\"success\",\"results\":1,\"data\":{\"projects\":[{\"_id\":\"6b2ff44e253dbe7dd403cb08\",\"title\":\"Projet mesure fiabilite 1798304845627\",\"description\":\"Projet cree par la campagne de mesure REL-MAT-01.\",\"startDate\":\"2026-01-01T00:00:00.000Z\",\"endDate\":\"2026-12-31T00:00:00.000Z\",\"student\":{\"_id\":\"6b2ff44d253dbe7dd403cb07\",\"email\":\"mesure-v1-student-1798304844760-b5d0d6-30297d@example.com\"},\"university",
+        "duree_ms": 7
+      },
+      {
+        "etape": "Projet visible par l'encadrant apres redemarrage",
+        "attendu": null,
+        "http": null,
+        "statut": "PASS",
+        "message": "1 projet(s) retourne(s)",
+        "duree_ms": null
+      }
+    ],
+    "reussis": 14,
+    "total": 14,
+    "taux": 100,
+    "persistance_verifiee": true,
+    "scenario_reussi": true,
+    "erreur": null
+  }
+}

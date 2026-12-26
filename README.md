@@ -282,7 +282,7 @@ exception doit être justifiée par écrit (fichier, ligne, règle, raison).
 
 ---
 
-## Fiabilité — supervision et procédure de régression (O1, O2, O3, O7)
+## Fiabilité — supervision et procédure de régression (O1, O2, O3, O4, O5, O7)
 
 Cette section décrit la supervision de l'application et la procédure de régression.
 Elle s'appuie sur le contrat qualité (`docs/contrat-qualite.md` §4.2, §7, §8).
@@ -294,7 +294,8 @@ Elle s'appuie sur le contrat qualité (`docs/contrat-qualite.md` §4.2, §7, §8
 - **Script de déploiement** : `scripts/deploy.sh` démarre la pile Compose avec le tag publié, attend `/health`, puis écrit le tag dans `.deployed-tag`. Si `/health` échoue, il affiche les journaux `app` et revient au tag précédent quand `.deployed-tag` existe. Ce retour arrière ne fonctionne que sur un hôte persistant (`docs/staging.md`).
 - **Smoke test** : `scripts/smoke-test.sh` vérifie `/health` (HTTP `200` et `"status":"ok"`) puis `POST /api/auth/signin` avec un compte inexistant (`401` attendu). Codes de sortie : `0` succès, `1` échec, `2` erreur d'usage. Variables : `BASE_URL`, `HEALTH_PATH`, `ATTEMPTS`, `DELAY_SECONDS`, `CURL_TIMEOUT`.
 - **Journaux et version** : le job `staging` collecte toujours les journaux Compose et la version dans `staging.log`, puis publie l'artefact `logs-staging-<tag>` pendant 90 jours.
-- **Suivi manuel** : `docs/tableau-de-bord.md` regroupe les indicateurs et leurs preuves.
+- **Preuves CD réelles** : run réussi [`51976752433`](https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51976752433) (`main`, `9057cff`, PR #74, staging et smoke test `success`) ; run `casser_smoke_test` [`51590180339`](https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51590180339) (`workflow_dispatch`, `develop`, `HEALTH_PATH=/health-inexistant`, smoke test en échec volontaire). Détail : `docs/mesures/control/o2/cd-runs.txt`.
+- **Suivi manuel** : `docs/tableau-de-bord.md` regroupe les indicateurs et leurs preuves (lignes V1 fiabilité, Lead Time et UTI remplies ; UTI-1, UTI-2, UTI-3 et UTI-5 « non mesuré (simulation à part) », sans valeur ni verdict).
 - **À faire** : supervision continue avec alertes, journalisation centralisée, tableau de bord automatique, registre des déploiements, sauvegarde/restauration MongoDB.
 
 ### Procédure de régression
@@ -313,14 +314,25 @@ Elle s'appuie sur le contrat qualité (`docs/contrat-qualite.md` §4.2, §7, §8
 Le scénario SC-04 est détecté comme anomalie lors du rejeu V0 (`docs/mesures/v0/fiabilite/scenarios-v0-resume.md`).
 Le test `tests/integration/sc-04-tableau-de-bord.test.js` est ajouté par le commit `715653a` (O3) et expose `stats.totalTasks = 0`.
 La correction `f99a280` (`fix(dashboard): compter les taches des stories liees aux sprints (SC-04)`) modifie `controllers/userStory.js` et `controllers/dashboard.js`, puis est fusionnée par la PR #57 (`c54de6c`).
-Après correction, le test passe en local avec MongoDB.
+Après correction, le test passe en local avec MongoDB, et le scénario SC-04 est réussi en V1 (21/21 étapes, `docs/mesures/v1/fiabilite/scenarios-v1-resume.md`).
 Restent à faire : le lien vers une issue, la sortie brute du test après correction, la nouvelle mesure c8, le relecteur consigné et le déploiement staging enregistré.
+
+**Exemple réel complet : SC-06.**
+1. **Détection** : la mesure O4 sur `v1-final` = `1c0ce8a` échoue sur SC-06 (`GET /reports/download/:id` = HTTP 404, 12/13 étapes) ; preuve archivée dans `docs/mesures/v1/fiabilite-1c0ce8a/`.
+2. **Ticket** : la PR #74 ne cite aucun numéro d'issue (`Closes #n` absent) ; c'est une limite à corriger.
+3. **Correction** : branche `fix/chemin-telechargement-rapports`, commit `91dbbfb`, correction de `controllers/reports.controller.js` et ajout de `tests/unit/reportsPaths.test.js`.
+4. **Test** : le test échoue avant la correction (téléchargement 404, affichage HTML 400, refus de chemin incorrect) puis passe après correction (9/9) ; preuve `docs/IA.md`.
+5. **Revue** : PR #74 approuvée par `emna-j` puis fusionnée dans `main` au commit `9057cff` (`https://github.com/qualite-DevOps/qualit--devOps/pull/74`).
+6. **Déploiement** : run CD [`51976752433`](https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51976752433) en `success`, avec staging et smoke test réussis ; le registre des déploiements reste absent.
+7. **Re-mesure** : O4 relancée sur `9057cff` (tag `v1-final`), code de sortie 0 ; SC-06 réussit 23/23 étapes, SC-01 à SC-07 7/7 (136/136 étapes), preuves dans `docs/mesures/v1/fiabilite/rapport-o4-v1.md` et le tableau de bord est mis à jour.
 
 ### Documentation
 
-- Contribution CONTROL : `docs/rapport/control-oumayma.md` (§9.6 Supervision, §9.7 Procédure de régression)
+- Contribution CONTROL : `docs/rapport/control-oumayma.md` (§9.3 Fiabilité, §9.5 Qualité en utilisation, §9.6 Supervision, §9.7 Procédure de régression, §9.8 Tableau de bord et Lead Time, §9.9 Bilan)
 - Contrat qualité : `docs/contrat-qualite.md`
-- Rapports O2 et O3 : `docs/mesures/control/o2/rapport-o2.md`, `docs/mesures/control/o3/rapport-o3.md`
+- Rapports O2, O3 et O4 : `docs/mesures/control/o2/rapport-o2.md`, `docs/mesures/control/o3/rapport-o3.md`, `docs/mesures/v1/fiabilite/rapport-o4-v1.md`
+- Lead Time O5 : `docs/mesures/v1/fiabilite/o5-lead-time-v1.md`
+- Protocole O6 : `docs/mesures/control/o6/protocole-o6.md`
 - Configuration staging : `docs/staging.md`
 - Rapport DORA : `docs/mesures/v1/dora/rapport-dora-v1.md`
 

@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: SC-01 — connexion et projet
+ok 1 - SC-01 — connexion et projet
+  ---
+  duration_ms: 1821.745515
+  type: 'test'
+  ...
+# Subtest: SC-02 — sprints et user stories
+ok 2 - SC-02 — sprints et user stories
+  ---
+  duration_ms: 658.679413
+  type: 'test'
+  ...
+# Subtest: SC-03 — taches et historique
+ok 3 - SC-03 — taches et historique
+  ---
+  duration_ms: 724.426358
+  type: 'test'
+  ...
+# Subtest: SC-04 — tableau de bord
+ok 4 - SC-04 — tableau de bord
+  ---
+  duration_ms: 658.100879
+  type: 'test'
+  ...
+# Subtest: SC-05 — projets de l'encadrant
+ok 5 - SC-05 — projets de l'encadrant
+  ---
+  duration_ms: 821.127688
+  type: 'test'
+  ...
+# Subtest: SC-06 — rapports
+not ok 6 - SC-06 — rapports
+  ---
+  duration_ms: 646.463103
+  type: 'test'
+  location: '/tmp/o4-remesure-v1-WKk6RC/measure-scenarios/scenarios-v0.test.js:882:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    SC-06 : ECHOUE — GET /reports/download/:id (etudiant) : HTTP 404 (attendu 200) — Fichier introuvable sur le serveur
+    
+    'ECHOUE' !== 'REUSSI'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'REUSSI'
+  actual: 'ECHOUE'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/o4-remesure-v1-WKk6RC/measure-scenarios/scenarios-v0.test.js:1034:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SC-07 — validations
+ok 7 - SC-07 — validations
+  ---
+  duration_ms: 704.999533
+  type: 'test'
+  ...
+# Subtest: SC-RELANCE — redemarrage et relecture des donnees
+ok 8 - SC-RELANCE — redemarrage et relecture des donnees
+  ---
+  duration_ms: 1612.478424
+  type: 'test'
+  ...
+# Preuves ecrites : /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/docs/mesures/v1/fiabilite/scenarios-v1-resultats.json ; /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/docs/mesures/v1/fiabilite/scenarios-v1-resume.md
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12844.846801

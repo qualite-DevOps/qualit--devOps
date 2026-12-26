@@ -320,18 +320,27 @@ def write_outputs(rows_fusion, rows_staging, args, depot, reason_staging=None):
     }
 
     sortie = os.path.abspath(args.sortie)
-    if os.path.sep.join(["docs", "mesures", "v1"]) in sortie.replace("\\", "/"):
-        print("ERREUR : la sortie O5 doit rester hors de docs/mesures/v1/.", file=sys.stderr)
-        sys.exit(2)
+    est_v1 = "docs/mesures/v1" in sortie.replace("\\", "/")
+    if est_v1:
+        result.pop("statut_provisoire", None)
     os.makedirs(os.path.dirname(sortie), exist_ok=True)
     with open(sortie, "w", encoding="utf-8") as handle:
         json.dump(result, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
 
     md_path = os.path.splitext(sortie)[0] + ".md"
-    lines = [
-        f"> **PROVISOIRE** — {PROVISOIRE[len('PROVISOIRE — '):]}",
-        "",
+    lines = []
+    if not est_v1:
+        lines += [
+            f"> **PROVISOIRE** — {PROVISOIRE[len('PROVISOIRE — '):]}",
+            "",
+        ]
+    else:
+        lines += [
+            "> **MESURE V1 OFFICIELLE** — sortie O5 dans `docs/mesures/v1/fiabilite/`.",
+            "",
+        ]
+    lines += [
         "# O5 — Lead Time commit -> fusion et commit -> staging",
         "",
         f"- Date du calcul : {result['date_calcul']}",
@@ -400,8 +409,12 @@ def write_outputs(rows_fusion, rows_staging, args, depot, reason_staging=None):
     lines += [
         "## Limite",
         "",
-        "Sortie provisoire de test, hors `docs/mesures/v1/`. Elle ne remplace pas",
-        "la mesure V1 officielle.",
+        (
+            "Période courte : les valeurs ci-dessus décrivent uniquement la période demandée "
+            "et ne sont pas généralisables à toute la phase V1."
+            if est_v1
+            else "Sortie provisoire de test, hors `docs/mesures/v1/`. Elle ne remplace pas la mesure V1 officielle."
+        ),
         "",
     ]
     with open(md_path, "w", encoding="utf-8") as handle:
@@ -412,7 +425,7 @@ def write_outputs(rows_fusion, rows_staging, args, depot, reason_staging=None):
     print(
         json.dumps(
             {
-                "statut_provisoire": PROVISOIRE,
+                **({"statut_provisoire": PROVISOIRE} if not est_v1 else {}),
                 "commit_vers_fusion": {
                     k: v for k, v in result["commit_vers_fusion"].items() if k != "details"
                 },
@@ -432,6 +445,7 @@ def main():
     parser.add_argument("--repo", default=repo_default)
     parser.add_argument("--depot", default=None)
     parser.add_argument("--branche", required=True, help="branche Git observee (ex. develop)")
+    parser.add_argument("--ref-git", default=None, help="ref Git locale pour commit -> fusion (defaut : --branche)")
     parser.add_argument("--debut", required=True, help="debut de periode (YYYY-MM-DD ou ISO, UTC)")
     parser.add_argument("--fin", required=True, help="fin de periode (YYYY-MM-DD ou ISO, UTC)")
     parser.add_argument("--workflow", default="cd.yml")
@@ -457,7 +471,7 @@ def main():
         sys.exit(2)
 
     depot = load_depot(args.repo, args.depot)
-    rows_fusion = fusion_rows(args.repo, args.branche, start_ts, end_ts)
+    rows_fusion = fusion_rows(args.repo, args.ref_git or args.branche, start_ts, end_ts)
     reason_staging = None
     rows_staging = []
     if not depot:

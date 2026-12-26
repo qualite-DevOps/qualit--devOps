@@ -1,0 +1,4 @@
+Preuves ecrites : /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/docs/mesures/v1/fiabilite/rel-mat-01-v1-resultats.json ; /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/docs/mesures/v1/fiabilite/rel-mat-01-v1-resume.md
+REL-MAT-01 : REUSSI
+Preuves ecrites : /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/docs/mesures/v1/fiabilite/rel-tf-01-v1-resultats.json ; /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/docs/mesures/v1/fiabilite/rel-tf-01-v1-resume.md
+REL-TF-01 : REUSSI

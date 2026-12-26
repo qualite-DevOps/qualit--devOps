@@ -1,0 +1,13 @@
+date: 2026-12-26T16:36:31+01:00
+indicateur: O4 / V1 officielle
+commit_mesure: 1c0ce8a9d4716ba4feb5d8a1f41f679e1e9bd557
+tag: v1-final
+application: /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/v1-final
+modifications_worktree: 0 fichier(s)
+systeme: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+node: v22.19.0
+npm: 10.9.3
+k6: k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)
+port: 5001
+correctif: aucun (code V1 sans patch)
+base_mongodb: base dediee (mot de passe masque)

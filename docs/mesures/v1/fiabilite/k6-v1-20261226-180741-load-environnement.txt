@@ -1,0 +1,8 @@
+date: 2026-12-26T18:07:42+01:00
+commande: k6 run -e BASE_URL=http://127.0.0.1:5001 -e PROFILE=load --summary-export k6-v1-20261226-180741-load.json infra/measure/k6/perf.js
+provisionnement_comptes: encadrant cree directement en base (V1, SEC-A2) ; etudiant cree par POST /api/auth/signup
+k6: k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)
+systeme: Linux 6.6.87.2-microsoft-standard-WSL2 x86_64 GNU/Linux
+node: v22.19.0
+commit_mesure: 9057cffa8730d1d0682d80187c77799e2b22423a
+commit_scripts: 9057cffa8730d1d0682d80187c77799e2b22423a
