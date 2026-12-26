@@ -1,0 +1,80 @@
+[1mClone found (yaml)[22m
+ - [1m[32m.github\workflows\ci.yml[39m[22m [78:7 - 90:8] (13 lines, 86 tokens)
+   .github\workflows\ci.yml [97:7 - 109:8]
+[1mClone found (yaml)[22m
+ - [1m[32m.github\workflows\ci.yml[39m[22m [157:5 - 178:8] (22 lines, 111 tokens)
+   .github\workflows\ci.yml [183:5 - 204:8]
+[1mClone found (javascript)[22m
+ - [1m[32mcontrollers\dashboard.js[39m[22m [71:37 - 79:35] (9 lines, 58 tokens)
+   controllers\project.js [71:36 - 79:35]
+[1mClone found (javascript)[22m
+ - [1m[32mcontrollers\meetingController.js[39m[22m [108:16 - 114:32] (7 lines, 62 tokens)
+   controllers\meetingController.js [145:16 - 151:32]
+[1mClone found (javascript)[22m
+ - [1m[32mcontrollers\project.js[39m[22m [90:28 - 99:20] (10 lines, 70 tokens)
+   controllers\project.js [120:28 - 129:20]
+[1mClone found (javascript)[22m
+ - [1m[32mcontrollers\reports.controller.js[39m[22m [95:31 - 103:54] (9 lines, 59 tokens)
+   controllers\reports.controller.js [114:29 - 122:54]
+[1mClone found (javascript)[22m
+ - [1m[32mcontrollers\reports.controller.js[39m[22m [184:28 - 192:54] (9 lines, 59 tokens)
+   controllers\reports.controller.js [203:35 - 211:54]
+[1mClone found (javascript)[22m
+ - [1m[32mcontrollers\sprint.js[39m[22m [62:27 - 67:67] (6 lines, 59 tokens)
+   controllers\sprint.js [82:27 - 87:67]
+[1mClone found (javascript)[22m
+ - [1m[32mcontrollers\task.js[39m[22m [66:39 - 78:13] (13 lines, 60 tokens)
+   controllers\task.js [107:4 - 120:13]
+[1mClone found (javascript)[22m
+ - [1m[32mcontrollers\task.js[39m[22m [143:59 - 151:8] (9 lines, 64 tokens)
+   controllers\task.js [214:60 - 222:8]
+[1mClone found (json)[22m
+ - [1m[32mpackage-lock.json[39m[22m [3114:51 - 3131:7] (18 lines, 55 tokens)
+   package-lock.json [7378:55 - 7395:7]
+[1mClone found (json)[22m
+ - [1m[32mpackage-lock.json[39m[22m [4750:7 - 4766:7] (17 lines, 53 tokens)
+   package-lock.json [7313:7 - 7329:7]
+[1mClone found (json)[22m
+ - [1m[32mreports\p14-apres\jscpd-report.json[39m[22m [3:48 - 224:21] (222 lines, 807 tokens)
+   reports\p14-avant\jscpd-report.json [3:48 - 224:21]
+[1mClone found (json)[22m
+ - [1m[32mreports\p14-apres\jscpd-report.json[39m[22m [225:27 - 248:21] (24 lines, 83 tokens)
+   reports\p14-avant\jscpd-report.json [225:27 - 248:21]
+[1mClone found (json)[22m
+ - [1m[32mreports\p14-apres\jscpd-report.json[39m[22m [273:26 - 296:21] (24 lines, 83 tokens)
+   reports\p14-avant\jscpd-report.json [273:26 - 296:21]
+[1mClone found (json)[22m
+ - [1m[32mreports\p14-apres\jscpd-report.json[39m[22m [309:25 - 368:21] (60 lines, 215 tokens)
+   reports\p14-avant\jscpd-report.json [297:26 - 356:21]
+[1mClone found (json)[22m
+ - [1m[32mreports\p14-apres\jscpd-report.json[39m[22m [375:34 - 452:21] (78 lines, 279 tokens)
+   reports\p14-avant\jscpd-report.json [363:37 - 440:21]
+[1mClone found (json)[22m
+ - [1m[32mreports\p14-apres\jscpd-report.json[39m[22m [459:38 - 549:19] (91 lines, 324 tokens)
+   reports\p14-avant\jscpd-report.json [447:38 - 537:19]
+[1mClone found (json)[22m
+ - [1m[32mreports\p14-apres\jscpd-report.json[39m[22m [576:5 - 619:17] (44 lines, 140 tokens)
+   reports\p14-avant\jscpd-report.json [600:5 - 643:17]
+[1mClone found (json)[22m
+ - [1m[32mreports\p14-apres\jscpd-report.json[39m[22m [681:9 - 829:2] (149 lines, 461 tokens)
+   reports\p14-avant\jscpd-report.json [705:9 - 853:2]
+[90m┌────────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐[39m
+[90m│[39m[31m Format     [39m[90m│[39m[31m Files analyzed [39m[90m│[39m[31m Total lines [39m[90m│[39m[31m Total tokens [39m[90m│[39m[31m Clones found [39m[90m│[39m[31m Duplicated lines [39m[90m│[39m[31m Duplicated tokens [39m[90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m bash       [90m│[39m 1              [90m│[39m 13          [90m│[39m 110          [90m│[39m 0            [90m│[39m 0 (0.00%)        [90m│[39m 0 (0.00%)         [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m docker     [90m│[39m 1              [90m│[39m 40          [90m│[39m 179          [90m│[39m 0            [90m│[39m 0 (0.00%)        [90m│[39m 0 (0.00%)         [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m javascript [90m│[39m 47             [90m│[39m 5694        [90m│[39m 17270        [90m│[39m 8            [90m│[39m 72 (1.26%)       [90m│[39m 491 (2.84%)       [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m json       [90m│[39m 4              [90m│[39m 9242        [90m│[39m 29717        [90m│[39m 10           [90m│[39m 727 (7.87%)      [90m│[39m 2500 (8.41%)      [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m markdown   [90m│[39m 3              [90m│[39m 433         [90m│[39m 4626         [90m│[39m 0            [90m│[39m 0 (0.00%)        [90m│[39m 0 (0.00%)         [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m yaml       [90m│[39m 3              [90m│[39m 447         [90m│[39m 2835         [90m│[39m 2            [90m│[39m 35 (7.83%)       [90m│[39m 197 (6.95%)       [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m [1mTotal:[22m     [90m│[39m 59             [90m│[39m 15869       [90m│[39m 54737        [90m│[39m 20           [90m│[39m 834 (5.26%)      [90m│[39m 3188 (5.82%)      [90m│[39m
+[90m└────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘[39m
+[90mFound 20 clones.[39m
+[32mJSON report saved to ../mesures-v1/jscpd\jscpd-report.json[39m
+[90mtime: 35.623ms[39m
