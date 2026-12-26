@@ -210,7 +210,8 @@ export const getHTMLReportContent = catchAsync(async (req, res, next) => {
   // Vérif accès
   await checkProjectAccess(report.project, req.auth);
 
-  const htmlRoot = process.env.REPORTS_HTML_DIR || path.resolve("storage");
+  const htmlRoot =
+    process.env.REPORTS_HTML_DIR || path.resolve("..", "storage");
   const absolutePath = resolveSafeReportPath(htmlRoot, report.chemin);
 
   if (!fs.existsSync(absolutePath)) {
@@ -220,16 +221,31 @@ export const getHTMLReportContent = catchAsync(async (req, res, next) => {
   res.sendFile(absolutePath);
 });
 
-const resolveSafeReportPath = (baseDir, targetPath) => {
-  const baseRoot = path.resolve(baseDir);
-  const resolved = path.resolve(baseRoot, targetPath);
-  const relative = path.relative(baseRoot, resolved);
+const isWithinDirectory = (baseRoot, candidate) => {
+  const relative = path.relative(baseRoot, candidate);
+  return (
+    relative !== "" &&
+    !relative.startsWith("..") &&
+    !path.isAbsolute(relative)
+  );
+};
 
-  if (
-    relative === "" ||
-    relative.startsWith("..") ||
-    path.isAbsolute(relative)
-  ) {
+const resolveSafeReportPath = (baseDir, targetPath) => {
+  if (targetPath.split(/[\\/]/).includes("..")) {
+    throw new AppError("Chemin de fichier invalide", 400);
+  }
+
+  const baseRoot = path.resolve(baseDir);
+  // fichier est enregistre relatif au repertoire courant (storage/uploads/...),
+  // chemin est enregistre en absolu sous le dossier storage des rapports.
+  const candidates = path.isAbsolute(targetPath)
+    ? [path.resolve(targetPath)]
+    : [path.resolve(targetPath), path.resolve(baseRoot, targetPath)];
+  const resolved = candidates.find((candidate) =>
+    isWithinDirectory(baseRoot, candidate)
+  );
+
+  if (!resolved) {
     throw new AppError("Chemin de fichier invalide", 400);
   }
   return resolved;
