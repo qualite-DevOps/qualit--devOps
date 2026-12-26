@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-25T19:09:35.389Z",
+  "commande": "DATABASE_URL=<base de mesure> JWT_SECRET=<aleatoire> PORT=5001 node scripts/mesures/api-scenarios.mjs erreurs",
+  "version": {
+    "label": "v1-provisoire",
+    "commit": "b98cc093f3ab0ac19a67e535d99fc6384959aac0",
+    "patch": "aucun (V1 sans patch)"
+  },
+  "environnement": {
+    "node": "v22.19.0",
+    "plateforme": "linux x64",
+    "systeme": "6.6.87.2-microsoft-standard-WSL2",
+    "port": 5001,
+    "base_url": "http://127.0.0.1:5001",
+    "serveur_gere_par_script": true
+  },
+  "rel_tf_01": {
+    "total_cas": 10,
+    "cas_conformes": 10,
+    "taux": 100,
+    "reponses_500_evitables": 0,
+    "serveur_operationnel_apres_chaque_cas": true,
+    "cas": [
+      {
+        "categorie": "Corps invalide (Zod)",
+        "route": "POST /api/auth/signup",
+        "attendu": 400,
+        "http": 400,
+        "message": "Validation failed: email: Please enter a valid email. password: Password must be at least 6 characters",
+        "conforme": true,
+        "anomalie_500": false,
+        "serveur_operationnel": true,
+        "duree_ms": 5
+      },
+      {
+        "categorie": "Corps invalide (Zod)",
+        "route": "POST /api/project",
+        "attendu": 400,
+        "http": 400,
+        "message": "Validation failed: title: Title must be at least 3 characters. description: Description must be at least 10 characters. startDate: Invalid input: expected date, received Date. endDate: Invalid input: expected date, received Date. universitySupervisor: Invalid input: expected string, received undefined. companySupervisor: Invalid input: expected string, received undefined",
+        "conforme": true,
+        "anomalie_500": false,
+        "serveur_operationnel": true,
+        "duree_ms": 7
+      },
+      {
+        "categorie": "Corps invalide (Zod — coherence des dates)",
+        "route": "POST /api/project",
+        "attendu": 400,
+        "http": 400,
+        "message": "Validation failed: endDate: End date must be after start date",
+        "conforme": true,
+        "anomalie_500": false,
+        "serveur_operationnel": true,
+        "duree_ms": 5
+      },
+      {
+        "categorie": "Identifiant inexistant",
+        "route": "GET /api/project/64b000000000000000000000",
+        "attendu": 404,
+        "http": 404,
+        "message": "No project found with that ID.",
+        "conforme": true,
+        "anomalie_500": false,
+        "serveur_operationnel": true,
+        "duree_ms": 7
+      },
+      {
+        "categorie": "Identifiant mal forme",
+        "route": "GET /api/project/pas-un-id",
+        "attendu": 400,
+        "http": 400,
+        "message": "Validation failed: id: Invalid ID format",
+        "conforme": true,
+        "anomalie_500": false,
+        "serveur_operationnel": true,
+        "duree_ms": 5
+      },
+      {
+        "categorie": "JSON incorrect",
+        "route": "POST /api/auth/signin",
+        "attendu": 400,
+        "http": 400,
+        "message": "Unexpected end of JSON input",
+        "conforme": true,
+        "anomalie_500": false,
+        "serveur_operationnel": true,
+        "duree_ms": 6
+      },
+      {
+        "categorie": "Identifiant mal forme",
+        "route": "GET /tasks/pas-un-id",
+        "attendu": 400,
+        "http": 400,
+        "message": "Validation failed: id_task: Invalid ID format",
+        "conforme": true,
+        "anomalie_500": false,
+        "serveur_operationnel": true,
+        "duree_ms": 6
+      },
+      {
+        "categorie": "Identifiant inexistant",
+        "route": "GET /tasks/64b000000000000000000000",
+        "attendu": 404,
+        "http": 404,
+        "message": "Task not found",
+        "conforme": true,
+        "anomalie_500": false,
+        "serveur_operationnel": true,
+        "duree_ms": 7
+      },
+      {
+        "categorie": "Corps invalide (Zod — statut)",
+        "route": "PATCH /tasks/64b000000000000000000000/status",
+        "attendu": 400,
+        "http": 400,
+        "message": "Validation failed: status: Invalid option: expected one of \"ToDo\"|\"InProgress\"|\"Standby\"|\"Done\"",
+        "conforme": true,
+        "anomalie_500": false,
+        "serveur_operationnel": true,
+        "duree_ms": 5
+      },
+      {
+        "categorie": "Corps invalide (Mongoose, route sans Zod)",
+        "route": "POST /meetings",
+        "attendu": 400,
+        "http": 400,
+        "message": "Validation failed: Path `title` is required.. Path `agenda` is required.. Path `datePlanned` is required.",
+        "conforme": true,
+        "anomalie_500": false,
+        "serveur_operationnel": true,
+        "duree_ms": 7
+      }
+    ],
+    "resultat": "REUSSI"
+  },
+  "statut_provisoire": "PROVISOIRE — sortie de test O4/O5, hors docs/mesures/v1/, ne pas utiliser comme résultat V1 officiel."
+}

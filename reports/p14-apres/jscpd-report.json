@@ -1,0 +1,829 @@
+{
+  "statistics": {
+    "detectionDate": "2026-12-24T13:57:33.773Z",
+    "formats": {
+      "javascript": {
+        "sources": {
+          "utils/securityLogger.js": {
+            "lines": 77,
+            "tokens": 839,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "utils/report.js": {
+            "lines": 935,
+            "tokens": 3882,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "utils/catchAsync.js": {
+            "lines": 7,
+            "tokens": 69,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "utils/appError.js": {
+            "lines": 10,
+            "tokens": 83,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "utils/accessControl.js": {
+            "lines": 137,
+            "tokens": 1640,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "models/userStory.js": {
+            "lines": 39,
+            "tokens": 308,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "models/User.js": {
+            "lines": 31,
+            "tokens": 240,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "models/TaskValidation.js": {
+            "lines": 22,
+            "tokens": 265,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "models/Task.js": {
+            "lines": 64,
+            "tokens": 504,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "models/Sprint.js": {
+            "lines": 58,
+            "tokens": 482,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "models/reportVersion.model.js": {
+            "lines": 38,
+            "tokens": 276,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "models/reportHTML.model.js": {
+            "lines": 36,
+            "tokens": 287,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "models/Project.js": {
+            "lines": 61,
+            "tokens": 452,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "models/Meeting.js": {
+            "lines": 53,
+            "tokens": 391,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "middlewares/validateReport.js": {
+            "lines": 28,
+            "tokens": 262,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "middlewares/validate.js": {
+            "lines": 10,
+            "tokens": 92,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "middlewares/multer.js": {
+            "lines": 63,
+            "tokens": 469,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "middlewares/errorHandler.js": {
+            "lines": 106,
+            "tokens": 1019,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "middlewares/auth.js": {
+            "lines": 136,
+            "tokens": 1179,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "validations/userValidation.js": {
+            "lines": 30,
+            "tokens": 250,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "validations/userStoryValidation.js": {
+            "lines": 36,
+            "tokens": 381,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "validations/taskValidation.js": {
+            "lines": 44,
+            "tokens": 498,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "validations/sprintValidation.js": {
+            "lines": 102,
+            "tokens": 869,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "validations/reports.validation.js": {
+            "lines": 27,
+            "tokens": 270,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "validations/projectValidation.js": {
+            "lines": 45,
+            "tokens": 437,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "validations/common.js": {
+            "lines": 6,
+            "tokens": 58,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "routes/validations.js": {
+            "lines": 185,
+            "tokens": 171,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "routes/userStory.js": {
+            "lines": 226,
+            "tokens": 323,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "routes/task.js": {
+            "lines": 328,
+            "tokens": 454,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "routes/sprint.js": {
+            "lines": 265,
+            "tokens": 374,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "routes/reports.routes.js": {
+            "lines": 503,
+            "tokens": 437,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "routes/project.js": {
+            "lines": 156,
+            "tokens": 347,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "routes/meetingRoutes.js": {
+            "lines": 155,
+            "tokens": 178,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "routes/dashboard.js": {
+            "lines": 42,
+            "tokens": 272,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "routes/auth.js": {
+            "lines": 95,
+            "tokens": 127,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "controllers/ValidationController.js": {
+            "lines": 218,
+            "tokens": 1936,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 30,
+            "duplicatedTokens": 238,
+            "percentage": 13.76,
+            "percentageTokens": 12.29,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "controllers/userStory.js": {
+            "lines": 82,
+            "tokens": 765,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "controllers/task.js": {
+            "lines": 232,
+            "tokens": 2176,
+            "sources": 1,
+            "clones": 4,
+            "duplicatedLines": 42,
+            "duplicatedTokens": 406,
+            "percentage": 18.1,
+            "percentageTokens": 18.66,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "controllers/sprint.js": {
+            "lines": 95,
+            "tokens": 923,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 14,
+            "duplicatedTokens": 202,
+            "percentage": 14.74,
+            "percentageTokens": 21.89,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "controllers/reports.controller.js": {
+            "lines": 217,
+            "tokens": 1979,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 20,
+            "duplicatedTokens": 208,
+            "percentage": 9.22,
+            "percentageTokens": 10.51,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "controllers/project.js": {
+            "lines": 139,
+            "tokens": 1281,
+            "sources": 1,
+            "clones": 3,
+            "duplicatedLines": 28,
+            "duplicatedTokens": 339,
+            "percentage": 20.14,
+            "percentageTokens": 26.46,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "controllers/meetingController.js": {
+            "lines": 160,
+            "tokens": 1500,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "controllers/healthController.js": {
+            "lines": 8,
+            "tokens": 103,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "controllers/dashboard.js": {
+            "lines": 84,
+            "tokens": 881,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 10,
+            "duplicatedTokens": 107,
+            "percentage": 11.9,
+            "percentageTokens": 12.15,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "controllers/auth.js": {
+            "lines": 68,
+            "tokens": 634,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 5459,
+          "tokens": 30363,
+          "sources": 45,
+          "clones": 7,
+          "duplicatedLines": 72,
+          "duplicatedTokens": 750,
+          "percentage": 1.32,
+          "percentageTokens": 2.47,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      }
+    },
+    "total": {
+      "lines": 5459,
+      "tokens": 30363,
+      "sources": 45,
+      "clones": 7,
+      "duplicatedLines": 72,
+      "duplicatedTokens": 750,
+      "percentage": 1.32,
+      "percentageTokens": 2.47,
+      "newDuplicatedLines": 0,
+      "newClones": 0
+    }
+  },
+  "duplicates": [
+    {
+      "format": "javascript",
+      "lines": 16,
+      "fragment": "));\r\n  }\r\n\r\n  const task = await Task.findById(taskId).populate({\r\n    path: \"userStory\",\r\n    populate: {\r\n      path: \"sprint\",\r\n      populate: { path: \"project\" },\r\n    },\r\n  });\r\n\r\n  if (!task) {\r\n    return next(new AppError(\"Task not found\", 404));\r\n  }\r\n\r\n  // Only a supervisor of the task's project may read its validations",
+      "tokens": 119,
+      "firstFile": {
+        "name": "controllers\\ValidationController.js",
+        "start": 136,
+        "end": 151,
+        "startLoc": {
+          "line": 136,
+          "column": 51,
+          "position": 1207
+        },
+        "endLoc": {
+          "line": 151,
+          "column": 70,
+          "position": 1326
+        }
+      },
+      "secondFile": {
+        "name": "controllers\\ValidationController.js",
+        "start": 30,
+        "end": 46,
+        "startLoc": {
+          "line": 30,
+          "column": 80,
+          "position": 301
+        },
+        "endLoc": {
+          "line": 46,
+          "column": 5,
+          "position": 423
+        }
+      }
+    },
+    {
+      "format": "javascript",
+      "lines": 13,
+      "fragment": ")\r\n    .populate(\"assignedTo\", \"email\")\r\n    .populate(\"userStory\", \"nom description\")\r\n    .sort({ createdAt: -1 });\r\n\r\n  res.status(200).json({\r\n    status: \"success\",\r\n    results: tasks.length,\r\n    data: { tasks },\r\n  });\r\n});\r\n\r\n// GET TASK BY ID",
+      "tokens": 100,
+      "firstFile": {
+        "name": "controllers\\task.js",
+        "start": 107,
+        "end": 119,
+        "startLoc": {
+          "line": 107,
+          "column": 4,
+          "position": 959
+        },
+        "endLoc": {
+          "line": 119,
+          "column": 18,
+          "position": 1059
+        }
+      },
+      "secondFile": {
+        "name": "controllers\\task.js",
+        "start": 66,
+        "end": 78,
+        "startLoc": {
+          "line": 66,
+          "column": 39,
+          "position": 573
+        },
+        "endLoc": {
+          "line": 78,
+          "column": 7,
+          "position": 673
+        }
+      }
+    },
+    {
+      "format": "javascript",
+      "lines": 10,
+      "fragment": ");\r\n  \r\n  if (req.body.status && req.body.status !== task.status) {\r\n    task.history.push({\r\n      status: req.body.status,\r\n      changedBy: req.auth.userId,\r\n      changedAt: new Date(),\r\n      comment: req.body.comment || \"Status updated\",\r\n    });\r\n    task",
+      "tokens": 103,
+      "firstFile": {
+        "name": "controllers\\task.js",
+        "start": 214,
+        "end": 223,
+        "startLoc": {
+          "line": 214,
+          "column": 60,
+          "position": 1997
+        },
+        "endLoc": {
+          "line": 223,
+          "column": 9,
+          "position": 2100
+        }
+      },
+      "secondFile": {
+        "name": "controllers\\task.js",
+        "start": 143,
+        "end": 152,
+        "startLoc": {
+          "line": 143,
+          "column": 59,
+          "position": 1319
+        },
+        "endLoc": {
+          "line": 152,
+          "column": 4,
+          "position": 1422
+        }
+      }
+    },
+    {
+      "format": "javascript",
+      "lines": 8,
+      "fragment": "= catchAsync(async (req, res, next) => {\r\n  const { id_sprint } = req.params;\r\n  const studentId = req.auth.userId;\r\n\r\n  const sprint = await Sprint.findById(id_sprint);\r\n  if (!sprint) return next(new AppError(\"Sprint not found\", 404));\r\n\r\n  await",
+      "tokens": 101,
+      "firstFile": {
+        "name": "controllers\\sprint.js",
+        "start": 82,
+        "end": 89,
+        "startLoc": {
+          "line": 82,
+          "column": 27,
+          "position": 772
+        },
+        "endLoc": {
+          "line": 89,
+          "column": 8,
+          "position": 873
+        }
+      },
+      "secondFile": {
+        "name": "controllers\\sprint.js",
+        "start": 62,
+        "end": 69,
+        "startLoc": {
+          "line": 62,
+          "column": 27,
+          "position": 565
+        },
+        "endLoc": {
+          "line": 69,
+          "column": 12,
+          "position": 666
+        }
+      }
+    },
+    {
+      "format": "javascript",
+      "lines": 11,
+      "fragment": "= catchAsync(async (req, res, next) => {\r\n  const report = await ReportHTML.findById(req.params.id);\r\n\r\n  if (!report) {\r\n    return next(new AppError(\"Rapport HTML introuvable\", 404));\r\n  }\r\n\r\n  // Vérif accès\r\n  await checkProjectAccess(report.project, req.auth);\r\n\r\n  const",
+      "tokens": 104,
+      "firstFile": {
+        "name": "controllers\\reports.controller.js",
+        "start": 201,
+        "end": 211,
+        "startLoc": {
+          "line": 201,
+          "column": 35,
+          "position": 1806
+        },
+        "endLoc": {
+          "line": 211,
+          "column": 8,
+          "position": 1910
+        }
+      },
+      "secondFile": {
+        "name": "controllers\\reports.controller.js",
+        "start": 182,
+        "end": 192,
+        "startLoc": {
+          "line": 182,
+          "column": 28,
+          "position": 1646
+        },
+        "endLoc": {
+          "line": 192,
+          "column": 6,
+          "position": 1750
+        }
+      }
+    },
+    {
+      "format": "javascript",
+      "lines": 10,
+      "fragment": "= catchAsync(async (req, res, next) => {\r\n  const project = await Project.findById(req.params.id);\r\n\r\n  if (!project) {\r\n    return next(new AppError(\"No project found with that ID.\", 404));\r\n  }\r\n\r\n  if (project.student.toString() !== req.auth.userId) {\r\n    return next(\r\n      new AppError(\"You are not authorized to delete this project.\"",
+      "tokens": 116,
+      "firstFile": {
+        "name": "controllers\\project.js",
+        "start": 120,
+        "end": 129,
+        "startLoc": {
+          "line": 120,
+          "column": 28,
+          "position": 1092
+        },
+        "endLoc": {
+          "line": 129,
+          "column": 68,
+          "position": 1208
+        }
+      },
+      "secondFile": {
+        "name": "controllers\\project.js",
+        "start": 90,
+        "end": 99,
+        "startLoc": {
+          "line": 90,
+          "column": 28,
+          "position": 834
+        },
+        "endLoc": {
+          "line": 99,
+          "column": 68,
+          "position": 950
+        }
+      }
+    },
+    {
+      "format": "javascript",
+      "lines": 11,
+      "fragment": "= catchAsync(async (req, res, next) => {\r\n  const supervisorId = req.auth.userId;\r\n\r\n  const projects = await Project.find({\r\n    $or: [\r\n      { universitySupervisor: supervisorId },\r\n      { companySupervisor: supervisorId },\r\n    ],\r\n  }).populate(\"student\", \"email\");\r\n\r\n  const",
+      "tokens": 107,
+      "firstFile": {
+        "name": "controllers\\dashboard.js",
+        "start": 57,
+        "end": 67,
+        "startLoc": {
+          "line": 57,
+          "column": 37,
+          "position": 600
+        },
+        "endLoc": {
+          "line": 67,
+          "column": 8,
+          "position": 707
+        }
+      },
+      "secondFile": {
+        "name": "controllers\\project.js",
+        "start": 71,
+        "end": 81,
+        "startLoc": {
+          "line": 71,
+          "column": 36,
+          "position": 661
+        },
+        "endLoc": {
+          "line": 81,
+          "column": 6,
+          "position": 768
+        }
+      }
+    }
+  ]
+}

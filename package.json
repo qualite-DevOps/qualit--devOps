@@ -4,7 +4,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "cross-env TZ=UTC node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
     "dev": "nodemon server.js",
     "start": "node server.js"
   },
@@ -13,19 +13,29 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "all": "^0.0.0",
     "bcrypt": "^6.0.0",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
+    "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.2",
-    "mongodb": "^7.0.0",
-    "mongoose": "^8.19.1",
+    "mongoose": "^9.13.6",
     "multer": "^2.0.2",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
     "zod": "^4.1.12"
   },
+  "overrides": {
+    "swagger-jsdoc": {
+      "glob": "14.0.9"
+    }
+  },
   "devDependencies": {
-    "nodemon": "^3.1.10"
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "c8": "^12.0.0",
+    "cross-env": "^10.1.0",
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.10",
+    "supertest": "^7.3.2"
   }
 }

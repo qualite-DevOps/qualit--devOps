@@ -1,5 +1,12 @@
 import multer from "multer";
 import path from "path";
+import { randomUUID } from "node:crypto";
+
+// Génère un nom de fichier imprévisible et unique (hotspot S2245).
+export const buildUniqueFilename = (originalname) => {
+  const ext = path.extname(originalname);
+  return `${Date.now()}_${randomUUID()}${ext}`;
+};
 
 // -----------------------------
 // 1) Storage : où enregistrer ?
@@ -9,9 +16,7 @@ const storage = multer.diskStorage({
     cb(null, "storage/uploads"); // dossier où on stocke les fichiers
   },
   filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname);
-    const uniqueName = `${Date.now()}_${Math.round(Math.random() * 1e9)}${ext}`;
-    cb(null, uniqueName);
+    cb(null, buildUniqueFilename(file.originalname));
   },
 });
 
@@ -38,8 +43,12 @@ const fileFilter = (req, file, cb) => {
 // -----------------------------
 // 3) Limits : taille max
 // -----------------------------
-const limits = {
-  fileSize: 10 * 1024 * 1024, // max 10 MB
+export const uploadLimits = {
+  fileSize: 10 * 1024 * 1024, // 10 MiB
+  files: 1,
+  fields: 3, // projectId, version, notes
+  parts: 4, // 3 champs texte + 1 fichier
+  fieldSize: 1024, // 1 KiB max par champ texte
 };
 
 // -----------------------------
@@ -48,7 +57,7 @@ const limits = {
 const upload = multer({
   storage,
   fileFilter,
-  limits,
+  limits: uploadLimits,
 });
 
 export default upload;

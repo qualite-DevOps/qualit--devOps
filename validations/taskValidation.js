@@ -1,8 +1,5 @@
 import { z } from "zod";
-
-const mongoIdSchema = z
-  .string()
-  .regex(/^[0-9a-fA-F]{24}$/, "Invalid ID format");
+import { objectId } from "./common.js";
 
 // CREATE TASK
 export const createTaskSchema = z.object({
@@ -37,9 +34,9 @@ export const changeStatusSchema = z.object({
 
 // PARAM VALIDATION
 export const userStoryParamSchema = z.object({
-  id_userstory: mongoIdSchema,
+  id_userstory: objectId(),
 });
 
 export const taskIdParamSchema = z.object({
-  id_task: mongoIdSchema,
+  id_task: objectId(),
 });

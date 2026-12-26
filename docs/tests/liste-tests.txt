@@ -1,0 +1,300 @@
+# Liste des tests Jest du projet PFE Tracker Backend
+# Fichier encodé en UTF-8. Généré à partir des fichiers de tests présents dans tests/.
+# Format : chemin:ligne: déclaration du test
+# Les tests test.each sont exécutés plusieurs fois (un cas par valeur).
+
+## tests/integration/app.test.js
+tests/integration/app.test.js:5: test("GET / doit retourner un message de bienvenue", async () => {
+
+## tests/integration/auth-flow.test.js
+tests/integration/auth-flow.test.js:6: test("Accès sans jeton → 401", async () => {
+tests/integration/auth-flow.test.js:15: test("Requête POST /api/auth/signin sans données → 400", async () => {
+
+## tests/integration/health.test.js
+tests/integration/health.test.js:17: test("base connectee -> 200 { status: 'ok' }", async () => {
+tests/integration/health.test.js:26: test("base non connectee -> 503 { status: 'unavailable' } sans information interne", async () => {
+
+## tests/integration/imports-casse.test.js
+tests/integration/imports-casse.test.js:6: test('tous les imports relatifs doivent correspondre a des fichiers suivis (casse comprise)', () => {
+
+## tests/integration/jwt-errors.test.js
+tests/integration/jwt-errors.test.js:17: test("jeton absent -> 401", async () => {
+tests/integration/jwt-errors.test.js:25: test("jeton malforme -> 401", async () => {
+tests/integration/jwt-errors.test.js:35: test("jeton expire -> 401", async () => {
+tests/integration/jwt-errors.test.js:54: test("signature invalide -> 401", async () => {
+
+## tests/integration/project-flow.test.js
+tests/integration/project-flow.test.js:9: test("Étudiant crée un projet → 201 (code source vérifié)", () => {
+tests/integration/project-flow.test.js:19: test("Second projet du même étudiant → 409 (code source vérifié)", () => {
+tests/integration/project-flow.test.js:26: test("Autre étudiant tente PATCH → 403 (code source vérifié)", () => {
+tests/integration/project-flow.test.js:36: test("Superviseur non rattaché GET → 403 (code source vérifié)", () => {
+
+## tests/unit/accessControl.test.js
+tests/unit/accessControl.test.js:12: test("accepts the student of the project", () => {
+tests/unit/accessControl.test.js:16: test("accepts the company supervisor of the project", () => {
+tests/unit/accessControl.test.js:20: test("accepts the university supervisor of the project", () => {
+tests/unit/accessControl.test.js:26: test("rejects a student who is not the project student", () => {
+tests/unit/accessControl.test.js:30: test("rejects a supervisor assigned to another project", () => {
+tests/unit/accessControl.test.js:37: test("rejects when the project has no supervisor assigned", () => {
+tests/unit/accessControl.test.js:43: test("rejects a missing project or an unknown role", () => {
+tests/unit/accessControl.test.js:48: test("compares populated ObjectId-like references by string value", () => {
+tests/unit/accessControl.test.js:55: test("returns the project through userStory -> sprint -> project", () => {
+tests/unit/accessControl.test.js:61: test("returns a minimal project when only the id is populated", () => {
+tests/unit/accessControl.test.js:66: test("returns null when the chain is broken", () => {
+
+## tests/unit/appError.test.js
+tests/unit/appError.test.js:5: test('should preserve the error message', () => {
+tests/unit/appError.test.js:11: test('should preserve the HTTP status code', () => {
+tests/unit/appError.test.js:17: test('should set isOperational to true', () => {
+tests/unit/appError.test.js:23: test('should be an instance of Error', () => {
+
+## tests/unit/authMiddleware.test.js
+tests/unit/authMiddleware.test.js:30: test("rejects a request without a token with 401", async () => {
+tests/unit/authMiddleware.test.js:38: test("rejects an expired token with 401 instead of a 500", async () => {
+tests/unit/authMiddleware.test.js:47: test("rejects a malformed token with 401", async () => {
+tests/unit/authMiddleware.test.js:54: test("rejects a token signed with another secret with 401", async () => {
+tests/unit/authMiddleware.test.js:62: test("rejects a token without a userId with 401", async () => {
+tests/unit/authMiddleware.test.js:70: test("rejects a token whose user no longer exists with 404", async () => {
+tests/unit/authMiddleware.test.js:79: test("authenticates a valid token and exposes userId and role", async () => {
+
+## tests/unit/catchAsync.test.js
+tests/unit/catchAsync.test.js:5: test('should pass req, res and next to the wrapped function', () => {
+tests/unit/catchAsync.test.js:17: test('should forward asynchronous errors to next', async () => {
+tests/unit/catchAsync.test.js:30: test('should not call next when the wrapped function succeeds', async () => {
+
+## tests/unit/errorHandler.test.js
+tests/unit/errorHandler.test.js:22: test("maps an expired JWT error to 401", () => {
+tests/unit/errorHandler.test.js:36: test("maps a malformed or invalid JWT error to 401", () => {
+tests/unit/errorHandler.test.js:50: test("keeps the status code of an AppError", () => {
+tests/unit/errorHandler.test.js:62: test("maps a Mongoose CastError to 400", () => {
+tests/unit/errorHandler.test.js:80: test("falls back to 500 for unexpected errors", () => {
+
+## tests/unit/healthController.test.js
+tests/unit/healthController.test.js:31: test("readyState = 1 -> 200 et { status: 'ok' }", async () => {
+tests/unit/healthController.test.js:40: test.each([0, 2, 3])(
+
+## tests/unit/meetingController.test.js
+tests/unit/meetingController.test.js:102: test("creates a meeting linked to the student's own project", async () => {
+tests/unit/meetingController.test.js:123: test("rejects a userStory belonging to another project", async () => {
+tests/unit/meetingController.test.js:136: test("rejects a task belonging to another project", async () => {
+tests/unit/meetingController.test.js:150: test("rejects a userStory and a task from two different projects", async () => {
+tests/unit/meetingController.test.js:178: test("rejects a userStory that is not linked to any project", async () => {
+tests/unit/meetingController.test.js:191: test("still creates a meeting without any project link", async () => {
+tests/unit/meetingController.test.js:204: test("scopes the list to the student's own meetings and project", async () => {
+tests/unit/meetingController.test.js:222: test("scopes the list to the supervisor's projects", async () => {
+tests/unit/meetingController.test.js:231: test("still returns the meetings the user created outside a project", async () => {
+tests/unit/meetingController.test.js:243: test("returns the meeting to its owner", async () => {
+tests/unit/meetingController.test.js:256: test("forbids reading a meeting of another user", async () => {
+tests/unit/meetingController.test.js:279: test("allows the supervisor of the meeting's project to read it", async () => {
+tests/unit/meetingController.test.js:303: test("returns 404 for an unknown or malformed id", async () => {
+tests/unit/meetingController.test.js:321: test("forbids updating another user's meeting", async () => {
+tests/unit/meetingController.test.js:334: test("forbids moving an owned meeting to another project", async () => {
+tests/unit/meetingController.test.js:349: test("forbids moving an owned meeting to another project through its task", async () => {
+tests/unit/meetingController.test.js:365: test("rejects a new userStory inconsistent with the existing task", async () => {
+tests/unit/meetingController.test.js:399: test("allows moving an owned meeting to another userStory of the same project", async () => {
+tests/unit/meetingController.test.js:420: test("updates an owned meeting and drops protected fields", async () => {
+tests/unit/meetingController.test.js:447: test("forbids deleting another user's meeting", async () => {
+tests/unit/meetingController.test.js:459: test("deletes an owned meeting", async () => {
+
+## tests/unit/meetingModel.test.js
+tests/unit/meetingModel.test.js:13: test("keeps validationComment instead of silently dropping it", () => {
+tests/unit/meetingModel.test.js:28: test("defaults isValidated to false and validationComment to undefined", () => {
+
+## tests/unit/projectValidation.test.js
+tests/unit/projectValidation.test.js:18: test('should accept valid project data', () => {
+tests/unit/projectValidation.test.js:22: test('should reject a title shorter than 3 characters', () => {
+tests/unit/projectValidation.test.js:30: test('should reject a description shorter than 10 characters', () => {
+tests/unit/projectValidation.test.js:38: test('should reject an invalid MongoDB supervisor ID', () => {
+tests/unit/projectValidation.test.js:46: test('should reject an end date before the start date', () => {
+tests/unit/projectValidation.test.js:55: test('should convert date strings into Date objects', () => {
+tests/unit/projectValidation.test.js:64: test('should accept a partial update', () => {
+tests/unit/projectValidation.test.js:71: test('should accept an empty update object', () => {
+tests/unit/projectValidation.test.js:75: test('should reject an invalid title', () => {
+tests/unit/projectValidation.test.js:81: test('should reject an invalid supervisor ID', () => {
+tests/unit/projectValidation.test.js:91: test('should accept a valid MongoDB ID', () => {
+tests/unit/projectValidation.test.js:99: test('should reject an invalid MongoDB ID', () => {
+
+## tests/unit/reportCalculs.test.js
+tests/unit/reportCalculs.test.js:4: test("cas nominal : userStory avec tâches mélangées", () => {
+tests/unit/reportCalculs.test.js:30: test("cas liste vide de tâches", () => {
+tests/unit/reportCalculs.test.js:47: test("toutes les tâches Done", () => {
+tests/unit/reportCalculs.test.js:70: test("toutes les tâches ToDo", () => {
+tests/unit/reportCalculs.test.js:92: test("toutes les tâches InProgress", () => {
+tests/unit/reportCalculs.test.js:114: test("toutes les tâches Standby", () => {
+tests/unit/reportCalculs.test.js:136: test("calcul manuel justifié : 3 tâches sur 4 Done → 75%", () => {
+tests/unit/reportCalculs.test.js:159: test("cas nominal : sprint avec user stories mélangées", () => {
+tests/unit/reportCalculs.test.js:197: test("sprint vide", () => {
+tests/unit/reportCalculs.test.js:216: test("toutes les user stories complètes", () => {
+tests/unit/reportCalculs.test.js:249: test("mélange de statuts ToDo/InProgress/Standby/Done dans une US", () => {
+tests/unit/reportCalculs.test.js:278: test("calcul manuel justifié : sprint 2 US, 4 tasks dont 2 Done → 50%", () => {
+tests/unit/reportCalculs.test.js:312: test("cas nominal : projet avec sprints mélangés", () => {
+tests/unit/reportCalculs.test.js:362: test("projet vide", () => {
+tests/unit/reportCalculs.test.js:381: test("tous les sprints complets", () => {
+tests/unit/reportCalculs.test.js:429: test("mélange de statuts de sprint", () => {
+tests/unit/reportCalculs.test.js:465: test("calcul manuel justifié : 2 sprints, 1 complet, 3 user stories dont 2 complètes → proportions variables", () => {
+
+## tests/unit/reportGeneration.test.js
+tests/unit/reportGeneration.test.js:127: test("génère du HTML avec le titre du sprint, le pourcentage et le nombre de Done", async () => {
+tests/unit/reportGeneration.test.js:148: test("sprint introuvable → erreur 'Sprint introuvable ou non associé à ce projet' propagée", async () => {
+tests/unit/reportGeneration.test.js:160: test("projet sans sprint (liste vide) → pas de NaN dans le HTML", async () => {
+tests/unit/reportGeneration.test.js:190: test("génère du HTML avec le titre du projet, le pourcentage et le nombre de Done", async () => {
+tests/unit/reportGeneration.test.js:212: test("projet sans sprint (liste vide) → pas de NaN dans le HTML", async () => {
+
+## tests/unit/reportStats.test.js
+tests/unit/reportStats.test.js:9: test('should calculate task statistics correctly', () => {
+tests/unit/reportStats.test.js:31: test('should return zero progress for an empty task list', () => {
+tests/unit/reportStats.test.js:39: test('should consider a user story completed when all tasks are Done', () => {
+tests/unit/reportStats.test.js:48: test('should handle a missing tasks property', () => {
+tests/unit/reportStats.test.js:58: test('should calculate sprint statistics correctly', () => {
+tests/unit/reportStats.test.js:76: test('should return zero statistics for an empty sprint', () => {
+tests/unit/reportStats.test.js:85: test('should handle a missing userStories property', () => {
+tests/unit/reportStats.test.js:95: test('should calculate project statistics correctly', () => {
+tests/unit/reportStats.test.js:125: test('should return zero statistics for an empty project', () => {
+tests/unit/reportStats.test.js:134: test('should handle a missing sprints property', () => {
+
+## tests/unit/reportsAccess.test.js
+tests/unit/reportsAccess.test.js:66: test.each(["student", "university_supervisor", "company_supervisor"])(
+tests/unit/reportsAccess.test.js:75: test("forbids any other role", async () => {
+tests/unit/reportsAccess.test.js:81: test("forbids an unauthenticated request", async () => {
+tests/unit/reportsAccess.test.js:97: test("returns the versions to the student of the project", async () => {
+tests/unit/reportsAccess.test.js:112: test.each(["university_supervisor", "company_supervisor"])(
+tests/unit/reportsAccess.test.js:131: test("still forbids a user who is not a member of the project", async () => {
+tests/unit/reportsAccess.test.js:143: test("returns 404 for an unknown project", async () => {
+
+## tests/unit/reportsValidation.test.js
+tests/unit/reportsValidation.test.js:9: test('should accept valid upload data', () => {
+tests/unit/reportsValidation.test.js:19: test('should accept upload data without optional notes', () => {
+tests/unit/reportsValidation.test.js:28: test('should reject an empty projectId', () => {
+tests/unit/reportsValidation.test.js:34: test('should reject an empty version', () => {
+tests/unit/reportsValidation.test.js:40: test('should reject missing body', () => {
+tests/unit/reportsValidation.test.js:46: test('should accept valid sprint report data', () => {
+tests/unit/reportsValidation.test.js:53: test('should reject an empty sprintId', () => {
+tests/unit/reportsValidation.test.js:60: test('should reject an empty projectId', () => {
+tests/unit/reportsValidation.test.js:67: test('should reject missing params', () => {
+tests/unit/reportsValidation.test.js:73: test('should reject missing body', () => {
+tests/unit/reportsValidation.test.js:81: test('should accept a valid projectId', () => {
+tests/unit/reportsValidation.test.js:87: test('should reject an empty projectId', () => {
+tests/unit/reportsValidation.test.js:93: test('should reject missing params', () => {
+
+## tests/unit/signupRole.test.js
+tests/unit/signupRole.test.js:32: test("ignores a supervisor role sent in the body and creates a student", async () => {
+tests/unit/signupRole.test.js:50: test("forces the student role even when no role is provided", async () => {
+tests/unit/signupRole.test.js:58: test("rejects every privileged role by creating a student account", async () => {
+
+## tests/unit/sprintValidation.test.js
+tests/unit/sprintValidation.test.js:20: test('should accept valid sprint data', () => {
+tests/unit/sprintValidation.test.js:24: test('should trim whitespace from the title', () => {
+tests/unit/sprintValidation.test.js:33: test('should reject a title shorter than 3 characters', () => {
+tests/unit/sprintValidation.test.js:39: test('should reject an end date before the start date', () => {
+tests/unit/sprintValidation.test.js:49: test('should apply default status and user stories', () => {
+tests/unit/sprintValidation.test.js:61: test('should reject an invalid user story ID', () => {
+tests/unit/sprintValidation.test.js:70: test('should reject an unsupported status', () => {
+tests/unit/sprintValidation.test.js:81: test('should accept a partial update', () => {
+tests/unit/sprintValidation.test.js:87: test('should accept an empty update', () => {
+tests/unit/sprintValidation.test.js:91: test('should reject a title shorter than 3 characters', () => {
+tests/unit/sprintValidation.test.js:97: test('should reject an invalid status', () => {
+tests/unit/sprintValidation.test.js:103: test('should reject an end date before the start date', () => {
+tests/unit/sprintValidation.test.js:112: test('should accept a single date without the other date', () => {
+tests/unit/sprintValidation.test.js:122: test('should accept a valid MongoDB ID', () => {
+tests/unit/sprintValidation.test.js:130: test('should reject an invalid MongoDB ID', () => {
+tests/unit/sprintValidation.test.js:136: test('should accept a valid project ID', () => {
+tests/unit/sprintValidation.test.js:144: test('should reject an invalid project ID', () => {
+tests/unit/sprintValidation.test.js:152: test('should accept a valid sprint ID', () => {
+tests/unit/sprintValidation.test.js:160: test('should reject an invalid sprint ID', () => {
+
+## tests/unit/taskValidation.test.js
+tests/unit/taskValidation.test.js:19: test('should accept valid task data', () => {
+tests/unit/taskValidation.test.js:23: test('should reject a title shorter than 3 characters', () => {
+tests/unit/taskValidation.test.js:29: test('should accept a description of 5 characters', () => {
+tests/unit/taskValidation.test.js:38: test('should reject an invalid task status', () => {
+tests/unit/taskValidation.test.js:44: test('should reject negative estimated hours', () => {
+tests/unit/taskValidation.test.js:53: test('should reject negative actual hours', () => {
+tests/unit/taskValidation.test.js:64: test('should accept a partial update', () => {
+tests/unit/taskValidation.test.js:70: test('should accept an optional comment', () => {
+tests/unit/taskValidation.test.js:76: test('should reject a description shorter than 10 characters', () => {
+tests/unit/taskValidation.test.js:82: test('should reject an invalid status', () => {
+tests/unit/taskValidation.test.js:90: test('should accept a valid status change', () => {
+tests/unit/taskValidation.test.js:96: test('should reject a missing status', () => {
+tests/unit/taskValidation.test.js:100: test('should reject an unsupported status', () => {
+tests/unit/taskValidation.test.js:108: test('should accept a valid user story ID', () => {
+tests/unit/taskValidation.test.js:116: test('should reject an invalid user story ID', () => {
+tests/unit/taskValidation.test.js:124: test('should accept a valid task ID', () => {
+tests/unit/taskValidation.test.js:132: test('should reject an invalid task ID', () => {
+
+## tests/unit/userEmailRegex.test.js
+tests/unit/userEmailRegex.test.js:93: test("le schéma expose une RegExp de validation de l'email", () => {
+tests/unit/userEmailRegex.test.js:101: test("l'ambiguité [.-]?\\w+ à l'origine du ReDoS a été retirée", () => {
+tests/unit/userEmailRegex.test.js:108: test.each(EMAILS_VALIDES)('accepte %p', (email) => {
+tests/unit/userEmailRegex.test.js:112: test.each(EMAILS_INVALIDES)('refuse %p', (email) => {
+tests/unit/userEmailRegex.test.js:118: test('le corpus représentatif est jugé à l’identique', () => {
+tests/unit/userEmailRegex.test.js:126: test('les combinaisons générées local@domaine sont jugées à l’identique', () => {
+tests/unit/userEmailRegex.test.js:147: test("l'ancienne expression croît de façon explosive (preuve du risque)", () => {
+tests/unit/userEmailRegex.test.js:155: test("la nouvelle expression reste sous 50 ms sur une entrée hostile", () => {
+tests/unit/userEmailRegex.test.js:165: test('la nouvelle expression reste linéaire quand la taille double', () => {
+tests/unit/userEmailRegex.test.js:174: test('un domaine pointillé long est traité rapidement', () => {
+
+## tests/unit/userStoryValidation.test.js
+tests/unit/userStoryValidation.test.js:17: test('should accept a valid MongoDB ObjectId', () => {
+tests/unit/userStoryValidation.test.js:21: test('should reject an ID with an invalid length', () => {
+tests/unit/userStoryValidation.test.js:25: test('should reject an ID containing non-hexadecimal characters', () => {
+tests/unit/userStoryValidation.test.js:31: test('should accept valid user story data', () => {
+tests/unit/userStoryValidation.test.js:35: test('should reject a missing name', () => {
+tests/unit/userStoryValidation.test.js:40: test('should reject a missing description', () => {
+tests/unit/userStoryValidation.test.js:45: test('should reject a priority below 1', () => {
+tests/unit/userStoryValidation.test.js:49: test('should reject a priority above 5', () => {
+tests/unit/userStoryValidation.test.js:53: test('should reject a non-integer priority', () => {
+tests/unit/userStoryValidation.test.js:57: test('should reject an unsupported status', () => {
+tests/unit/userStoryValidation.test.js:61: test('should accept an omitted optional status', () => {
+tests/unit/userStoryValidation.test.js:68: test('should accept a partial update', () => {
+tests/unit/userStoryValidation.test.js:72: test('should accept an empty update', () => {
+tests/unit/userStoryValidation.test.js:76: test('should reject a priority below 1', () => {
+tests/unit/userStoryValidation.test.js:80: test('should reject a priority above 5', () => {
+tests/unit/userStoryValidation.test.js:84: test('should reject a non-integer priority', () => {
+tests/unit/userStoryValidation.test.js:88: test('should reject an unsupported status', () => {
+tests/unit/userStoryValidation.test.js:94: test('should accept three valid MongoDB IDs', () => {
+tests/unit/userStoryValidation.test.js:102: test('should reject an invalid project ID', () => {
+tests/unit/userStoryValidation.test.js:110: test('should reject an invalid sprint ID', () => {
+tests/unit/userStoryValidation.test.js:118: test('should reject an invalid user story ID', () => {
+
+## tests/unit/userValidation.test.js
+tests/unit/userValidation.test.js:5: test('should accept valid signup data', () => {
+tests/unit/userValidation.test.js:15: test('should reject an invalid email', () => {
+tests/unit/userValidation.test.js:25: test('should reject a password shorter than 6 characters', () => {
+tests/unit/userValidation.test.js:35: test('should reject an unsupported role', () => {
+tests/unit/userValidation.test.js:45: test('should reject a self-assigned company supervisor role (SEC-05)', () => {
+tests/unit/userValidation.test.js:55: test('should reject a self-assigned university supervisor role (SEC-05)', () => {
+tests/unit/userValidation.test.js:65: test('should still accept the student role', () => {
+tests/unit/userValidation.test.js:77: test('should accept valid signin data', () => {
+tests/unit/userValidation.test.js:86: test('should reject an empty password', () => {
+tests/unit/userValidation.test.js:95: test('should reject an invalid email', () => {
+
+## tests/unit/validationController.test.js
+tests/unit/validationController.test.js:98: test("rejects a meeting that belongs to another project", async () => {
+tests/unit/validationController.test.js:113: test("rejects an unknown meeting with 404", async () => {
+tests/unit/validationController.test.js:126: test("rejects a malformed meeting id with 404 without hitting the database", async () => {
+tests/unit/validationController.test.js:138: test("rejects a meeting that is not linked to any project", async () => {
+tests/unit/validationController.test.js:151: test("accepts a meeting of the same project", async () => {
+tests/unit/validationController.test.js:173: test("forbids a supervisor who is not a member of the task's project", async () => {
+tests/unit/validationController.test.js:193: test("forbids a non-member from reading the validations", async () => {
+tests/unit/validationController.test.js:207: test("returns the validations to a supervisor of the project", async () => {
+tests/unit/validationController.test.js:223: test("returns 404 for an unknown task", async () => {
+tests/unit/validationController.test.js:236: test("derives the project from the meeting's task instead of meeting.project", async () => {
+tests/unit/validationController.test.js:264: test("derives the project from the meeting's userStory", async () => {
+tests/unit/validationController.test.js:288: test("marks the meeting as validated and stores the comment", async () => {
+tests/unit/validationController.test.js:315: test("validates a meeting without a comment and keeps isValidated true", async () => {
+tests/unit/validationController.test.js:340: test("forbids a university supervisor of another project", async () => {
+tests/unit/validationController.test.js:361: test("returns 400 when the meeting is not linked to a project", async () => {
+
+# Note : tests/unit/test_newman_assainir.py est un script Python, pas un test Jest.
+# Note : tests/api/fiabilite.postman_collection.json et tests/performance/k6-fiabilite.js ne sont pas exécutés par Jest.
+
+# --- Références obsolètes retirées lors de la mise à jour P12 ---
+# Ancienne liste (encodée en UTF-16) : 123 entrées de test sur 13 fichiers (125 lignes non vides). Vérification faite contre le code actuel :
+# - tests/unit/errorHandler.test.js : les 11 tests d'origine (ZodError, ValidationError mongoose,
+#   doublons 11000, JsonWebTokenError, TokenExpiredError, NotBeforeError, erreur inconnue, AppError)
+#   n'existent plus. Le fichier contient maintenant 5 tests (lignes 22, 36, 50, 62, 80).
+# - tests/unit/userValidation.test.js : lignes déplacées et cas modifiés (SEC-05). Les cas
+#   'should accept valid signin data', 'should reject an empty password' et 'should reject an invalid email'
+#   existent toujours (lignes 77, 86, 95).
+# - Fichiers présents dans l'ancienne liste : 13 fichiers de tests.
+# - Fichiers de tests actuels absents de l'ancienne liste : voir la liste ci-dessus.

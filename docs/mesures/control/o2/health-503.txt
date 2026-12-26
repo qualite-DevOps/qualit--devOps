@@ -1,0 +1,17 @@
+# Verification /health — base coupee (conteneur MongoDB arrete)
+date: 2026-12-25T16:59:41+01:00
+commande: curl -i http://127.0.0.1:5002/health
+application: /home/oumay/mesures-o2/app (copie de feature/oumayma-control-o1-o3, commit 8236633)
+base: mongodb://127.0.0.1:27018/pfe_tracker_o2_health
+node: v22.19.0
+--- sortie brute ---
+HTTP/1.1 503 Service Unavailable
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 24
+ETag: W/"18-LBCk8AUyxWRHlNU0M3rkMOn1Li8"
+Date: Fri, 25 Dec 2026 15:59:41 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"unavailable"}

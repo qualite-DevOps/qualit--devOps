@@ -1,8 +1,5 @@
 import { z } from "zod";
-
-const mongoIdSchema = z
-  .string()
-  .regex(/^[0-9a-fA-F]{24}$/, "Invalid ID format");
+import { objectId } from "./common.js";
 
 // POST /api/project
 export const createProjectSchema = z
@@ -17,8 +14,8 @@ export const createProjectSchema = z
     startDate: z.coerce.date({ required_error: "Start date is required" }), // z.coerce.date() converts date string into date object
     endDate: z.coerce.date({ required_error: "End date is required" }),
 
-    universitySupervisor: mongoIdSchema,
-    companySupervisor: mongoIdSchema,
+    universitySupervisor: objectId(),
+    companySupervisor: objectId(),
   })
   .refine((data) => data.endDate > data.startDate, {
     message: "End date must be after start date",
@@ -35,12 +32,12 @@ export const updateProjectSchema = z
       .optional(),
     startDate: z.coerce.date().optional(),
     endDate: z.coerce.date().optional(),
-    universitySupervisor: mongoIdSchema.optional(),
-    companySupervisor: mongoIdSchema.optional(),
+    universitySupervisor: objectId().optional(),
+    companySupervisor: objectId().optional(),
   })
   .partial(); // makes all fields optional
 
 // validating URL parameters (/:id etc.)
 export const paramIdSchema = z.object({
-  id: mongoIdSchema,
+  id: objectId(),
 });

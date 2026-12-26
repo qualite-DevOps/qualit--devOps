@@ -1,0 +1,257 @@
+{
+  "statut_provisoire": "PROVISOIRE — sortie de test O5, hors docs/mesures/v1/, ne pas utiliser comme résultat V1 officiel.",
+  "date_calcul": "2026-12-25T19:02:58.441147Z",
+  "branche": "develop",
+  "periode": {
+    "debut": "2026-12-24",
+    "fin": "2026-12-25",
+    "bornes": "UTC, bornes incluses"
+  },
+  "depot": "qualite-DevOps/qualit--devOps",
+  "workflow_cd": "cd.yml",
+  "commit_vers_fusion": {
+    "methode": "methode V0 (lead-time.py) : plus ancien commit de la branche fusionnee -> date de fusion",
+    "source": "historique Git local",
+    "fusions_avec_delai": 11,
+    "fusions_sans_delai": 0,
+    "valeur_mediane_h": 0.52,
+    "valeur_moyenne_h": 1.0,
+    "valeur_min_h": 0.06,
+    "valeur_max_h": 4.7,
+    "part_sous_24h_pct": 100.0,
+    "details": [
+      {
+        "merge": "e8c384f",
+        "merge_sha": "e8c384f2b612e97a85216adb138a431ff41ca18e",
+        "sujet": "Merge pull request #58 from qualite-DevOps/docs/emna-control",
+        "date_fusion": "2026-12-25T18:19:20Z",
+        "commits_branche": 1,
+        "premier_commit": "02cec1c",
+        "premier_commit_date": "2026-12-25T17:41:06Z",
+        "delai_h": 0.64,
+        "note": null
+      },
+      {
+        "merge": "c54de6c",
+        "merge_sha": "c54de6ca76989d35c0e2ce2c9ee27cfabeaee073",
+        "sujet": "Merge pull request #57 from qualite-DevOps/feature/oumayma-control",
+        "date_fusion": "2026-12-25T18:03:01Z",
+        "commits_branche": 11,
+        "premier_commit": "dc67a71",
+        "premier_commit_date": "2026-12-25T15:29:14Z",
+        "delai_h": 2.56,
+        "note": null
+      },
+      {
+        "merge": "5d32a89",
+        "merge_sha": "5d32a896f312f21c509c32df5a1c44449c202e3a",
+        "sujet": "Merge pull request #54 from qualite-DevOps/docs/emna-control",
+        "date_fusion": "2026-12-25T16:34:53Z",
+        "commits_branche": 2,
+        "premier_commit": "8faacc9",
+        "premier_commit_date": "2026-12-25T16:08:01Z",
+        "delai_h": 0.45,
+        "note": null
+      },
+      {
+        "merge": "d913acd",
+        "merge_sha": "d913acd7e1d1f082a0231871273636af32a09bb4",
+        "sujet": "Merge pull request #51 from qualite-DevOps/ci/mahran-quality-gate",
+        "date_fusion": "2026-12-24T22:38:24Z",
+        "commits_branche": 1,
+        "premier_commit": "25a81f4",
+        "premier_commit_date": "2026-12-24T22:07:13Z",
+        "delai_h": 0.52,
+        "note": null
+      },
+      {
+        "merge": "426f362",
+        "merge_sha": "426f3626d1293232260d57fd9abcd66a6da89ed1",
+        "sujet": "Merge pull request #46 from qualite-DevOps/ci/mahran-quality-gate",
+        "date_fusion": "2026-12-24T21:07:10Z",
+        "commits_branche": 1,
+        "premier_commit": "54a38c1",
+        "premier_commit_date": "2026-12-24T16:24:53Z",
+        "delai_h": 4.7,
+        "note": null
+      },
+      {
+        "merge": "520a05a",
+        "merge_sha": "520a05a35135524fac61594b4f900273c57920d4",
+        "sujet": "Merge pull request #43 from qualite-DevOps/refactor/mahran-complexity",
+        "date_fusion": "2026-12-24T15:09:06Z",
+        "commits_branche": 5,
+        "premier_commit": "f2ece5a",
+        "premier_commit_date": "2026-12-24T14:29:08Z",
+        "delai_h": 0.67,
+        "note": null
+      },
+      {
+        "merge": "22331d8",
+        "merge_sha": "22331d84a873aa3f4807eafe857bc4d78d7a8470",
+        "sujet": "Merge pull request #42 from qualite-DevOps/refactor/mahran-validators",
+        "date_fusion": "2026-12-24T14:21:00Z",
+        "commits_branche": 5,
+        "premier_commit": "d985a85",
+        "premier_commit_date": "2026-12-24T13:22:40Z",
+        "delai_h": 0.97,
+        "note": null
+      },
+      {
+        "merge": "9d5d05f",
+        "merge_sha": "9d5d05f63f6922a034f94b617f43ae33243bc372",
+        "sujet": "Merge pull request #41 from qualite-DevOps/feature/mahran-cd",
+        "date_fusion": "2026-12-24T12:59:43Z",
+        "commits_branche": 1,
+        "premier_commit": "48b0c96",
+        "premier_commit_date": "2026-12-24T12:53:35Z",
+        "delai_h": 0.1,
+        "note": null
+      },
+      {
+        "merge": "5075f19",
+        "merge_sha": "5075f197d3b3cd32868a5133395549abd5d7aea3",
+        "sujet": "Merge pull request #40 from qualite-DevOps/feature/mahran-cd",
+        "date_fusion": "2026-12-24T12:44:34Z",
+        "commits_branche": 1,
+        "premier_commit": "16f1547",
+        "premier_commit_date": "2026-12-24T12:32:18Z",
+        "delai_h": 0.2,
+        "note": null
+      },
+      {
+        "merge": "5dad6bf",
+        "merge_sha": "5dad6bfcf77004d92d0efabf0e69137904a8cc04",
+        "sujet": "Merge pull request #38 from qualite-DevOps/feature/mahran-cd",
+        "date_fusion": "2026-12-24T12:16:59Z",
+        "commits_branche": 1,
+        "premier_commit": "a7595fb",
+        "premier_commit_date": "2026-12-24T12:11:06Z",
+        "delai_h": 0.1,
+        "note": null
+      },
+      {
+        "merge": "0f61e8e",
+        "merge_sha": "0f61e8e414c51bb75eaeffa4172d84ddd1f2f9e8",
+        "sujet": "Merge pull request #37 from qualite-DevOps/feature/mahran-cd",
+        "date_fusion": "2026-12-24T11:49:32Z",
+        "commits_branche": 1,
+        "premier_commit": "4b486a3",
+        "premier_commit_date": "2026-12-24T11:46:06Z",
+        "delai_h": 0.06,
+        "note": null
+      }
+    ]
+  },
+  "commit_vers_staging": {
+    "methode": "date du commit deploye -> fin du job staging (ou fin du run) pour les runs cd.yml reussis",
+    "source": "GitHub Actions (gh run list / gh api)",
+    "runs_reussis_avec_delai": 8,
+    "runs_reussis_sans_delai": 0,
+    "statut": "calcule",
+    "raison": null,
+    "valeur_mediane_h": 0.07,
+    "valeur_moyenne_h": 0.07,
+    "valeur_min_h": 0.06,
+    "valeur_max_h": 0.08,
+    "part_sous_24h_pct": 100.0,
+    "details": [
+      {
+        "run_id": 51831156245,
+        "run_url": "https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51831156245",
+        "evenement": "push",
+        "head_sha": "a2dad836bbc95da4b1f9d7bb8a094f5114b9a5e9",
+        "commit_date": "2026-12-25T18:43:47Z",
+        "source_date_commit": "API GitHub",
+        "staging_date": "2026-12-25T18:48:18Z",
+        "source_date_staging": "fin du job staging (deploiement staging et smoke test)",
+        "delai_h": 0.08,
+        "titre": "Merge pull request #59 from qualite-DevOps/docs/oumayma-control-prepa…"
+      },
+      {
+        "run_id": 51828159196,
+        "run_url": "https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51828159196",
+        "evenement": "push",
+        "head_sha": "e8c384f2b612e97a85216adb138a431ff41ca18e",
+        "commit_date": "2026-12-25T18:19:20Z",
+        "source_date_commit": "git local",
+        "staging_date": "2026-12-25T18:23:29Z",
+        "source_date_staging": "fin du job staging (deploiement staging et smoke test)",
+        "delai_h": 0.07,
+        "titre": "Merge pull request #58 from qualite-DevOps/docs/emna-control"
+      },
+      {
+        "run_id": 51826153796,
+        "run_url": "https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51826153796",
+        "evenement": "push",
+        "head_sha": "c54de6ca76989d35c0e2ce2c9ee27cfabeaee073",
+        "commit_date": "2026-12-25T18:03:01Z",
+        "source_date_commit": "git local",
+        "staging_date": "2026-12-25T18:07:19Z",
+        "source_date_staging": "fin du job staging (deploiement staging et smoke test)",
+        "delai_h": 0.07,
+        "titre": "Merge pull request #57 from qualite-DevOps/feature/oumayma-control"
+      },
+      {
+        "run_id": 51815410058,
+        "run_url": "https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51815410058",
+        "evenement": "push",
+        "head_sha": "5d32a896f312f21c509c32df5a1c44449c202e3a",
+        "commit_date": "2026-12-25T16:34:53Z",
+        "source_date_commit": "git local",
+        "staging_date": "2026-12-25T16:39:03Z",
+        "source_date_staging": "fin du job staging (deploiement staging et smoke test)",
+        "delai_h": 0.07,
+        "titre": "Merge pull request #54 from qualite-DevOps/docs/emna-control"
+      },
+      {
+        "run_id": 51679755122,
+        "run_url": "https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51679755122",
+        "evenement": "push",
+        "head_sha": "d913acd7e1d1f082a0231871273636af32a09bb4",
+        "commit_date": "2026-12-24T22:38:24Z",
+        "source_date_commit": "git local",
+        "staging_date": "2026-12-24T22:42:35Z",
+        "source_date_staging": "fin du job staging (deploiement staging et smoke test)",
+        "delai_h": 0.07,
+        "titre": "Merge pull request #51 from qualite-DevOps/ci/mahran-quality-gate"
+      },
+      {
+        "run_id": 51667132572,
+        "run_url": "https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51667132572",
+        "evenement": "push",
+        "head_sha": "426f3626d1293232260d57fd9abcd66a6da89ed1",
+        "commit_date": "2026-12-24T21:07:10Z",
+        "source_date_commit": "git local",
+        "staging_date": "2026-12-24T21:11:28Z",
+        "source_date_staging": "fin du job staging (deploiement staging et smoke test)",
+        "delai_h": 0.07,
+        "titre": "Merge pull request #46 from qualite-DevOps/ci/mahran-quality-gate"
+      },
+      {
+        "run_id": 51611592225,
+        "run_url": "https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51611592225",
+        "evenement": "push",
+        "head_sha": "520a05a35135524fac61594b4f900273c57920d4",
+        "commit_date": "2026-12-24T15:09:06Z",
+        "source_date_commit": "git local",
+        "staging_date": "2026-12-24T15:13:07Z",
+        "source_date_staging": "fin du job staging (deploiement staging et smoke test)",
+        "delai_h": 0.07,
+        "titre": "Merge pull request #43 from qualite-DevOps/refactor/mahran-complexity"
+      },
+      {
+        "run_id": 51603529513,
+        "run_url": "https://github.com/qualite-DevOps/qualit--devOps/actions/runs/51603529513",
+        "evenement": "push",
+        "head_sha": "22331d84a873aa3f4807eafe857bc4d78d7a8470",
+        "commit_date": "2026-12-24T14:21:00Z",
+        "source_date_commit": "git local",
+        "staging_date": "2026-12-24T14:24:22Z",
+        "source_date_staging": "fin du job staging (deploiement staging et smoke test)",
+        "delai_h": 0.06,
+        "titre": "Merge pull request #42 from qualite-DevOps/refactor/mahran-validators"
+      }
+    ]
+  }
+}

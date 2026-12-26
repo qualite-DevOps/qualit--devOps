@@ -4,7 +4,7 @@ import { fileURLToPath } from "url";
 import { ReportHTML } from "../models/reportHTML.model.js";
 import { ReportVersion } from "../models/reportVersion.model.js";
 import Project from "../models/Project.js";
-import Sprint from "../models/sprint.js";
+import Sprint from "../models/Sprint.js";
 
 // -------------------------------------------------------------------------------------
 // CONFIG
@@ -165,15 +165,7 @@ export const calculateProjectStats = (project) => {
 // -------------------------------------------------------------------------------------
 // GÉNÉRATION HTML POUR SPRINT
 // -------------------------------------------------------------------------------------
-const generateSprintHtml = (sprint, stats) => {
-  return `
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rapport Sprint - ${sprint.title}</title>
-  <style>
+const SPRINT_CSS = `
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -304,17 +296,9 @@ const generateSprintHtml = (sprint, stats) => {
       color: #667eea;
       margin-bottom: 5px;
     }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <h1>📊 Rapport Sprint</h1>
-      <p>${sprint.title}</p>
-    </div>
-    
-    <div class="content">
-      <!-- Informations générales -->
+  `;
+
+const renderSprintInfo = (sprint, stats) => `<!-- Informations générales -->
       <div class="section">
         <h2>Informations Générales</h2>
         <div class="date-info">
@@ -338,7 +322,9 @@ const generateSprintHtml = (sprint, stats) => {
         }
       </div>
       
-      <!-- Statistiques globales du sprint -->
+      `;
+
+const renderSprintStats = (sprint, stats) => `<!-- Statistiques globales du sprint -->
       <div class="section">
         <h2>Statistiques du Sprint</h2>
         <div class="stats-grid">
@@ -395,7 +381,9 @@ const generateSprintHtml = (sprint, stats) => {
         </div>
       </div>
       
-      <!-- Détails des User Stories -->
+      `;
+
+const renderSprintStories = (sprint, stats) => `<!-- Détails des User Stories -->
       <div class="section">
         <h2>Détails des User Stories</h2>
         ${stats.userStoriesWithStats
@@ -443,7 +431,27 @@ const generateSprintHtml = (sprint, stats) => {
           .join("")}
       </div>
       
-      <div style="text-align: center; color: #718096; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+      `;
+
+const generateSprintHtml = (sprint, stats) => {
+  return `
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rapport Sprint - ${sprint.title}</title>
+  <style>${SPRINT_CSS}</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📊 Rapport Sprint</h1>
+      <p>${sprint.title}</p>
+    </div>
+    
+    <div class="content">
+      ${renderSprintInfo(sprint, stats)}${renderSprintStats(sprint, stats)}${renderSprintStories(sprint, stats)}<div style="text-align: center; color: #718096; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
         Rapport généré le ${new Date().toLocaleString("fr-FR")}
       </div>
     </div>
@@ -456,15 +464,7 @@ const generateSprintHtml = (sprint, stats) => {
 // -------------------------------------------------------------------------------------
 // GÉNÉRATION HTML POUR PROJET GLOBAL
 // -------------------------------------------------------------------------------------
-const generateProjectHtml = (project, stats) => {
-  return `
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rapport Global - ${project.title}</title>
-  <style>
+const PROJECT_CSS = `
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -618,17 +618,9 @@ const generateProjectHtml = (project, stats) => {
     .status-completed { background: #c6f6d5; color: #22543d; }
     .status-inprogress { background: #bee3f8; color: #2c5282; }
     .status-planned { background: #feebc8; color: #7c2d12; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <h1>📈 Rapport Global du Projet</h1>
-      <p>${project.title}</p>
-    </div>
-    
-    <div class="content">
-      <!-- Vue d'ensemble -->
+  `;
+
+const renderProjectOverview = (project, stats) => `<!-- Vue d'ensemble -->
       <div class="section">
         <h2>Vue d'Ensemble</h2>
         <p style="color: #718096; margin-bottom: 20px; font-size: 1.1rem;">${
@@ -641,7 +633,9 @@ const generateProjectHtml = (project, stats) => {
         </div>
       </div>
       
-      <!-- Statistiques principales -->
+      `;
+
+const renderProjectStats = (project, stats) => `<!-- Statistiques principales -->
       <div class="section">
         <h2>Statistiques Globales</h2>
         <div class="stats-grid">
@@ -687,7 +681,9 @@ const generateProjectHtml = (project, stats) => {
         </div>
       </div>
       
-      <!-- Avancement détaillé -->
+      `;
+
+const renderProjectProgress = (project, stats) => `<!-- Avancement détaillé -->
       <div class="progress-section">
         <h3>Progression du Projet</h3>
         <div>
@@ -730,7 +726,9 @@ const generateProjectHtml = (project, stats) => {
         </div>
       </div>
       
-      <!-- Détails des Sprints -->
+      `;
+
+const renderProjectSprints = (project, stats) => `<!-- Détails des Sprints -->
       <div class="section">
         <h2>Détails par Sprint</h2>
         ${stats.sprintsWithStats
@@ -797,7 +795,27 @@ const generateProjectHtml = (project, stats) => {
           .join("")}
       </div>
       
-      <div style="text-align: center; color: #718096; margin-top: 60px; padding-top: 30px; border-top: 2px solid #e2e8f0;">
+      `;
+
+const generateProjectHtml = (project, stats) => {
+  return `
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rapport Global - ${project.title}</title>
+  <style>${PROJECT_CSS}</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📈 Rapport Global du Projet</h1>
+      <p>${project.title}</p>
+    </div>
+    
+    <div class="content">
+      ${renderProjectOverview(project, stats)}${renderProjectStats(project, stats)}${renderProjectProgress(project, stats)}${renderProjectSprints(project, stats)}<div style="text-align: center; color: #718096; margin-top: 60px; padding-top: 30px; border-top: 2px solid #e2e8f0;">
         <p style="font-size: 1.1rem;">Rapport généré le ${new Date().toLocaleString(
           "fr-FR"
         )}</p>

@@ -1,0 +1,6 @@
+PROVISOIRE — sortie de test O4/O5, hors docs/mesures/v1/, ne pas utiliser comme résultat V1 officiel.
+
+Preuves ecrites : /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/docs/mesures/control/o4/provisoire/rel-mat-01-v1-provisoire-resultats.json ; /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/docs/mesures/control/o4/provisoire/rel-mat-01-v1-provisoire-resume.md
+REL-MAT-01 : REUSSI
+Preuves ecrites : /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/docs/mesures/control/o4/provisoire/rel-tf-01-v1-provisoire-resultats.json ; /mnt/c/Users/oumay/OneDrive/Desktop/DevopsQualite/qualit--devOps/docs/mesures/control/o4/provisoire/rel-tf-01-v1-provisoire-resume.md
+REL-TF-01 : REUSSI

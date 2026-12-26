@@ -1,3 +1,25 @@
-node_modules/
+﻿node_modules/
 .env
+storage/uploads
 
+# Rapports temporaires de couverture
+coverage/
+
+# Sauvegardes locales des tests OneDrive
+tests-unit-onedrive-backup/
+tests-unit-reparsepoint-backup/
+
+# Preuves de mesure : sauvegardes et fichiers temporaires
+docs/mesures/audit-*/
+docs/mesures/**/archives/
+docs/mesures/**/coverage-global/
+
+__pycache__/
+*.pyc
+
+# Fichiers uploadés : ne pas versionner les documents utilisateurs,
+# en conservant le marqueur de dossier.
+storage/uploads/*
+!storage/uploads/.gitkeep
+
+.deployed-tag

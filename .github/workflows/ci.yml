@@ -1,0 +1,289 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TZ: UTC
+
+jobs:
+  quality-gate:
+    needs: tests-unitaires
+    runs-on: ubuntu-latest
+    services:
+      sonarqube:
+        image: sonarqube:9.9.8-community
+        ports: ["9000:9000"]
+    env:
+      SONAR_HOST_URL: http://localhost:9000
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { fetch-depth: 0 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: couverture, path: coverage }
+      - name: Attendre Sonar et creer un jeton ephemere
+        run: |
+          timeout 300 bash -c 'until curl -s $SONAR_HOST_URL/api/system/status | grep -q "\"UP\""; do sleep 5; done'
+          PASS="Aa1!$(openssl rand -hex 16)"
+          echo "::add-mask::$PASS"
+          printf 'user = "admin:admin"\n' | curl -fsS --config - -X POST "$SONAR_HOST_URL/api/users/change_password" \
+            --data-urlencode login=admin --data-urlencode previousPassword=admin \
+            --data-urlencode "password=$PASS"
+          TOKEN="$(printf 'user = "admin:%s"\n' "$PASS" | curl -fsS --config - -X POST "$SONAR_HOST_URL/api/user_tokens/generate" -d name=ci | jq -r .token)"
+          echo "::add-mask::$TOKEN"
+          echo "SONAR_TOKEN=$TOKEN" >> "$GITHUB_ENV"
+      - run: bash scripts/configure-quality-gate.sh
+      - name: Analyse et verdict (LECTURE SEULE en Improve)
+        run: |
+          docker run --rm --network host -v "$PWD:/usr/src" \
+            -e SONAR_HOST_URL -e SONAR_TOKEN sonarsource/sonar-scanner-cli:5 \
+            -Dsonar.projectKey=pfe-tracker-backend \
+            -Dsonar.exclusions=node_modules/**,storage/**,docs/**,coverage/**,reports/**,tests/** \
+            -Dsonar.tests=tests \
+            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info \
+            -Dsonar.qualitygate.wait=true
+      - name: Exporter les mesures Sonar
+        if: always()
+        run: |
+          printf 'user = "%s:"\n' "$SONAR_TOKEN" | curl -fsS --config - -o sonar-mesures.json \
+            "$SONAR_HOST_URL/api/measures/component?component=pfe-tracker-backend&metricKeys=sqale_index,sqale_debt_ratio,sqale_rating,code_smells,cognitive_complexity,duplicated_lines_density,duplicated_blocks,bugs,vulnerabilities,security_hotspots_reviewed,coverage,blocker_violations,critical_violations"
+          printf 'user = "%s:"\n' "$SONAR_TOKEN" | curl -fsS --config - -o sonar-cognitive.json \
+            "$SONAR_HOST_URL/api/issues/search?componentKeys=pfe-tracker-backend&rules=javascript:S3776&resolved=false"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: mesures-sonar
+          path: sonar-*.json
+          retention-days: 90
+
+  verif-commits:
+    # Stage 0 : convention de commit (PR seulement)
+    if: github.event_name == 'pull_request' && github.base_ref != 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Diagnose npm lockfile
+        run: |
+          pwd
+          git rev-parse --show-toplevel
+          git ls-tree --name-only HEAD package-lock.json
+          test -s package-lock.json
+          npm config get package-lock
+      - run: npm ci --package-lock=true --verbose
+      - run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+
+  build:
+    # Stage 1 : installation + chargement de l'app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Diagnose npm lockfile
+        run: |
+          pwd
+          git rev-parse --show-toplevel
+          git ls-tree --name-only HEAD package-lock.json
+          test -s package-lock.json
+          npm config get package-lock
+      - run: npm ci --package-lock=true --verbose
+      - name: Charger app.js sans démarrer le serveur
+        run: node --input-type=module -e "await import('./app.js')"
+        env:
+          JWT_SECRET: ci-placeholder
+
+  secrets:
+    # Stage 1b : detection de secrets (P08 / SEC-C4)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Installer Gitleaks 8.30.1
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tar.gz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          sudo install -m 0755 "$RUNNER_TEMP/gitleaks" /usr/local/bin/gitleaks
+          gitleaks version
+      - name: Scanner le repertoire courant
+        run: gitleaks dir . --redact --exit-code 1
+      - name: Scanner l'historique Git
+        run: gitleaks git . --redact --baseline-path docs/mesures/v0/securite/gitleaks-baseline-v0.json --exit-code 1
+
+  tests-unitaires:
+    # Stage 2a : tests + couverture
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Générer un secret JWT éphémère
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: npm test -- --coverage --testPathIgnorePatterns /node_modules/ tests/integration
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: couverture
+          path: coverage/
+          retention-days: 14
+
+  tests-integration:
+    # Stage 2b : mêmes tests avec une vraie base Mongo
+    needs: tests-unitaires
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1})'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Variables de test éphémères
+        run: |
+          echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "MONGO_URI_TEST=mongodb://localhost:27017/pfe_test" >> "$GITHUB_ENV"
+      - run: npm test -- tests/integration
+
+  couverture-c8:
+    # Stage 2c : couverture c8 sur tout le code applicatif (TST-1, TST-2)
+    needs: build
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1})'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Variables de test éphémères
+        run: |
+          echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "MONGO_URI_TEST=mongodb://localhost:27017/pfe_test" >> "$GITHUB_ENV"
+      - name: "Couverture c8 (seuils bloquants : lignes 60 %, branches 50 %)"
+        run: |
+          npx c8 --all \
+            --include "app.js" --include "server.js" --include "swagger.js" \
+            --include "controllers/**" --include "middlewares/**" --include "models/**" \
+            --include "routes/**" --include "utils/**" --include "validations/**" \
+            --exclude "tests/**" --exclude "docs/**" --exclude "scripts/**" \
+            --exclude "infra/**" --exclude "coverage/**" --exclude "storage/**" \
+            --reporter=text --reporter=lcov --report-dir=coverage \
+            --check-coverage --lines 60 --branches 50 \
+            npm test -- --runInBand
+      - name: Publier le rapport lcov
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: couverture-c8-lcov
+          path: |
+            coverage/lcov.info
+            coverage/lcov-report
+          retention-days: 14
+
+  analyse-statique:
+    # Stage 3 : maintenabilite, bloquant (ANA-1, MDL-1, MOD-1)
+    needs: build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash # active pipefail : sans lui, "| tee" masque l'echec
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: pip install lizard==1.26.1
+      - name: Lizard
+        run: mkdir -p rapports && lizard -C 15 -w controllers middlewares models routes utils validations app.js server.js swagger.js | tee rapports/lizard.txt
+      - name: Madge (dépendances circulaires)
+        if: always()
+        run: mkdir -p rapports && npx --yes madge@8.0.0 --circular --extensions js --exclude node_modules . | tee rapports/madge.txt
+      - name: jscpd (duplication)
+        if: always()
+        run: npx --yes jscpd@5.4.3 controllers middlewares models routes utils validations --threshold 3 --reporters console,json --output rapports/jscpd
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: rapports-statiques
+          path: rapports/
+          retention-days: 14
+
+  audit-dependances:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - run: npm audit --omit=dev --audit-level=high
+
+  analyse-securite-statique:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: '3.12' }
+      - run: pip install semgrep==1.188.0
+      - run: semgrep scan --config p/security-audit --config p/nodejs --config p/owasp-top-ten --severity WARNING --severity ERROR --error --metrics=off
+
+  artefact:
+    # Stage 4 : publication
+    needs: [tests-integration, analyse-statique, quality-gate]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Archive de build
+        run: git archive --format=tar.gz -o build.tar.gz HEAD
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: build
+          path: build.tar.gz
+          retention-days: 14
